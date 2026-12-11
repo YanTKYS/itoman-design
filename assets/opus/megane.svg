@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 200" role="img" aria-label="二つの丸いレンズの中だけ文字の線がくっきり見える水中眼鏡の図案">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2f2f1"/><stop offset=".46" stop-color="#cbeae8"/><stop offset=".47" stop-color="#4aa8ab"/><stop offset="1" stop-color="#0c5866"/>
+    </linearGradient>
+    <clipPath id="lens"><circle cx="168" cy="100" r="58"/><circle cx="302" cy="100" r="58"/></clipPath>
+  </defs>
+  <rect width="470" height="200" fill="url(#w)"/>
+  <g stroke="#ffffff" stroke-opacity=".38" stroke-width="7" stroke-linecap="round">
+    <path d="M24 56H96M24 78H84M24 100H100M24 122H76M24 144H92"/>
+    <path d="M372 56H446M386 78H446M368 100H446M392 122H446M378 144H446"/>
+  </g>
+  <g clip-path="url(#lens)">
+    <rect width="470" height="200" fill="#f8fdfd"/>
+    <g stroke="#0b2631" stroke-width="8" stroke-linecap="round">
+      <path d="M118 68H218M118 90H200M118 112H212M118 134H180"/>
+      <path d="M252 68H340M252 90H352M252 112H322M252 134H346"/>
+    </g>
+    <path d="M110 68H122M244 90H256" stroke="#00707a" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <path d="M0 108C40 96 80 98 112 100M470 108C430 96 390 98 358 100" stroke="#0b2631" stroke-width="6" fill="none"/>
+  <circle cx="168" cy="100" r="58" fill="none" stroke="#0b2631" stroke-width="12"/>
+  <circle cx="302" cy="100" r="58" fill="none" stroke="#0b2631" stroke-width="12"/>
+  <rect x="222" y="93" width="26" height="12" rx="4" fill="#0b2631"/>
+  <path d="M140 66a40 40 0 0 1 26-12" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+  <path d="M274 66a40 40 0 0 1 26-12" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+</svg>

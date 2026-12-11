@@ -75,30 +75,42 @@ const news = [
     "暮らしの手続きについて、希望の時間帯に相談できます。下のフォームで予約の流れを試せます。",
   ],
 ];
+// Opus による追加5案（opus/opus.js）。Astra の5案と並べて閲覧・切り替えできるようにする
+const opus = window.OPUS?.concepts ?? [];
+const groups = [
+  { by: "Astra", note: "Issue #1 / PR #2 の初期試作", items: concepts },
+  { by: "Opus", note: "Issue #3 の追加試作（独立した着想）", items: opus },
+].filter((g) => g.items.length);
+const all = groups.flatMap((g) => g.items);
+const groupOf = (c) => groups.find((g) => g.items.includes(c));
+const badge = (by) => `<span class="by by-${by.toLowerCase()}">${by}</span>`;
 const main = document.querySelector("main");
-const active = concepts.find(
+const active = all.find(
   (c) => c.id === new URLSearchParams(location.search).get("design"),
 );
 const link = (c) => "./?design=" + c.id;
 const source = (c) =>
   "https://www.city.itoman.lg.jp/site/kankou-navi/" + c.source + ".html";
 const num = (i) => String(i + 1).padStart(2, "0");
+const art = (c) => c.img ?? "./assets/" + c.id + ".webp";
+const card = (c, i, g) =>
+  `<a class="card" data-by="${g.by.toLowerCase()}" href="${link(c)}"><div class="art"><img src="${art(c)}" alt=""><span>${g.by} ${num(i)}</span></div><div class="cardbody"><small>${c.en.toUpperCase()}</small><h4>${c.name}</h4><div class="cardend"><span>${c.type}</span><b aria-hidden="true">↗</b></div></div></a>`;
+const researchNote = (c) =>
+  c.sources
+    ? `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><ul>${c.sources.map((k) => `<li><a href="${window.OPUS.sources[k].url}">${window.OPUS.sources[k].label} ↗</a></li>`).join("")}</ul></details>`
+    : `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><a href="${source(c)}">糸満市「${c.doc}」 ↗</a></details>`;
+const switcher = (c) =>
+  `<div class="switcher"><a href="./#collection">← 一覧</a>${groups.map((g) => `<nav aria-label="${g.by} の意匠を切り替える">${badge(g.by)}${g.items.map((x) => `<a href="${link(x)}" ${x === c ? 'aria-current="page"' : ""}>${x.name}</a>`).join("")}</nav>`).join("")}</div>`;
 function gallery() {
-  main.innerHTML = `<section class="hero"><div class="intro"><p class="eyebrow"><i></i> ITOMAN DESIGN STUDIES</p><h1>糸満の風土を、<br>画面のかたちに。</h1><p class="lead">糸満の海と暮らしから着想した、5つの行政UI。<br>同じ情報と手続きを、異なる意匠で体験するデザイン研究です。</p><a class="cta" href="#collection">デザインを見比べる <span>↓</span></a></div><figure class="cover"><img src="./assets/uminchu.webp" alt="深い青緑の海に帆を張る二艘の舟と黄土色の太陽を描いた版画風の図案"><figcaption><span>図版 01　海人の航路</span><small>ITOMAN, OKINAWA</small></figcaption></figure></section>
- <section id="collection"><div class="sectionhead"><div><p class="eyebrow">DESIGN COLLECTION</p><h2>デザイン一覧</h2></div><span>全 5 案</span></div><div class="cards">${concepts.map((c, i) => `<a class="card" href="${link(c)}"><div class="art"><img src="./assets/${c.id}.webp" alt=""><span>${num(i)}</span></div><div class="cardbody"><small>${c.en.toUpperCase()}</small><h3>${c.name}</h3><div class="cardend"><span>${c.type}</span><b aria-hidden="true">↗</b></div></div></a>`).join("")}</div></section>
- <section id="research"><div class="sectionhead"><div><p class="eyebrow">FIELD NOTES</p><h2>研究ノート</h2></div></div><p>市の公開資料を読み、地域の特徴を文字・余白・情報の並べ方に取り入れました。画面内の行政情報はすべて架空です。</p>${concepts.map((c) => `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><a href="${source(c)}">糸満市「${c.doc}」 ↗</a></details>`).join("")}</section>`;
+  main.innerHTML = `<section class="hero"><div class="intro"><p class="eyebrow"><i></i> ITOMAN DESIGN STUDIES</p><h1>糸満の風土を、<br>画面のかたちに。</h1><p class="lead">糸満の海と暮らしから着想した、${all.length}の行政UI。<br>同じ情報と手続きを、異なる意匠で体験するデザイン研究です。<br>制作担当：${groups.map((g) => `${g.by} ${g.items.length}案`).join("・")}</p><a class="cta" href="#collection">デザインを見比べる <span>↓</span></a></div><figure class="cover"><img src="./assets/uminchu.webp" alt="深い青緑の海に帆を張る二艘の舟と黄土色の太陽を描いた版画風の図案"><figcaption><span>図版 01　海人の航路</span><small>ITOMAN, OKINAWA</small></figcaption></figure></section>
+ <section id="collection"><div class="sectionhead"><div><p class="eyebrow">DESIGN COLLECTION</p><h2>デザイン一覧</h2></div><span>全 ${all.length} 案</span></div>${groups.map((g) => `<section class="group" aria-labelledby="group-${g.by.toLowerCase()}"><div class="grouphead"><h3 id="group-${g.by.toLowerCase()}">${badge(g.by)}${g.by} 制作の${g.items.length}案</h3><p>${g.note}</p></div><div class="cards">${g.items.map((c, i) => card(c, i, g)).join("")}</div></section>`).join("")}</section>
+ <section id="research"><div class="sectionhead"><div><p class="eyebrow">FIELD NOTES</p><h2>研究ノート</h2></div></div><p>市の公開資料を読み、地域の特徴を文字・余白・情報の並べ方に取り入れました。画面内の行政情報はすべて架空です。</p>${groups.map((g) => `<h3 class="notehead">${badge(g.by)}${g.by} の${g.items.length}案</h3>${g.items.map(researchNote).join("")}`).join("")}</section>`;
 }
 function citizen(c) {
   document.body.dataset.design = c.id;
   document.title = c.name + "｜糸満意匠室";
-  const tabs = concepts
-    .map(
-      (x) =>
-        `<a href="${link(x)}" ${x === c ? 'aria-current="page"' : ""}>${x.name}</a>`,
-    )
-    .join("");
-  main.innerHTML = `<div class="switcher"><a href="./#collection">← 一覧</a><nav aria-label="意匠を切り替える">${tabs}</nav></div>
- <section class="designintro"><div><p class="eyebrow">STUDY ${num(concepts.indexOf(c))}　/　${c.en.toUpperCase()}</p><h1>${c.name}</h1><p>${c.use}</p></div><img alt="" src="./assets/${c.id}.webp"></section>
+  main.innerHTML = `${switcher(c)}
+ <section class="designintro"><div><p class="eyebrow">制作：Astra　/　STUDY ${num(concepts.indexOf(c))}　/　${c.en.toUpperCase()}</p><h1>${c.name}</h1><p>${c.use}</p></div><img alt="" src="./assets/${c.id}.webp"></section>
  <div class="demo"><header class="demohead"><div><small>架空の行政情報・操作体験用</small><h2>くらしの窓口</h2></div><nav aria-label="窓口メニュー"><a href="#news">お知らせ</a><a href="#reserve">相談を予約</a></nav></header>
  <div class="services"><section id="news"><h3>地域のお知らせ</h3><div class="notices">${news.map(([date, tag, title, body]) => `<details><summary><small>${date}　/　${tag}</small><strong>${title}</strong></summary><p>${body}</p></details>`).join("")}</div></section>
  <section id="reserve"><h3>くらしの相談予約</h3><p>希望の相談内容と時間帯を選んでください。</p><form><label>相談内容<select id="topic" required><option value="">選んでください</option><option>暮らしの手続き</option><option>子育ての相談</option><option>資源の分別</option></select></label><label>希望の時間帯<select id="slot" required><option value="">選んでください</option><option>午前（9時〜12時）</option><option>午後（13時〜16時）</option></select></label><button>予約内容を確認する →</button></form><div id="review" hidden><h4>予約内容の確認</h4><p id="summary"></p><p>模擬予約の確認はここまでです。入力内容は送信されません。</p><button id="edit" type="button">選び直す</button></div></section></div></div>
@@ -122,7 +134,9 @@ function citizen(c) {
     form.querySelector("select").focus();
   });
 }
-if (active) citizen(active);
+if (active && groupOf(active).by === "Opus")
+  window.OPUS.render(active, { main, news, switcher: switcher(active) });
+else if (active) citizen(active);
 else gallery();
 if (location.hash)
   document.getElementById(location.hash.slice(1))?.scrollIntoView();

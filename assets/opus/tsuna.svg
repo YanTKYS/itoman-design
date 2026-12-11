@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 200" role="img" aria-label="左右から伸びた二本の綱の輪が中央で組み合わされ、木の棒で貫かれている図案">
+  <rect width="470" height="200" fill="#f6f0e2"/>
+  <circle cx="235" cy="100" r="86" fill="none" stroke="#b02e1c" stroke-width="5"/>
+  <circle cx="235" cy="100" r="74" fill="#efe2c2"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M-20 126C60 126 128 108 196 100" stroke="#a8791f" stroke-width="30"/>
+    <path d="M-20 126C60 126 128 108 196 100" stroke="#e6c675" stroke-width="30" stroke-dasharray="7 9" stroke-linecap="butt"/>
+    <path d="M490 74C410 74 342 92 274 100" stroke="#a8791f" stroke-width="30"/>
+    <path d="M490 74C410 74 342 92 274 100" stroke="#e6c675" stroke-width="30" stroke-dasharray="7 9" stroke-linecap="butt"/>
+    <ellipse cx="212" cy="100" rx="32" ry="28" stroke="#b9892c" stroke-width="15"/>
+    <ellipse cx="212" cy="100" rx="32" ry="28" stroke="#ecd08a" stroke-width="15" stroke-dasharray="5 8"/>
+    <ellipse cx="258" cy="100" rx="32" ry="28" stroke="#b9892c" stroke-width="15"/>
+    <ellipse cx="258" cy="100" rx="32" ry="28" stroke="#ecd08a" stroke-width="15" stroke-dasharray="5 8"/>
+  </g>
+  <rect x="229" y="22" width="12" height="156" rx="4" fill="#4a2e1a"/>
+  <rect x="231" y="24" width="3" height="152" fill="#6e4a2f"/>
+</svg>
