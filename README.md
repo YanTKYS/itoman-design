@@ -19,7 +19,37 @@
 
 「目的別の選び方」を開き、「重視すること」を選ぶと、候補2案の違いと試す操作が分かります。「この2案を比較」でその場面を開きます。ガイドは一覧の検索結果に限らず比較相手を示し、手動で選んだ候補は変更しません。各カードの「4画面の適性を見る」からは統一時の判断材料と画面別の見どころを確認できます。
 
-再利用する場合は `systems/selection.js` の各例から、候補IDで `systems/catalog.js` の案を、場面IDで `systems/scenarios.js` の開始条件を参照します。候補の順序は順位を表しません。
+### 統一案を別のWebアプリで使う（Agent Skills）
+
+[糸満意匠室の比較サイト](https://yantkys.github.io/itoman-design/#systems)で「目的別の選び方」を開くと、8目的・13判断例から9場面で比較できます。選定には `systems/selection.js` の候補と `systems/catalog.js` の用途・制約・見どころ、`systems/scenarios.js` の開始条件を参照します。以下は対応の早見表です。案名から設計と出典、右端から単独で使う適用手順を開けます。
+
+| 案 | 用途の例 | 主な制約 | Skill |
+| --- | --- | --- | --- |
+| [青紋](https://yantkys.github.io/itoman-design/systems/?theme=blue&view=guide) | 工程を順に進める申請 | 複数の用件を行き来する手掛かりは少なめ。 | [`itoman-seimon-ui`](./skills/itoman-seimon-ui/SKILL.md) |
+| [花垣](https://yantkys.github.io/itoman-design/systems/?theme=hedge&view=guide) | 用件ごとに探せる案内や受付票 | 離れたカードの数値は見比べにくい。 | [`itoman-hanagaki-ui`](./skills/itoman-hanagaki-ui/SKILL.md) |
+| [真壁の地平](https://yantkys.github.io/itoman-design/systems/?theme=horizon&view=guide) | 列を追って照合する台帳や集計 | 狭い画面では列が折り返される。 | [`itoman-makabe-ui`](./skills/itoman-makabe-ui/SKILL.md) |
+| [ミーカガン](https://yantkys.github.io/itoman-design/systems/?theme=lens&view=guide) | 文字の拡大や明暗差を調整したい場面 | 拡大すると一覧で見える件数が減る。 | [`itoman-miikagan-ui`](./skills/itoman-miikagan-ui/SKILL.md) |
+| [ガジュマル](https://yantkys.github.io/itoman-design/systems/?theme=tree&view=guide) | 分野から担当窓口へ振り分ける案内 | 窓口をまたぐ受付順は追いにくい。 | [`itoman-gajumaru-ui`](./skills/itoman-gajumaru-ui/SKILL.md) |
+| [菊畑の灯り](https://yantkys.github.io/itoman-design/systems/?theme=light&view=guide) | 日時の選択や予約分布の把握 | 候補が増えると交点の表が広がる。 | [`itoman-kikubatake-ui`](./skills/itoman-kikubatake-ui/SKILL.md) |
+| [祈りの丘](https://yantkys.github.io/itoman-design/systems/?theme=peace&view=guide) | 説明を一つずつ読む手続き | 余白が広く、一覧には縦の移動が必要。 | [`itoman-mabuni-ui`](./skills/itoman-mabuni-ui/SKILL.md) |
+| [潮の輪郭](https://yantkys.github.io/itoman-design/systems/?theme=tide&view=guide) | 時刻を追う予定確認や日時の修正 | 同じ分野の案件が時刻ごとに分かれる。 | [`itoman-shio-ui`](./skills/itoman-shio-ui/SKILL.md) |
+| [スージグヮー](https://yantkys.github.io/itoman-design/systems/?theme=alley&view=guide) | 入力の再開や直近の受付への復帰 | 短い手続きでも道しるべが場所を取る。 | [`itoman-suji-ui`](./skills/itoman-suji-ui/SKILL.md) |
+| [大綱](https://yantkys.github.io/itoman-design/systems/?theme=knot&view=guide) | 片方の条件だけの変更や同時刻の照合 | 多数の条件を一度に見渡すには不向き。 | [`itoman-ozuna-ui`](./skills/itoman-ozuna-ui/SKILL.md) |
+| [まちの店先](https://yantkys.github.io/itoman-design/systems/?theme=market&view=guide) | 案内を参照しながら進める窓口相談 | 分野をまたぐ時系列はたどりにくい。 | [`itoman-ichiba-ui`](./skills/itoman-ichiba-ui/SKILL.md) |
+| [琉球ガラスの器](https://yantkys.github.io/itoman-design/systems/?theme=glass&view=guide) | 必須項目の残りや完了率の確認 | 進捗の輪やカードが面積を使う。 | [`itoman-ryukyu-glass-ui`](./skills/itoman-ryukyu-glass-ui/SKILL.md) |
+| [朝せりの札](https://yantkys.github.io/itoman-design/systems/?theme=auction&view=guide) | 控えの符号を手掛かりにした検索 | 符号は複数の受付に共通。個別の照合には番号も必要。 | [`itoman-asazeri-ui`](./skills/itoman-asazeri-ui/SKILL.md) |
+| [道の駅の彩り](https://yantkys.github.io/itoman-design/systems/?theme=stand&view=guide) | 条件や集計指標を選んで比べる場面 | 小さな画面では候補が縦に並ぶ。 | [`itoman-michinoeki-ui`](./skills/itoman-michinoeki-ui/SKILL.md) |
+| [うみふぞー](https://yantkys.github.io/itoman-design/systems/?theme=casebook&view=guide) | 記事の併読や複数の下書きの切替 | 仮置きはページ内だけ。他案に渡る申請は1件。 | [`itoman-umifuzo-ui`](./skills/itoman-umifuzo-ui/SKILL.md) |
+| [シリーンカー](https://yantkys.github.io/itoman-design/systems/?theme=traces&view=guide) | 修正の影響や反映前後の差分の確認 | 比較の基準は画面ごとに異なる。 | [`itoman-shiriinka-ui`](./skills/itoman-shiriinka-ui/SKILL.md) |
+| [照屋の石獅子](https://yantkys.github.io/itoman-design/systems/?theme=watch&view=guide) | 入力不備や未処理案件の優先確認 | 優先順は研究用。実際の緊急度は示さない。 | [`itoman-teruya-ui`](./skills/itoman-teruya-ui/SKILL.md) |
+| [水揚げの先へ](https://yantkys.github.io/itoman-design/systems/?theme=relay&view=guide) | 受付から担当係への申し送りの確認 | 役割は架空例。実際の割当は行わない。 | [`itoman-mizuage-ui`](./skills/itoman-mizuage-ui/SKILL.md) |
+
+導入する案を一つ選び、ダウンロードしたリポジトリの `skills/` から該当フォルダーを名前ごとコピーします。例えば青紋なら、対象プロジェクトのルートを基準に次のどちらかに置き、新しいセッションで認識を確認します。
+
+- Claude Code では `.claude/skills/itoman-seimon-ui/SKILL.md`。依頼例「/itoman-seimon-ui 登録フォームに青紋を適用し、工程ごとに入力の残りを示してください」
+- Codex では `.agents/skills/itoman-seimon-ui/SKILL.md`。依頼例「$itoman-seimon-ui 既存の注文編集に青紋を適用してください。保存や検証は維持してください」
+
+各フォルダー内の指示だけで適用方針を読めます。出典リンクは参照用です。外部アプリでの動作は未検証です。ライセンスは未決定で、正式配布前に利用条件と素材の権利確認が必要です。
 
 ### 統一デザインシステム（Issue #9・#15・#21・#27）
 
