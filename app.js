@@ -110,10 +110,10 @@ function systemsGallery() {
       <h2>統一デザインシステム</h2></div><span>全 ${civicSystems.length} 案</span></div>
     <p>同じ相談予約を、市民と職員の両側から。画面を切り替えて、案内の順序や情報の密度を比較できます。</p>
     <div class="system-grid">${civicSystems.map(system => `
-      <a class="system-link${system.secondWave ? " second-wave" : ""}" href="./systems/?theme=${system.id}">
+      <a class="system-link${system.secondWave || system.initialOnly ? " second-wave" : ""}" href="./systems/?theme=${system.id}">
         <img alt="" src="./systems/${system.image ?? system.id + ".webp"}">
         <div class="system-info">
-          <small>初期試作・実用画面</small><h3>${system.name}</h3><p>${system.principle}</p>
+          <small>${system.initialOnly ? "初期試作のみ" : "初期試作・実用画面"}</small><h3>${system.name}</h3><p>${system.principle}</p>
           ${system.palette.map(color => `<i style="background:${color}"></i>`).join("")}
         </div>
       </a>`).join("")}

@@ -1,6 +1,7 @@
 "use strict";
 const guidelines = {
   ...studyGuides,
+  ...explorations.guides,
   ...secondStudies.guides,
   blue: {
     source: ["19766", "糸満市のシンボル・市の魚 タマン"],
@@ -123,18 +124,22 @@ function navigation() {
     civicSystems[0];
   secondStudy = theme.secondWave;
   const requested = params.get("view");
-  const applied = Object.hasOwn(practical.views, requested);
+  const available = civicSystems.filter((item) => !item.initialOnly);
+  const applied =
+    !theme.initialOnly && Object.hasOwn(practical.views, requested);
   const choices = applied ? practical.views : views;
   view = Object.hasOwn(choices, requested) ? requested : "resident";
   document.title = `${theme.name}・${choices[view]}｜糸満意匠室`;
   document.querySelector("#stage").innerHTML = `
-    <a href="${destination(theme.id, "resident")}" ${applied ? "" : 'aria-current="page"'}>初期試作</a>
-    <a href="${destination(theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較</a>`;
+    <a href="${destination(theme.id, "resident")}" ${applied ? "" : 'aria-current="page"'}>初期試作 ${civicSystems.length}案</a>
+    ${theme.initialOnly ? "<span>この案は初期試作のみ</span>" : `<a href="${destination(theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較 ${available.length}案</a>`}`;
   document.querySelector("#views").classList.toggle("applied", applied);
-  document.querySelector("#themes").innerHTML = civicSystems
+  document.querySelector("#themes").innerHTML = (
+    applied ? available : civicSystems
+  )
     .map(
-      (item) =>
-        `<a href="${destination(item.id, view)}" ${item.secondWave ? 'class="second-wave"' : ""} ${item === theme ? 'aria-current="page"' : ""}>
+      (item, i) =>
+        `${item.initialOnly && !civicSystems[i - 1]?.initialOnly ? '<span class="prototype-label">新規研究 ・ 初期試作のみ</span>' : ""}<a href="${destination(item.id, view)}" ${item.secondWave || item.initialOnly ? 'class="second-wave"' : ""} ${item === theme ? 'aria-current="page"' : ""}>
       <img src="./${item.image ?? item.id + ".webp"}" alt="">${item.name}</a>`,
     )
     .join("");
@@ -155,11 +160,13 @@ function navigation() {
     <div><h2>${applied ? choices[view] + "の見どころ" : "市民と職員での使い分け"}</h2>
     <p>${applied ? practical.observations[theme.id][view] : guide.roles}</p>
     <a data-view href="${destination(theme.id, view === "guide" ? "resident" : "guide")}">${view === "guide" ? "市民向けを試す" : "設計と部品を見る"} →</a></div>`;
-  screenRoot.className = secondStudy
-    ? "study second " + theme.id
-    : theme.original
-      ? "study " + theme.id
-      : theme.id;
+  screenRoot.className = theme.initialOnly
+    ? "study exploration " + theme.id
+    : secondStudy
+      ? "study second " + theme.id
+      : theme.original
+        ? "study " + theme.id
+        : theme.id;
   renderScreen();
 }
 
@@ -217,13 +224,14 @@ function resident() {
         "模擬予約はここまでです。実際の予約や送信は行いません。",
       ) +
       `<section class="review panel"><h2 tabindex="-1">選んだ相談枠</h2>
-      ${secondStudy ? secondStudies.review() : ""}
+      ${theme.initialOnly ? explorations.review() : secondStudy ? secondStudies.review() : ""}
       ${receipt(services[state.topic], slots[state.time])}
       <button class="primary" id="edit">選び直す</button></section>`
     );
   }
   const action =
     '<button class="primary" type="submit">予約内容を確認する <span aria-hidden="true">→</span></button>';
+  if (theme.initialOnly) return explorations.booking(action);
   if (secondStudy) return secondStudies.booking(action);
   if (theme.original) return studyBooking(action);
   if (theme.id === "horizon") {
@@ -277,7 +285,7 @@ function detailButton(b) {
   const open = state.expanded.has(b.id);
   return `<button class="secondary" data-booking="${b.id}" aria-expanded="${open}" aria-controls="info-${b.id}" aria-label="${b.id} の詳細を${open ? "閉じる" : "開く"}">${open ? "閉じる" : "詳細"} <span aria-hidden="true">${open ? "−" : "＋"}</span></button>`;
 }
-function detail(b) {
+function detail(b, extra = "") {
   const task = [
     "相談内容と窓口を確認してください。",
     "担当窓口の確認が済んでいます。",
@@ -285,7 +293,7 @@ function detail(b) {
   ];
   return `<div class="detail" id="info-${b.id}" ${state.expanded.has(b.id) ? "" : "hidden"}>
     ${theme.id === "auction" ? `<span class="tag">${secondStudies.ticketCode(b)}</span>` : ""}
-    <strong>${theme.id === "light" ? b.id + "　" : ""}${day}　${b.time} から30分 ／ ${place(b.service)}</strong><p>${task[b.status]}</p></div>`;
+    <strong>${theme.id === "light" ? b.id + "　" : ""}${day}　${b.time} から30分 ／ ${place(b.service)}</strong><p>${task[b.status]}</p>${extra}</div>`;
 }
 function table(rows) {
   return `<table><caption>相談予約一覧</caption>
@@ -307,6 +315,7 @@ function visibleBookings() {
 }
 function staff() {
   const rows = visibleBookings();
+  if (theme.initialOnly) return explorations.desk(rows);
   if (secondStudy) return secondStudies.desk(rows);
   if (theme.original) return studyDesk(rows);
   const cards = theme.id === "hedge";
@@ -346,15 +355,15 @@ function guidePage() {
         <div class="panel">
           <h3>窓口相談</h3>
           <p class="notice"><b aria-hidden="true">ⓘ</b> 相談は1枠30分です。</p>
-          ${secondStudy ? secondStudies.components() : theme.id === "light" ? lightPicker() : theme.id === "horizon" ? selectBox("time", "希望時間", slots) : timeChoice()}
+          ${theme.initialOnly ? explorations.components() : secondStudy ? secondStudies.components() : theme.id === "light" ? lightPicker() : theme.id === "horizon" ? selectBox("time", "希望時間", slots) : timeChoice()}
           <div class="sample-links"><a data-view class="primary" href="${destination(theme.id, "resident")}">予約フォームへ →</a>
           <a data-view class="secondary" href="${destination(theme.id, "staff")}">受付一覧へ</a></div>
         </div>
         <h3>状態表示とテーブル</h3>
         ${table(bookings.slice(0, 3))}
       </section>
-      <section><h2>4つの画面への展開</h2><dl class="uses">
-        ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt><a data-view href="${destination(theme.id, Object.keys(practical.views)[i])}">${name} →</a></dt><dd>${guide.uses[i]}</dd></div>`).join("")}
+      <section><h2>4つの画面への展開${theme.initialOnly ? "方針（未実装）" : ""}</h2><dl class="uses">
+        ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt>${theme.initialOnly ? name : `<a data-view href="${destination(theme.id, Object.keys(practical.views)[i])}">${name} →</a>`}</dt><dd>${guide.uses[i]}</dd></div>`).join("")}
       </dl></section>
     </div>`
   );
@@ -367,6 +376,7 @@ function renderScreen() {
   }
   screenRoot.innerHTML = { resident, staff, guide: guidePage }[view]();
   if (theme.id === "lens") mountLenses();
+  if (theme.id === "casebook") explorations.update();
 }
 document.addEventListener("click", (event) => {
   const link = event.target.closest("#stage a, .compare a, a[data-view]");
@@ -400,9 +410,12 @@ screenRoot.addEventListener("change", (event) => {
   if (Object.hasOwn(practical.views, view)) return;
   const { name, value } = event.target;
   if (!name) return;
+  if (theme.id === "casebook" && name === "topic")
+    explorations.switchCase(value);
   if (name === "pair") [state.topic, state.time] = value.split("-");
   else state[name] = value;
   state.reviewing = false;
+  if (theme.initialOnly) explorations.update();
   if (secondStudy) secondStudies.update();
   if (theme.id === "tree" && name === "topic") updateBranch();
   if (name === "pair")
@@ -414,6 +427,7 @@ screenRoot.addEventListener("change", (event) => {
 screenRoot.addEventListener("submit", (event) => {
   if (Object.hasOwn(practical.views, view)) return;
   event.preventDefault();
+  explorations.rememberConfirmation();
   state.reviewing = true;
   renderScreen();
   screenRoot.querySelector("h2").focus();
@@ -422,6 +436,7 @@ screenRoot.addEventListener("click", (event) => {
   if (Object.hasOwn(practical.views, view)) return;
   const button = event.target.closest("button");
   if (!button) return;
+  if (theme.initialOnly && explorations.handle(button)) return;
   if (secondStudy && secondStudies.handle(button)) return;
   if (button.id === "edit") {
     state.reviewing = false;
@@ -444,6 +459,7 @@ screenRoot.addEventListener("click", (event) => {
       "aria-label",
       id + (open ? " の詳細を閉じる" : " の詳細を開く"),
     );
+    if (theme.id === "casebook" && view === "staff") explorations.update();
     if (secondStudy && view === "staff") secondStudies.expansion(id, open);
     button.innerHTML = open
       ? '閉じる <span aria-hidden="true">−</span>'
