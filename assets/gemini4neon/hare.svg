@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="三村のハーレー：三艘のサバニと航跡">
+  <rect width="640" height="420" fill="#f3f6f8"/>
+  <rect x="0" y="0" width="640" height="140" fill="#13334c"/>
+  <rect x="0" y="140" width="640" height="140" fill="#9b2c2c"/>
+  <rect x="0" y="280" width="640" height="140" fill="#1d4ed8"/>
+  <g stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" fill="none">
+    <path d="M0 70 Q80 56 160 70 T320 70 T480 70 T640 70"/>
+    <path d="M0 210 Q80 196 160 210 T320 210 T480 210 T640 210"/>
+    <path d="M0 350 Q80 336 160 350 T320 350 T480 350 T640 350"/>
+  </g>
+  <g fill="#fdfcf7">
+    <path d="M120 70 C180 52 300 52 390 70 C300 84 180 84 120 70 Z"/>
+    <path d="M200 210 C260 192 380 192 470 210 C380 224 260 224 200 210 Z"/>
+    <path d="M160 350 C220 332 340 332 430 350 C340 364 220 364 160 350 Z"/>
+  </g>
+  <g stroke="#f6ad55" stroke-width="4" stroke-linecap="round">
+    <line x1="190" y1="54" x2="174" y2="92"/>
+    <line x1="250" y1="54" x2="234" y2="92"/>
+    <line x1="310" y1="54" x2="294" y2="92"/>
+    <line x1="270" y1="194" x2="254" y2="232"/>
+    <line x1="330" y1="194" x2="314" y2="232"/>
+    <line x1="390" y1="194" x2="374" y2="232"/>
+    <line x1="230" y1="334" x2="214" y2="372"/>
+    <line x1="290" y1="334" x2="274" y2="372"/>
+    <line x1="350" y1="334" x2="334" y2="372"/>
+  </g>
+</svg>

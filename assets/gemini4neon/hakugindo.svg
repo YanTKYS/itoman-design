@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="白銀堂の間合い：石筍と静かな余白">
+  <rect width="640" height="420" fill="#f4f1ea"/>
+  <rect x="40" y="36" width="560" height="348" fill="none" stroke="#c8c1b4" stroke-width="2"/>
+  <line x1="320" y1="64" x2="320" y2="356" stroke="#d9d3c7" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <path d="M180 356 L210 180 C216 146 244 134 260 166 L284 356 Z" fill="#5c574f"/>
+  <path d="M356 356 L380 210 C388 184 414 184 424 212 L456 356 Z" fill="#827b70"/>
+  <circle cx="320" cy="128" r="34" fill="#6b7c68" fill-opacity="0.22"/>
+  <circle cx="320" cy="128" r="14" fill="#4f634c"/>
+  <line x1="120" y1="356" x2="520" y2="356" stroke="#3a3630" stroke-width="2"/>
+</svg>

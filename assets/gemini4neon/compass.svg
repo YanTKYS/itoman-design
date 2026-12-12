@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="万次郎の羅針盤：海図とコンパス">
+  <rect width="640" height="420" fill="#f6efe0"/>
+  <g stroke="#1e3a5f" stroke-opacity="0.14" stroke-width="1">
+    <line x1="0" y1="70" x2="640" y2="70"/>
+    <line x1="0" y1="140" x2="640" y2="140"/>
+    <line x1="0" y1="210" x2="640" y2="210"/>
+    <line x1="0" y1="280" x2="640" y2="280"/>
+    <line x1="0" y1="350" x2="640" y2="350"/>
+    <line x1="128" y1="0" x2="128" y2="420"/>
+    <line x1="256" y1="0" x2="256" y2="420"/>
+    <line x1="384" y1="0" x2="384" y2="420"/>
+    <line x1="512" y1="0" x2="512" y2="420"/>
+  </g>
+  <circle cx="320" cy="210" r="124" fill="none" stroke="#1e3a5f" stroke-width="3"/>
+  <circle cx="320" cy="210" r="96" fill="none" stroke="#b4832c" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <polygon points="320,96 340,210 320,192 300,210" fill="#b4832c"/>
+  <polygon points="320,324 340,210 320,228 300,210" fill="#1e3a5f"/>
+  <polygon points="434,210 320,190 338,210 320,230" fill="#1e3a5f" fill-opacity="0.7"/>
+  <polygon points="206,210 320,190 302,210 320,230" fill="#b4832c" fill-opacity="0.7"/>
+  <circle cx="320" cy="210" r="10" fill="#f6efe0" stroke="#1e3a5f" stroke-width="3"/>
+</svg>

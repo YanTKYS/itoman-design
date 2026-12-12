@@ -8,7 +8,7 @@
 
 一覧から意匠を選ぶと、同じお知らせの展開、相談枠の選択、予約内容の確認・修正を試せます。各画面の上部から別の意匠に移動できます。
 
-一覧・切り替えは制作担当ごとに分かれています。Astra 6.2（Issue #1）、Opus（Issue #3）、Astra 6.3（Issue #5）の各5案、計15案を、同じお知らせ3件と相談予約で比較できます。
+一覧・切り替えは制作担当ごとに分かれています。Astra 6.2（Issue #1）、Opus（Issue #3）、Astra 6.3（Issue #5）、Gemini 4 Neon（Issue #7）の各5案、計20案を、同じお知らせ3件と相談予約で比較できます。
 
 ### Astra 6.2 制作の5案
 
@@ -43,5 +43,17 @@ Opus の5案は `opus/`（`opus.js`・`opus.css`）と `assets/opus/`（自作�
 | まちの店先 | 店先に見立てた各記事から関連する相談内容を引き継ぐ | [海人のまちめぐりコース・糸満市場いとま〜る](https://www.city.itoman.lg.jp/site/kankou-navi/15728.html) |
 | 喜屋武の石積み | 野面積みを模した大小の面で全文を比較し、時間帯から選ぶ | [歴史散策めぐりコース・具志川城跡](https://www.city.itoman.lg.jp/site/kankou-navi/15698.html) |
 | 山巓毛の余韻 | 鉦の響きを表す円で記事を切り替え、短い文の中で予約条件を指定 | [海人のまちめぐりコース・山巓毛](https://www.city.itoman.lg.jp/site/kankou-navi/15728.html) |
+
+### Gemini 4 Neon 制作の5案
+
+一覧の「Gemini 4 Neon ↓」から選び、各画面の切り替えナビから他の案に移動できます。実装は `gemini4neon/`、自作の SVG 図版は `assets/gemini4neon/` にまとめ、既存15案の個別実装・スタイルは変更していません。
+
+| 意匠 | 比較のポイント | 着想に使った糸満市の資料 |
+| --- | --- | --- |
+| 三村のハーレー | 3レーン並列のお知らせ比較と、航跡プログレスバーで進む3ステップ予約 | [市指定無形民俗文化財 糸満ハーレー](https://www.city.itoman.lg.jp/soshiki/31/21600.html)、[糸満のハーリー・ハーレー](https://www.city.itoman.lg.jp/site/kankou-navi/15706.html) |
+| 白銀堂の間合い | 黄金言葉に着想を得た余白設計と、誤操作を防ぐ二段階確認の予約 | [白銀堂](https://www.city.itoman.lg.jp/site/kankou-navi/1822.html) |
+| 琉球ガラスの器 | 透過フォーカスで読むお知らせと、ピル選択が即座に澄むライブ確認盤 | [いとまんの特産品・名産品（琉球ガラス）](https://www.city.itoman.lg.jp/site/kankou-navi/15968.html) |
+| 平和の礎の円弧 | 日の出の方位線になぞらえた中心軸と縦罫線で迷わず読む厳格な構成 | [平和祈念公園・平和の礎](https://www.city.itoman.lg.jp/site/kankou-navi/1833.html) |
+| 万次郎の羅針盤 | 海図の座標付き航海日誌タブと、相談内容×時間帯の方位マトリクス予約 | [ジョン万次郎 上陸の地](https://www.city.itoman.lg.jp/site/kankou-navi/1873.html)、[大度浜海岸（ジョン万ビーチ）](https://www.city.itoman.lg.jp/site/kankou-navi/1810.html) |
 
 各案の着想・設計思想・適した用途・出典の全文は、それぞれの画面下部「意匠の背景」と一覧の研究ノートにあります。日日のこよみの曜日・旧暦は、架空のお知らせの日付を2026年とみなした参考表示です。
