@@ -104,25 +104,9 @@ const researchNote = (c) =>
       : `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><a href="${source(c)}">糸満市「${c.doc}」 ↗</a></details>`;
 const switcher = (c) =>
   `<div class="switcher"><a href="./#collection">← 一覧</a>${groups.map((g) => `<nav aria-label="${g.by} の意匠を切り替える">${badge(g)}${g.items.map((x) => `<a href="${link(x)}" ${x === c ? 'aria-current="page"' : ""}>${x.name}</a>`).join("")}</nav>`).join("")}</div>`;
-function systemsGallery() {
-  return `<section id="systems">
-    <div class="sectionhead"><div><p class="eyebrow">CIVIC DESIGN SYSTEMS</p>
-      <h2>統一デザインシステム</h2></div><span>全 ${civicSystems.length} 案</span></div>
-    <p>同じ相談予約を、市民と職員の両側から。画面を切り替えて、案内の順序や情報の密度を比較できます。</p>
-    <div class="system-grid">${civicSystems.map(system => `
-      <a class="system-link${system.secondWave || system.exploration ? " second-wave" : ""}" href="./systems/?theme=${system.id}">
-        <img alt="" src="./systems/${system.image ?? system.id + ".webp"}">
-        <div class="system-info">
-          <small>初期試作・実用画面</small><h3>${system.name}</h3><p>${system.principle}</p>
-          ${system.palette.map(color => `<i style="background:${color}"></i>`).join("")}
-        </div>
-      </a>`).join("")}
-    </div>
-  </section>`;
-}
 function gallery() {
-  main.innerHTML = `<section class="hero"><div class="intro"><p class="eyebrow"><i></i> ITOMAN DESIGN STUDIES</p><h1>糸満の風土を、<br>画面のかたちに。</h1><p class="lead">糸満の海と暮らしから着想した行政UIのデザイン研究。<br>市民と職員をつなぐ統一設計と、個別の画面を試せます。</p><div class="study-links"><a class="cta" href="#systems">統一デザインシステム <span>↓</span></a><a href="#collection">個別デザイン研究 ${all.length}案 ↓</a></div></div><figure class="cover"><img src="./assets/uminchu.webp" alt="深い青緑の海に帆を張る二艘の舟と黄土色の太陽を描いた版画風の図案"><figcaption><span>図版 01　海人の航路</span><small>ITOMAN, OKINAWA</small></figcaption></figure></section>
- ${systemsGallery()}
+  main.innerHTML = `<section class="hero"><div class="intro"><p class="eyebrow"><i></i> ITOMAN DESIGN STUDIES</p><h1>糸満の風土を、<br>画面のかたちに。</h1><p class="lead">糸満の海と暮らしから着想した行政UIのデザイン研究。<br>目的から18案を探し、同じ場面で2案を比べられます。</p><div class="study-links"><a class="cta" href="#systems">統一18案を探す・比べる <span>↓</span></a><a href="#collection">個別デザイン研究 ${all.length}案 ↓</a></div></div><figure class="cover"><img src="./assets/uminchu.webp" alt="深い青緑の海に帆を張る二艘の舟と黄土色の太陽を描いた版画風の図案"><figcaption><span>図版 01　海人の航路</span><small>ITOMAN, OKINAWA</small></figcaption></figure></section>
+ <section id="systems" aria-labelledby="systems-title"></section>
  <section id="collection"><div class="sectionhead"><div><p class="eyebrow">DESIGN COLLECTION</p><h2>個別デザイン研究</h2></div><span>全 ${all.length} 案</span></div><nav class="group-links" aria-label="制作グループへ移動">${groups.map(g => `<a href="#group-${g.id}">${g.by} ↓</a>`).join("")}</nav>${groups.map((g) => `<section class="group" aria-labelledby="group-${g.id}"><div class="grouphead"><h3 id="group-${g.id}">${badge(g)}${g.items.length}つの意匠</h3><p>${g.note}</p></div><div class="cards">${g.items.map((c, i) => card(c, i, g)).join("")}</div></section>`).join("")}</section>
  <section id="research"><div class="sectionhead"><div><p class="eyebrow">FIELD NOTES</p><h2>研究ノート</h2></div></div><p>市の公開資料を読み、地域の特徴を文字・余白・情報の並べ方に取り入れました。画面内の行政情報はすべて架空です。</p>${groups.map((g) => `<h3 class="notehead">${badge(g)}${g.items.length}案の設計と出典</h3>${g.items.map(researchNote).join("")}`).join("")}</section>`;
 }
@@ -161,6 +145,9 @@ else if (active && groupOf(active).id === "astra63")
 else if (active && groupOf(active).by === "Opus")
   window.OPUS.render(active, { main, news, switcher: switcher(active) });
 else if (active) citizen(active);
-else gallery();
+else {
+  gallery();
+  mountGallery(document.querySelector("#systems"));
+}
 if (location.hash)
   document.getElementById(location.hash.slice(1))?.scrollIntoView();

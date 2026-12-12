@@ -4,16 +4,6 @@
   margin-bottom: 12px;
   font-weight: bold;
 }
-#themes {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  width: 100%;
-}
-#themes a {
-  justify-content: center;
-  padding: 5px;
-  gap: 6px;
-}
 .compare {
   justify-content: center;
   gap: 12px;
@@ -21,21 +11,6 @@
 .compare #views a {
   justify-content: center;
 }
-@media (max-width: 1150px) {
-  #themes {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-@media (max-width: 610px) {
-  #themes a {
-    padding: 3px;
-    font-size: clamp(12px, 3.4vw, 14px);
-  }
-  #themes img {
-    display: none;
-  }
-}
-
 /* 追加5案だけの共通部品 */
 .study {
   --surface: #fff;
