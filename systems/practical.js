@@ -13,6 +13,56 @@ const practical = (() => {
     dashboard: "chart",
   };
   const observations = {
+    alley: {
+      portal:
+        "開いた記事への道順と、途中の申請へ戻る入口を残します。再開は同じページ内で試す操作です。",
+      apply:
+        "道しるべから未入力の欄や、確認後に直したい欄に戻れます。再読み込みで入力は消えます。",
+      office:
+        "直近3件に、開いた時点の検索・状態条件で戻れます。状態が変わり対象外になった場合は、状態の絞り込みを解除します。",
+      dashboard:
+        "期間を保ったまま推移と内訳に移動し、上の期間選択へ戻れます。前の期間の数値と同時には比較できません。",
+    },
+    knot: {
+      portal:
+        "同じ分野の二つの記事を相互につなぎ、申請前にもう一方を確認できます。関連付けは分野単位です。",
+      apply:
+        "相談内容と予定を並べ、片方だけを変更できます。方法を替えると会場と機器が切り替わり、該当する方だけを確認します。",
+      office:
+        "分野か相談開始時刻で共通する案件を強調します。件数は絞り込み全体と今のページを区別し、受付順を維持します。",
+      dashboard:
+        "分野を選ぶと、同じ分野の窓口とオンラインの受付・完了が対になります。件数が少ない分野では率だけで判断できません。",
+    },
+    market: {
+      portal:
+        "店先ごとに記事と相談先を並べます。記事内のリンクから進むと、本文も申請に引き継がれます。",
+      apply:
+        "参照元を読み返しながら分野を変更できます。分野から直接進んだ場合は元記事がありません。",
+      office:
+        "同じ分野の案内を案件の隣で読めます。市民がどの記事を見たかは職員に共有しません。",
+      dashboard:
+        "分野ごとの受付と関連案内を並べます。台帳に流入元はないため、記事ごとの申請数は集計できません。",
+    },
+    glass: {
+      portal:
+        "絞り込んだ記事の数を全記事数と対にし、選択中の分野を示します。本文は一度に一件ずつ開けます。",
+      apply:
+        "表示中の必須項目を入力済み・未入力・要確認に分けます。相談方法を選ぶと会場または機器が加わり、分母が一つ増えます。",
+      office:
+        "台帳全体に占める検索・状態の一致件数を輪と数字で示します。ページの表示件数は別に示します。",
+      dashboard:
+        "選んだ期間の受付件数を分母に、完了数と未完了の内訳を示します。期間を変えると分母も変わります。",
+    },
+    auction: {
+      portal:
+        "分野の英字を記事と相談先に付け、同じ印を追えるようにしました。時刻の番号は申請時に決まります。",
+      apply:
+        "分野と開始時刻から符号を作り、入力中の控えと確認画面に表示します。希望日は符号に含まれません。",
+      office:
+        "符号を選ぶと該当する全ページを検索できます。同じ符号の案件は、固有の受付番号で区別します。",
+      dashboard:
+        "分野と時刻の符号ごとに期間内の受付・完了を集計し、該当する受付番号と処理状態をすべて開けます。",
+    },
     lens: {
       portal:
         "表示レンズで文字と明暗差を調整できます。拡大時は入口と記事を縦に並べ、長い見出しにも幅を残します。",
@@ -213,29 +263,64 @@ const practical = (() => {
     date: ["7月6日（月）", "7月7日（火）", "7月8日（水）"],
     time: ["09:30", "11:00", "14:00"],
   };
-  function startApplication(value) {
+  // 参照元は申請の入口でだけ更新する。閲覧中の記事や職員の台帳とは独立。
+  let sourcePost;
+  const recentCases = [];
+  let pairedField = 0;
+  let relation = null;
+  // 職員側の併読用。申請で参照した記事とは共有しない。
+  const officeNotices = new Set();
+  function startApplication(value, article) {
+    sourcePost = posts[article];
     draft.field = value;
     checking = false;
     validated = false;
   }
 
+  function fieldStamp(i) {
+    return `<span class="field-stamp">${secondStudies.letters[i]}</span>`;
+  }
+  function rememberNotices(root) {
+    // 詳細を切り替える直前に、職員が併読中の案内を記録する。
+    for (const item of root.querySelectorAll("[data-notice]")) {
+      const index = Number(item.dataset.notice);
+      if (item.open) officeNotices.add(index);
+      else officeNotices.delete(index);
+    }
+  }
+  function relatedPosts(field, office = false) {
+    return posts
+      .map(([date, category, title, body], index) => {
+        if (category !== field) return "";
+        const attrs = office
+          ? `data-notice="${index}" ${officeNotices.has(index) ? "open" : ""}`
+          : "";
+        return `<details ${attrs}><summary>${date}　${title}</summary><p>${body}</p></details>`;
+      })
+      .join("");
+  }
   function portal(id) {
     const links = fields.map(
       (f, i) => `
       <a data-view data-field="${i}" href="${destination(id, "apply")}&field=${i}">
-        ${icon(f.icon)}<span><strong>${f.name}${id === "tree" ? "の相談を申し込む" : ""}</strong><small>${f.hint}</small></span><b aria-hidden="true">→</b>
+        ${id === "auction" ? fieldStamp(i) : icon(f.icon)}<span><strong>${f.name}${id === "tree" ? "の相談を申し込む" : ""}</strong><small>${f.hint}</small></span><b aria-hidden="true">→</b>
       </a>`,
     );
     const articles = posts.map(([date, category, title, body], i) => {
       if (filter.category !== -1 && filter.category !== category) return "";
       const open = filter.openPost === i;
+      const related =
+        id === "knot"
+          ? posts.findIndex((p, j) => j !== i && p[1] === category)
+          : -1;
       return `<article>
         <button class="post-title" data-post="${i}" aria-expanded="${open}" aria-controls="post-${i}">
           <time datetime="2026-${date.replace(".", "-")}">${date}</time>
-          <small>${fields[category].name}</small><strong>${title}</strong><b aria-hidden="true">${open ? "−" : "＋"}</b>
+          <small>${id === "auction" ? fieldStamp(category) : ""}${fields[category].name}</small><strong>${title}</strong><b aria-hidden="true">${open ? "−" : "＋"}</b>
         </button>
         <div id="post-${i}" class="post-content" ${open ? "" : "hidden"}><p>${body}</p>
-          <a data-view data-field="${category}" href="${destination(id, "apply")}&field=${category}">${fields[category].name}の相談を申し込む →</a>
+          <a data-view data-article="${i}" data-field="${category}" href="${destination(id, "apply")}&field=${category}">${fields[category].name}の相談を申し込む →</a>
+          ${related < 0 ? "" : `<button class="related" data-related="${related}">同じ分野の記事へ　${posts[related][2]} →</button>`}
         </div></article>`;
     });
     const categories = `<div class="categories" role="group" aria-label="分野で絞り込む">
@@ -277,18 +362,42 @@ const practical = (() => {
         )
         .join("")}</div>`;
     }
+    let intro = "";
+    if (id === "market") {
+      const order = fields
+        .map((_, i) => i)
+        .sort(
+          (a, b) =>
+            Number(b === filter.category) - Number(a === filter.category),
+        );
+      news = `<div class="stalls">${order.map((i) => `<section class="stall-${i}"><div class="paths">${links[i]}</div>${filter.category === -1 || filter.category === i ? `<div class="posts">${articles.filter((_, j) => posts[j][1] === i).join("")}</div>` : ""}</section>`).join("")}</div>`;
+    }
+    if (id === "glass") {
+      intro = secondStudies.meter(
+        articles.filter(Boolean).length,
+        posts.length,
+        "表示中 / 全記事",
+        fields[filter.category]?.name || "すべての分野",
+      );
+    }
+    if (id === "alley") {
+      const started = Object.values(draft).some(Boolean);
+      intro = `<div class="route-bar"><strong>案内</strong> → ${fields[filter.category]?.name || "すべての分野"}${filter.openPost === null ? "" : ` → <button data-related="${filter.openPost}">${posts[filter.openPost][2]}</button>`}
+      ${started ? `<a data-view data-resume href="${destination(id, "apply")}">${checking ? "確認画面に戻る" : "申請の続きへ"}（模擬） →</a>` : ""}</div>`;
+    }
     const newsFirst = id === "peace" || id === "tide";
     const heading = newsFirst
       ? `<div class="news-heading"><h2>新着情報</h2>
          <button data-paths>相談の申請先へ <span aria-hidden="true">↓</span></button></div>`
       : `<h2>${id === "tree" ? "分野別の相談と新着情報" : "新着情報"}</h2>`;
-    const updates = `<section>${heading}${categories}${news}</section>`;
+    const updates = `<section>${heading}${categories}${id === "glass" ? intro : ""}${news}</section>`;
     return (
       banner("暮らしの案内", "分野別の相談申請と、地域の新着情報") +
       `<div class="work-area">
         <aside class="urgent"><strong>重要</strong><span>7月1日（水）は設備点検のため、本館の相談窓口は午後から開きます。</span></aside>
         <div class="portal-layout">
-          ${id === "tree" ? updates : newsFirst ? updates + paths : paths + updates}
+          ${id === "alley" ? intro : ""}
+          ${id === "tree" || id === "market" ? updates : newsFirst ? updates + paths : paths + updates}
         </div>
       </div>`
     );
@@ -331,13 +440,20 @@ const practical = (() => {
     if (error(name)) return draft[name] ? "入力を確認" : "未選択";
     return name === "people" ? draft.people + "人" : options[name][draft[name]];
   }
+  function optionText(name, opt, i) {
+    if (theme.id === "auction") {
+      if (name === "field") return secondStudies.letters[i] + "　" + opt;
+      if (name === "time") return secondStudies.numbers[i] + "　" + opt;
+    }
+    return opt;
+  }
   function input(name) {
     const issue = validated ? error(name) : "";
     const attrs = `id="request-${name}" name="${name}" required aria-invalid="${Boolean(issue)}" aria-describedby="err-${name}"`;
     const control =
       name === "people"
         ? `<input type="text" inputmode="numeric" autocomplete="off" ${attrs}>`
-        : `<select ${attrs}><option value="">選んでください</option>${options[name].map((opt, i) => `<option value="${i}" ${draft[name] === String(i) ? "selected" : ""}>${opt}</option>`).join("")}</select>`;
+        : `<select ${attrs}><option value="">選んでください</option>${options[name].map((opt, i) => `<option value="${i}" ${draft[name] === String(i) ? "selected" : ""}>${optionText(name, opt, i)}</option>`).join("")}</select>`;
     return `<div class="form-row"><label for="request-${name}">${labels[name]}${name === "people" ? "（1〜5人）" : ""}</label>
       <div>${control}<span class="invalid" id="err-${name}">${issue}</span></div></div>`;
   }
@@ -346,7 +462,7 @@ const practical = (() => {
       .flatMap(([, names]) =>
         names.map(
           (name) => `
-      <div><dt>${labels[name]}</dt><dd>${displayValue(name)}</dd></div>`,
+      <div><dt>${labels[name]}</dt><dd>${displayValue(name)}</dd>${id === "alley" ? `<button data-return-field="${name}" aria-label="${labels[name]}を修正">修正</button>` : ""}</div>`,
         ),
       )
       .join("")}</dl>`;
@@ -403,6 +519,54 @@ const practical = (() => {
       ? "担当　" + fields[draft.field].team
       : "分野を選ぶと担当係が表示されます。";
   }
+  function formGuide(id) {
+    const names = formGroups(id).flatMap(([, items]) => items);
+    if (id === "alley") {
+      const next = names.find((name) => error(name));
+      return `<h2>申請の道しるべ</h2><p>同じページ内で再開できます（模擬）。再読み込みで消えます。</p>
+        <nav aria-label="入力欄に移動">${names
+          .map(
+            (name, i) => `<button type="button" data-return-field="${name}">
+        <span class="marker" ${name === next ? 'aria-current="step"' : ""}>${i + 1}</span>
+        <span>${labels[name]}<small>${displayValue(name)}${name === next ? " ・ 次の項目" : ""}</small></span></button>`,
+          )
+          .join("")}</nav>`;
+    }
+    if (id === "knot") {
+      const side = (name, title, value) =>
+        `<button type="button" data-return-field="${name}">${title}を変更<strong>${value}</strong></button>`;
+      const method = extraField();
+      return `<div class="binding">${side("field", "相談内容", displayValue("field") + "・" + displayValue("way"))}<span aria-hidden="true">結</span>
+        ${side("date", "予定", appointmentText())}</div>
+        <p>${method ? `${labels[method]}　${displayValue(method)}　／　${method === "room" ? "機器" : "会場"}の指定は不要です。` : "相談方法で会場・機器のどちらを指定するかが決まります。"}</p>`;
+    }
+    if (id === "market") {
+      return `<div class="reference">${
+        sourcePost
+          ? `<h2>参照した案内　<small>${fields[sourcePost[1]].name}</small></h2>
+      <strong>${sourcePost[0]}　${sourcePost[2]}</strong><p>${sourcePost[3]}</p>`
+          : "参照した案内はありません。"
+      }
+      <p class="current-field">申請分野　<strong>${displayValue("field")}</strong>${sourcePost && draft.field && Number(draft.field) !== sourcePost[1] ? "（参照元とは別の分野）" : ""}</p></div>`;
+    }
+    if (id === "glass") {
+      const missing = names.filter((n) => !draft[n]).length;
+      const invalid = names.filter((n) => draft[n] && error(n)).length;
+      return (
+        secondStudies.meter(
+          names.length - missing - invalid,
+          names.length,
+          "入力済み / 必須",
+          `未入力 ${missing}件　要確認 ${invalid}件`,
+        ) + (checking ? "" : recap(id))
+      );
+    }
+    if (id === "auction") {
+      return `<div class="stub"><b>照合符号</b><strong>${secondStudies.code(draft.field, draft.time)}</strong></div>
+        <p>分野と開始時刻の組です。受付番号は発行されません。</p>${checking ? "" : recap(id)}`;
+    }
+    return "";
+  }
   function application(id) {
     if (checking)
       return (
@@ -410,7 +574,7 @@ const practical = (() => {
           "申請内容の確認",
           "この試作は確認までです。申請内容は送信されません。",
         ) +
-        `<div class="panel review"><h2 tabindex="-1">暮らしの相談申請</h2>${recap(id)}
+        `<div class="panel review"><h2 tabindex="-1">暮らしの相談申請</h2>${id === "alley" ? "" : formGuide(id)}${recap(id)}
         <button class="primary" data-edit>入力内容を修正する</button></div>`
       );
     const blocks = formGroups(id)
@@ -426,6 +590,7 @@ const practical = (() => {
         "すべての項目が必須です。架空の内容でお試しください。",
       ) +
       `<form id="request" class="work-area" novalidate>
+        ${secondStudy ? '<div class="form-guide" aria-live="polite"></div>' : ""}
         <div class="form-blocks">${blocks}</div>
         <aside>${id === "horizon" ? '<h2>入力中の控え</h2><div id="draft-summary">' + recap() + "</div>" : ""}
           <p role="alert" class="invalid" id="error-count"></p>
@@ -434,6 +599,8 @@ const practical = (() => {
     );
   }
   function updateFeedback(form) {
+    const guide = form.querySelector(".form-guide");
+    if (guide) guide.innerHTML = formGuide(theme.id);
     let count = 0;
     for (const step of form.querySelectorAll("fieldset")) {
       // 日時のラジオボタンは、同じ名前の選択肢全体を1項目として扱う。
@@ -463,8 +630,14 @@ const practical = (() => {
   function statusBadge(index) {
     return `<span class="badge status-${index}"><b aria-hidden="true">${["○", "✓", "◷"][index]}</b>${statuses[index]}</span>`;
   }
+  function caseCode(c) {
+    return secondStudies.code(c.field, options.time.indexOf(c.time));
+  }
+  // 符号は複数の受付に対応する。検索条件を保つため、どのテーマでも完全一致で検索できる。
   function searchResults() {
     const query = filter.query.trim().normalize("NFKC").toLowerCase();
+    if (/^[a-c]-0[1-3]$/.test(query))
+      return cases.filter((c) => caseCode(c) === query.toUpperCase());
     return cases.filter((c) => {
       const f = fields[c.field];
       return [c.id, f.name, f.team, c.way].some((text) =>
@@ -482,6 +655,23 @@ const practical = (() => {
       <label>状態を変更<select id="status-${c.id}">${statuses.map((label, i) => `<option value="${i}" ${i === (c.pendingStatus ?? c.status) ? "selected" : ""}>${label}</option>`).join("")}</select></label>
       <button class="primary" data-save="${c.id}">状態を反映</button>
     </div>`;
+    if (secondStudy) {
+      const label = `<strong class="code">${c.id}</strong><span class="received">受付 ${c.date}</span>`;
+      const topic = `<strong>${field.name}</strong><small>${field.team}</small>`;
+      const method = `<span class="method">${c.way}</span>`;
+      const when = `<span class="slot-time">相談 ${c.time}</span>`;
+      const actions = statusBadge(c.status) + toggle;
+      let body;
+      if (id === "knot")
+        body = `${label}<button class="match" data-pair="field" data-value="${c.field}" aria-pressed="${relation?.key === "field" && relation.value === String(c.field)}">${topic}</button>
+         <span class="joint" aria-hidden="true"></span><button class="match" data-pair="time" data-value="${c.time}" aria-pressed="${relation?.key === "time" && relation.value === c.time}">${when}</button>${method}${actions}`;
+      else if (id === "market") body = `${label}${method}${when}${actions}`;
+      else if (id === "glass")
+        body = `<div class="case-head">${label}${statusBadge(c.status)}</div><div class="case-topic">${topic}</div><div class="case-foot">${method}${when}${toggle}</div>`;
+      else
+        body = `${id === "auction" ? `<strong class="tag">${caseCode(c)}</strong>` : ""}${label}<span class="case-topic">${topic}</span>${method}${when}${actions}`;
+      return `<article class="slip"><div class="case-line">${body}</div>${detail}</article>`;
+    }
     const team = `${field.team} <span class="method">${c.way}</span>`;
     if (id === "light")
       return `<article class="case-ticket">
@@ -517,6 +707,27 @@ const practical = (() => {
   }
   function caseList(id, visible, rows) {
     const entries = (items) => items.map((c) => officeRow(c, id)).join("");
+    if (id === "alley") return `<div class="trail">${entries(visible)}</div>`;
+    if (id === "glass") return `<div class="vessels">${entries(visible)}</div>`;
+    if (id === "auction") return entries(visible);
+    if (id === "knot") {
+      const matches = (c) => String(c[relation.key]) === relation.value;
+      const count = relation
+        ? `${relation.label}で一致　このページ ${visible.filter(matches).length}件 ／ 絞り込み全体 ${rows.filter(matches).length}件`
+        : "分野か相談時刻を押すと、同じ条件の受付を示します。";
+      return `<div class="relations"><span role="status">${count}</span>${relation ? "<button data-unpair>強調を解除</button>" : ""}</div>${entries(visible)}`;
+    }
+    if (id === "market") {
+      return fields
+        .map((f, i) => {
+          const group = visible.filter((c) => c.field === i);
+          return group.length
+            ? `<section class="market-group stall-${i}"><aside><h3>${f.name}　${group.length}件</h3><p>${f.team} ・ このページ</p>
+        <strong>分野の関連案内</strong>${relatedPosts(i, true)}</aside><div>${entries(group)}</div></section>`
+            : "";
+        })
+        .join("");
+    }
     if (id === "light") {
       // ページングの後に分類する。交点の全件数は検索・状態で絞った全ページから数える。
       return `<p class="key-note">分野 × 相談開始時刻　全件数は現在の検索・絞り込み条件に基づきます。</p>
@@ -578,6 +789,35 @@ const practical = (() => {
     return `<table><caption>相談申請の受付台帳</caption><thead><tr><th>受付番号</th><th>受付日</th><th>分野</th><th>担当・方法</th><th>状態</th><th>操作</th></tr></thead>${entries(visible)}</table>`;
   }
 
+  function officeSummary(id, rows) {
+    if (id === "alley")
+      return `<div class="recent"><strong>最近開いた案件</strong>${recentCases.map((c) => `<button data-revisit="${c.id}">↶ ${c.id}</button>`).join("") || "直近3件の検索条件と案件に戻れます（模擬）。"}</div>`;
+    if (id === "glass")
+      return secondStudies.meter(
+        rows.length,
+        cases.length,
+        "一致件数 / 全件",
+        `処理状態　${statuses[filter.status] || "すべて"}　・　検索${filter.query.trim() ? "あり" : "なし"}`,
+      );
+    return "";
+  }
+  function codeIndex(rows, report = false) {
+    return `<div class="code-index">${fields
+      .map(
+        (f, i) => `<section><h3>${fieldStamp(i)}${f.name}</h3>
+      ${options.time
+        .map((time, j) => {
+          const code = secondStudies.code(i, j);
+          const group = rows.filter((c) => caseCode(c) === code);
+          const key = `<b>${code}</b>　${time}　${group.length}件`;
+          if (!report) return `<button data-code="${code}">${key}</button>`;
+          return `<details><summary>${key}（完了 ${group.filter((c) => c.status === 1).length}件）</summary>
+          ${group.map((c) => `<p><strong>${c.id}</strong>　${c.date}${statusBadge(c.status)}</p>`).join("")}</details>`;
+        })
+        .join("")}</section>`,
+      )
+      .join("")}</div>`;
+  }
   function resultList(id) {
     const found = searchResults();
     const rows = found.filter(
@@ -586,7 +826,7 @@ const practical = (() => {
     const start = filter.page * pageSize;
     const visible = rows.slice(start, start + pageSize);
     const pages = Math.ceil(rows.length / pageSize);
-    return `<div class="filters" role="group" aria-label="処理状態で絞り込む">
+    return `${officeSummary(id, rows)}<div class="filters" role="group" aria-label="処理状態で絞り込む">
       ${["すべて", ...statuses]
         .map(
           (
@@ -612,9 +852,11 @@ const practical = (() => {
   function office(id) {
     return (
       banner("相談申請の受付", "2026年1〜6月　詳細で状態を変更できます。") +
-      `<div class="work-area"><div class="search-case">
+      `<div class="work-area">
+        ${id === "auction" ? `<details class="lookup-index"><summary>符号で検索　分野 × 相談開始時刻</summary><p>全96件の内訳です。符号を選ぶと検索条件を置き換え、全状態を表示します。</p>${codeIndex(cases)}</details>` : ""}
+        <div class="search-case">
         <label for="case-search">案件検索</label>
-        <input type="search" id="case-search" placeholder="受付番号・分野・担当・方法" autocomplete="off">
+        <input type="search" id="case-search" placeholder="${id === "auction" ? "符号・受付番号・分野・担当・方法" : "受付番号・分野・担当・方法"}" autocomplete="off">
         <button class="secondary" data-reset>条件をクリア</button></div>
         <p id="saved" role="status">${message}</p>
         <div class="results">${resultList(id)}</div>
@@ -683,6 +925,28 @@ const practical = (() => {
       </div></section>`;
   }
   function reportNotes(id, rows, total) {
+    if (id === "alley")
+      return `<nav class="route-bar" aria-label="集計の道しるべ">
+      <strong>${7 - filter.period}〜6月の受付</strong>
+      ${["月別の推移", "状態の内訳", "分野別の比較"].map((text, i) => `<button data-section="${["trend", "breakdown", "comparison"][i]}">${text} ↓</button>`).join("")}</nav>`;
+    if (id === "knot") {
+      const group = rows.filter((c) => c.field === pairedField);
+      return `<section class="paired-report"><h2>同じ分野の相談方法を比較</h2>
+        <div class="categories" role="group" aria-label="比較する分野">${fields.map((f, i) => `<button data-paired-field="${i}" aria-pressed="${pairedField === i}">${f.name}</button>`).join("")}</div>
+        <div class="binding">${ways
+          .map((way) => {
+            const items = group.filter((c) => c.way === way);
+            return `<div>${way}<strong>受付 ${items.length}件　完了 ${items.filter((c) => c.status === 1).length}件</strong></div>`;
+          })
+          .join(`<span aria-hidden="true">結</span>`)}</div></section>`;
+    }
+    if (id === "market")
+      return `<section class="field-news"><h2>分野別の受付と関連案内</h2><p>分野ごとの受付件数です。記事経由の件数は記録していません。</p>
+      <div class="stalls">${fields.map((f, i) => `<section class="stall-${i}"><h3>${f.name}　${rows.filter((c) => c.field === i).length}件</h3>${relatedPosts(i)}</section>`).join("")}</div></section>`;
+    if (id === "glass")
+      return `<div class="progress-summary" role="status">${secondStudies.meter(total.counts[1], total.total, `${7 - filter.period}〜6月の完了数 / 受付件数`, `未完了の内訳　未処理 ${total.counts[0]}件 ・ 対応中 ${total.counts[2]}件`)}</div>`;
+    if (id === "auction")
+      return `<section class="field-news"><h2>符号別の受付と処理結果</h2><p>分野と開始時刻の組を開くと、集計期間内の受付番号・受付日・状態を照合できます。</p>${codeIndex(rows, true)}</section>`;
     if (id === "light") return monthGrid(rows);
     if (id === "tree")
       return `<section class="bough"><h2>全受付 ${total.total}件の内訳</h2>
@@ -734,7 +998,27 @@ const practical = (() => {
     );
   }
 
+  function resume(root) {
+    if (checking) return root.querySelector(".review h2").focus();
+    const next = formGroups("alley")
+      .flatMap(([, names]) => names)
+      .find((name) => error(name));
+    root.querySelector(next ? "#request-" + next : "#request .primary").focus();
+  }
+
   function bindForm(root, id, refresh) {
+    root.addEventListener("click", (event) => {
+      const jump = event.target.closest("[data-return-field]");
+      if (!jump) return;
+      const selector = "#request-" + jump.dataset.returnField;
+      if (checking) {
+        checking = false;
+        refresh(selector);
+      }
+      const target = screenRoot.querySelector(selector);
+      target.focus();
+      target.scrollIntoView({ block: "center" });
+    });
     const form = root.querySelector("#request");
     if (!form) {
       root.querySelector("[data-edit]").onclick = () => {
@@ -781,10 +1065,12 @@ const practical = (() => {
     function update(focus, notification = "") {
       message = notification;
       root.querySelector("#saved").textContent = message;
+      if (id === "market") rememberNotices(list);
       list.innerHTML = resultList(id);
       if (focus) list.querySelector(focus).focus();
     }
     function clearPage() {
+      relation = null;
       filter.page = 0;
       filter.selected = null;
     }
@@ -803,11 +1089,57 @@ const practical = (() => {
       const current = cases.find((c) => c.id === filter.selected);
       current.pendingStatus = Number(event.target.value);
     };
+    const index = root.querySelector(".lookup-index");
+    if (index)
+      index.onclick = (event) => {
+        const button = event.target.closest("[data-code]");
+        if (!button) return;
+        filter.status = -1;
+        search.value = button.dataset.code;
+        search.oninput();
+        index.open = false;
+        list.querySelector("#found").focus();
+      };
     list.onclick = (event) => {
       const button = event.target.closest("button");
       if (!button) return;
       const data = button.dataset;
-      if (data.state) {
+      if (data.revisit) {
+        relation = null;
+        const saved = recentCases.find((c) => c.id === data.revisit);
+        filter.query = search.value = saved.query;
+        filter.status = saved.status;
+        const target = cases.find((c) => c.id === saved.id);
+        const changed = filter.status !== -1 && filter.status !== target.status;
+        if (changed) filter.status = -1;
+        const rows = searchResults().filter(
+          (c) => filter.status === -1 || filter.status === c.status,
+        );
+        filter.page = Math.floor(rows.indexOf(target) / pageSize);
+        filter.selected = target.id;
+        update(
+          `[data-case="${target.id}"]`,
+          changed
+            ? "案件の状態が変わったため、状態の絞り込みを解除しました。"
+            : "開いたときの検索条件に戻りました。",
+        );
+      } else if (button.hasAttribute("data-unpair")) {
+        relation = null;
+        update("#found");
+      } else if (data.pair) {
+        relation =
+          button.getAttribute("aria-pressed") === "true"
+            ? null
+            : {
+                key: data.pair,
+                value: data.value,
+                label:
+                  data.pair === "field" ? fields[data.value].name : data.value,
+              };
+        const ref = button.closest(".slip").querySelector("[data-case]")
+          .dataset.case;
+        update(`.slip:has([data-case="${ref}"]) [data-pair="${data.pair}"]`);
+      } else if (data.state) {
         filter.status = Number(data.state);
         clearPage();
         update('[aria-pressed="true"]');
@@ -823,6 +1155,16 @@ const practical = (() => {
           .scrollIntoView({ block: data.target ? "center" : "start" });
       } else if (data.case) {
         filter.selected = filter.selected === data.case ? null : data.case;
+        if (id === "alley" && filter.selected) {
+          const i = recentCases.findIndex((c) => c.id === data.case);
+          if (i !== -1) recentCases.splice(i, 1);
+          recentCases.unshift({
+            id: data.case,
+            query: filter.query,
+            status: filter.status,
+          });
+          recentCases.splice(3);
+        }
         update(`[data-case="${data.case}"]`);
       } else if (data.save) {
         const c = cases.find((c) => c.id === data.save);
@@ -841,7 +1183,7 @@ const practical = (() => {
         }
         update(
           removed ? "#found" : `[data-case="${c.id}"]`,
-          `${c.id} を「${statuses[c.status]}」に設定しました。${removed ? "絞り込みの対象から外れました。" : ""}`,
+          `${c.id}${id === "auction" ? "（符号 " + caseCode(c) + "）" : ""} を「${statuses[c.status]}」に設定しました。${removed ? "絞り込みの対象から外れました。" : ""}`,
         );
       }
     };
@@ -849,12 +1191,24 @@ const practical = (() => {
 
   const screens = { portal, apply: application, office, dashboard };
   function render(screen, view, id) {
+    rememberNotices(screen);
     screen.innerHTML = `<div class="practical ${view}">${screens[view](id)}</div>`;
     const root = screen.firstElementChild;
     if (id === "lens") mountLenses();
     function refresh(selector) {
       render(screen, view, id);
       screen.querySelector(selector).focus();
+    }
+    if (view === "dashboard" && id === "alley") {
+      for (const section of root.querySelectorAll(
+        ".trend,.breakdown,.comparison",
+      )) {
+        section.querySelector("h2").tabIndex = -1;
+        section.insertAdjacentHTML(
+          "beforeend",
+          '<button data-section="period">↑ 集計期間に戻る</button>',
+        );
+      }
     }
     if (view === "apply") bindForm(root, id, refresh);
     if (view === "office") bindOffice(root, id);
@@ -870,10 +1224,27 @@ const practical = (() => {
         filter.category = Number(data.category);
         filter.openPost = null;
         refresh('[data-category][aria-pressed="true"]');
+      } else if (data.related) {
+        filter.openPost = Number(data.related);
+        refresh(`[data-post="${data.related}"]`);
+        screen
+          .querySelector(`[data-post="${data.related}"]`)
+          .scrollIntoView({ block: "center" });
       } else if (data.post) {
         const i = Number(data.post);
         filter.openPost = filter.openPost === i ? null : i;
         refresh(`[data-post="${i}"]`);
+      } else if (data.section) {
+        const target = root.querySelector(
+          data.section === "period"
+            ? '[data-period][aria-pressed="true"]'
+            : `.${data.section} h2`,
+        );
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "start" });
+      } else if (data.pairedField) {
+        pairedField = Number(data.pairedField);
+        refresh('[data-paired-field][aria-pressed="true"]');
       } else if (data.period) {
         filter.period = Number(data.period);
         refresh('[data-period][aria-pressed="true"]');
@@ -883,5 +1254,5 @@ const practical = (() => {
   const initial = new URLSearchParams(location.search);
   if (initial.get("view") === "apply" && /^[0-2]$/.test(initial.get("field")))
     startApplication(initial.get("field"));
-  return { views, symbols, observations, render, startApplication };
+  return { views, symbols, observations, render, startApplication, resume };
 })();

@@ -69,7 +69,7 @@
   color: #456057;
   font-weight: 600;
 }
-/* PCでは実用画面のある8案の下に、第2弾の5案をひと並びにする */
+/* PCでは既存8案の下に、第2弾の5案をひと並びにする */
 @media (min-width: 1081px) {
   .system-grid {
     grid-template-columns: repeat(20, minmax(0, 1fr));
@@ -77,13 +77,13 @@
   .system-link {
     grid-column: span 5;
   }
-  .system-link.prototype {
+  .system-link.second-wave {
     grid-column: span 4;
   }
-  .prototype .system-info {
+  .second-wave .system-info {
     padding-inline: 14px;
   }
-  .prototype .system-info h3 {
+  .second-wave .system-info h3 {
     font-size: clamp(17px, 1.6vw, 23px);
   }
 }

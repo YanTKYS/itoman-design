@@ -121,24 +121,20 @@ function navigation() {
   theme =
     civicSystems.find((item) => item.id === params.get("theme")) ||
     civicSystems[0];
-  secondStudy = Object.hasOwn(secondStudies.guides, theme.id);
+  secondStudy = theme.secondWave;
   const requested = params.get("view");
-  const applied =
-    !theme.prototypeOnly && Object.hasOwn(practical.views, requested);
-  if (theme.prototypeOnly && Object.hasOwn(practical.views, requested))
-    history.replaceState(null, "", destination(theme.id, "resident"));
+  const applied = Object.hasOwn(practical.views, requested);
   const choices = applied ? practical.views : views;
   view = Object.hasOwn(choices, requested) ? requested : "resident";
   document.title = `${theme.name}・${choices[view]}｜糸満意匠室`;
   document.querySelector("#stage").innerHTML = `
     <a href="${destination(theme.id, "resident")}" ${applied ? "" : 'aria-current="page"'}>初期試作</a>
-    ${theme.prototypeOnly ? "<span>実用画面は未実装</span>" : `<a href="${destination(theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較</a>`}`;
+    <a href="${destination(theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較</a>`;
   document.querySelector("#views").classList.toggle("applied", applied);
   document.querySelector("#themes").innerHTML = civicSystems
-    .filter((item) => !applied || !item.prototypeOnly)
     .map(
       (item) =>
-        `<a href="${destination(item.id, view)}" ${item.prototypeOnly ? 'class="prototype"' : ""} ${item === theme ? 'aria-current="page"' : ""}>
+        `<a href="${destination(item.id, view)}" ${item.secondWave ? 'class="second-wave"' : ""} ${item === theme ? 'aria-current="page"' : ""}>
       <img src="./${item.image ?? item.id + ".webp"}" alt="">${item.name}</a>`,
     )
     .join("");
@@ -357,8 +353,8 @@ function guidePage() {
         <h3>状態表示とテーブル</h3>
         ${table(bookings.slice(0, 3))}
       </section>
-      <section><h2>4つの画面への展開${theme.prototypeOnly ? "方針（未実装）" : ""}</h2><dl class="uses">
-        ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt>${theme.prototypeOnly ? name : `<a data-view href="${destination(theme.id, Object.keys(practical.views)[i])}">${name} →</a>`}</dt><dd>${guide.uses[i]}</dd></div>`).join("")}
+      <section><h2>4つの画面への展開</h2><dl class="uses">
+        ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt><a data-view href="${destination(theme.id, Object.keys(practical.views)[i])}">${name} →</a></dt><dd>${guide.uses[i]}</dd></div>`).join("")}
       </dl></section>
     </div>`
   );
@@ -384,11 +380,14 @@ document.addEventListener("click", (event) => {
   )
     return;
   event.preventDefault();
-  if (link.dataset.field) practical.startApplication(link.dataset.field);
+  if (link.dataset.field)
+    practical.startApplication(link.dataset.field, link.dataset.article);
   const navId = link.parentElement.id;
   history.pushState(null, "", link.href);
   navigation();
-  if (link.hasAttribute("data-view")) {
+  if (link.hasAttribute("data-resume")) {
+    practical.resume(screenRoot);
+  } else if (link.hasAttribute("data-view")) {
     window.scrollTo(0, 0);
     screenRoot.focus({ preventScroll: true });
   } else {

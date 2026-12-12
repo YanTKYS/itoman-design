@@ -82,7 +82,7 @@ const civicSystems = [
     name: "スージグヮー",
     original: "o-suji",
     image: "../assets/opus/suji.svg",
-    prototypeOnly: true,
+    secondWave: true,
     principle: "今いる場所から、続きを始める。",
     overview:
       "石垣と赤瓦の路地を歩くように進む個別案。青紋の順路をさらに戻りやすくするため、選んだ内容と最近開いた受付を道しるべにしました。",
@@ -93,7 +93,7 @@ const civicSystems = [
     name: "大綱",
     original: "o-tsuna",
     image: "../assets/opus/tsuna.svg",
-    prototypeOnly: true,
+    secondWave: true,
     principle: "片方を残して、結び直す。",
     overview:
       "糸満大綱引で二本の綱を一本にするように、用件と時刻を結ぶ個別案。菊畑の灯りの交点とは違い、片方の条件だけを替えたり、共通する条件をたどったりできます。",
@@ -104,7 +104,7 @@ const civicSystems = [
     name: "まちの店先",
     original: "a63-market",
     image: "../assets/astra63/market.webp",
-    prototypeOnly: true,
+    secondWave: true,
     principle: "読んだ案内を、相談のそばに。",
     overview:
       "糸満の公設市場の軒先で尋ねるように、記事から相談を選ぶ個別案。祈りの丘のように説明から操作へ進んだ後も、元の記事と今の相談先の両方を確かめられます。",
@@ -115,7 +115,7 @@ const civicSystems = [
     name: "琉球ガラスの器",
     original: "g4n-ryukyuglass",
     image: "../assets/gemini4neon/ryukyuglass.svg",
-    prototypeOnly: true,
+    secondWave: true,
     principle: "操作の結果と、残りを映す。",
     overview:
       "琉球ガラスの気泡と光彩を映した個別案の即時プレビューを継承。真壁の地平の控えに加え、選択や展開のたびに、全体のどこまで進んだかを輪と数字で示します。",
@@ -126,7 +126,7 @@ const civicSystems = [
     name: "朝せりの札",
     original: "a63-auction",
     image: "../assets/astra63/auction.webp",
-    prototypeOnly: true,
+    secondWave: true,
     principle: "札と控えを、符号で照らし合わせる。",
     overview:
       "糸満漁港北区の朝せりに着想を得た番号札と伝票の個別案。真壁の地平の列を目で追う代わりに、用件と時間を示す短い符号で控えと受付を照合できます。",

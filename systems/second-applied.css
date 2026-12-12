@@ -1,0 +1,820 @@
+/* 第2弾の実用画面。共通の集計と申請には各案の操作部品を添える。 */
+.second .case-line {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 24px);
+  padding: 10px 16px;
+}
+.second .case-line .code {
+  font-weight: bold;
+}
+.case-topic {
+  flex: 1;
+}
+.case-topic small,
+.case-line .match small {
+  display: block;
+  font-size: 14px;
+}
+.case-line :is(.received, .slot-time) {
+  font-size: 14px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.second .case-line .secondary {
+  padding: 6px 12px;
+}
+.second .slip:has([aria-expanded="true"]) .case-line {
+  background: var(--wash);
+}
+.second .practical .slip {
+  min-width: 0;
+}
+.second .practical summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--key);
+  padding-block: 10px;
+  min-height: 44px;
+}
+.second .practical summary:hover {
+  text-decoration: underline;
+}
+.second .form-guide {
+  margin-bottom: 22px;
+}
+.second .form-guide p {
+  font-size: 15px;
+}
+.second .form-blocks legend {
+  background: var(--surface);
+  border-radius: var(--control);
+}
+.second .field-news {
+  margin-top: 26px;
+}
+.second .field-news h2 {
+  margin-bottom: 6px;
+}
+.second .post-title time {
+  white-space: nowrap;
+}
+
+/* スージグヮー */
+.alley .practical {
+  --secondary: #376452;
+}
+.route-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  background: #e7d7bf;
+  min-height: 52px;
+}
+.route-bar a,
+.route-bar button,
+.alley [data-section],
+.alley .receipt button {
+  font-weight: bold;
+  color: var(--key);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.route-bar a {
+  margin-left: auto;
+  padding-block: 9px;
+}
+.alley .portal-layout {
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+}
+.alley .portal .route-bar {
+  grid-column: 1/-1;
+}
+.alley .portal .paths {
+  grid-template-columns: 1fr;
+}
+.alley .paths a {
+  border-left: 5px solid var(--key);
+}
+.alley .posts {
+  padding: 0 20px;
+  background: var(--surface);
+}
+.alley #request {
+  display: grid;
+  grid-template-columns: 1fr 2.35fr;
+  gap: 0 var(--gap);
+}
+.alley #request .form-guide {
+  grid-row: 1/3;
+  padding-right: 16px;
+  border-right: 5px double var(--line);
+  margin: 0;
+}
+.alley .form-guide nav {
+  margin-top: 12px;
+}
+.alley .form-guide button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  position: relative;
+  text-align: left;
+  gap: 12px;
+  font-weight: bold;
+  padding: 7px 0;
+}
+.alley .form-guide button:not(:last-child)::before {
+  position: absolute;
+  content: "";
+  border-left: 3px solid var(--line);
+  height: 100%;
+  top: 50%;
+  left: 17px;
+}
+.alley .form-guide button:hover {
+  color: var(--key);
+}
+.alley .form-guide .marker {
+  flex: none;
+}
+.alley .form-guide small {
+  display: block;
+  font-weight: 500;
+  font-size: 14px;
+}
+.alley .receipt div {
+  grid-template-columns: 6em 1fr auto;
+  align-items: center;
+  padding-block: 6px;
+}
+.alley .report .route-bar {
+  margin-block: 18px;
+}
+.alley .report h2 {
+  scroll-margin-top: 18px;
+}
+.alley .report section button {
+  margin-top: 12px;
+}
+.alley .metrics > div {
+  border-top: 4px solid var(--key);
+}
+
+/* 大綱 */
+.knot .practical {
+  --secondary: #30271b;
+}
+.knot .paths a {
+  border: 0;
+  border-bottom: 4px double #a97927;
+}
+.knot .paths a:hover {
+  background: var(--text);
+  color: white;
+}
+.knot .paths a:hover :is(svg, b) {
+  color: #ffde99;
+}
+.knot .related {
+  margin-left: 18px;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.knot .post-content {
+  background: var(--surface);
+  padding: 16px;
+  border-left: 4px solid #b78226;
+}
+.knot .post-content a {
+  margin-block: 12px;
+}
+.knot .post-title small {
+  background: var(--text);
+  color: white;
+}
+.knot .form-guide,
+.knot .paired-report {
+  text-align: center;
+}
+.knot .practical .binding strong {
+  display: block;
+}
+.knot #request legend {
+  background: var(--text);
+  color: white;
+  padding: 6px 26px;
+  border-radius: 30px 0 0 30px;
+}
+.knot #request fieldset + fieldset legend {
+  background: var(--key);
+  border-radius: 0 30px 30px 0;
+}
+.knot .case-line .match {
+  min-width: 0;
+  flex: 1;
+}
+.knot .case-line .match[data-pair="time"] {
+  flex: 0 0 125px;
+}
+.knot .case-line:has([aria-pressed="true"]) .joint::after {
+  background: var(--key);
+}
+.knot .case-line:has([aria-pressed="true"]) .joint {
+  border-color: var(--key);
+}
+.knot .paired-report {
+  margin-top: 24px;
+  background: var(--surface);
+  padding: 20px;
+}
+.knot .paired-report .categories {
+  justify-content: center;
+}
+.knot .paired-report .binding {
+  margin: 16px auto 0;
+  max-width: 740px;
+}
+.knot .paired-report .binding div {
+  background: var(--text);
+  color: white;
+  border-radius: 44px 0 0 44px;
+  padding: 12px;
+}
+.knot .paired-report .binding div:last-child {
+  background: var(--key);
+  border-radius: 0 44px 44px 0;
+}
+
+/* まちの店先 */
+.market .practical {
+  --secondary: #b64127;
+}
+.market .practical .stalls {
+  margin-top: 18px;
+}
+.market .stalls .paths {
+  grid-template-columns: 1fr;
+  margin-bottom: 12px;
+}
+.market .stalls .paths a {
+  padding: 12px 10px;
+  border-color: var(--stripe);
+  color: var(--stripe);
+}
+.market .stalls .paths svg {
+  color: inherit;
+}
+.market .stalls .post-title {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.market .stalls .post-title small {
+  display: none;
+}
+.market .stalls .post-title strong {
+  order: 3;
+  width: 100%;
+}
+.market .post-content {
+  padding: 0 0 14px;
+}
+.market .reference {
+  padding: 20px;
+  background: #fffdf7;
+  border-top: 12px solid;
+  border-image: repeating-linear-gradient(
+      90deg,
+      #bd4827 0 23px,
+      #ffe2aa 23px 46px
+    )
+    12;
+}
+.market .reference h2 {
+  margin-bottom: 8px;
+}
+.market .current-field {
+  margin-top: 14px;
+  background: var(--wash);
+  padding: 10px 14px;
+  border-left: 4px solid var(--key);
+}
+.market .market-group {
+  display: grid;
+  grid-template-columns: 1fr 2.25fr;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 24px;
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+}
+.market-group aside {
+  background: var(--page);
+  padding: 12px 16px;
+  border-top: 8px solid var(--key);
+}
+.market-group.stall-0 aside {
+  border-color: #b64127;
+}
+.market-group.stall-2 aside {
+  border-color: #a75b0d;
+}
+.market-group aside > strong {
+  display: block;
+  margin-top: 12px;
+}
+.market .practical details {
+  font-size: 15px;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+}
+.market .practical details p {
+  padding-bottom: 12px;
+}
+.market .case-line {
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 8px;
+}
+.market .metrics > div {
+  border: 0;
+  border-top: 8px solid var(--key);
+}
+.market .field-news .stalls {
+  align-items: start;
+}
+
+/* 琉球ガラスの器 */
+.glass .practical {
+  --secondary: #9b4c12;
+}
+.glass .practical .gauge {
+  margin-block: 16px;
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 12px 18px;
+}
+.glass .practical .gauge > strong {
+  font-size: 16px;
+}
+.glass .portal-layout {
+  grid-template-columns: 1fr 1.8fr;
+  gap: 24px;
+}
+.glass .portal-layout .paths {
+  grid-template-columns: 1fr;
+}
+.glass .posts article {
+  background: white;
+  border: 0;
+  border-radius: 18px;
+  padding-inline: 16px;
+  margin-top: 10px;
+}
+.glass .posts article:has([aria-expanded="true"]) {
+  box-shadow: 0 0 0 2px var(--key);
+}
+.glass .post-title small {
+  min-width: auto;
+}
+.glass #request,
+.auction #request {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0 var(--gap);
+  align-items: start;
+}
+.glass .form-guide,
+.auction .form-guide {
+  grid-column: 2;
+  grid-row: 1;
+  background: var(--surface);
+  padding: var(--gap);
+  margin: 0;
+  border-radius: var(--radius);
+}
+.glass .form-blocks,
+.auction .form-blocks {
+  grid-column: 1;
+  grid-row: 1/3;
+  grid-template-columns: 1fr;
+}
+.glass .form-guide .gauge {
+  margin: 0;
+  background: var(--wash);
+}
+.glass .practical .form-row,
+.auction .form-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 8em 1fr;
+  gap: 8px;
+}
+.glass .case-line {
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+}
+.glass .case-line .case-topic strong {
+  font-size: 19px;
+}
+.glass .case-line .case-head {
+  justify-content: space-between;
+  gap: 4px;
+}
+.glass .slip .case-detail {
+  border: 0;
+  border-radius: 0 0 18px 18px;
+  padding: 14px;
+}
+.glass .slip .case-detail label {
+  display: flex;
+  margin: 10px 0 0;
+}
+.glass .slip .case-detail button {
+  width: 100%;
+}
+.glass .slip .case-line {
+  border-radius: 18px 18px 0 0;
+}
+.glass .metrics > div {
+  border: 0;
+  box-shadow: 0 4px 16px #08516312;
+}
+.glass .progress-summary .gauge {
+  justify-content: center;
+}
+
+/* 朝せりの札 */
+.auction .practical {
+  --secondary: #b33217;
+}
+.auction .field-stamp {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font:
+    bold 19px ui-monospace,
+    monospace;
+  background: var(--key);
+  color: white;
+  flex: none;
+}
+.auction .post-title small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  padding: 0;
+}
+.auction .paths a {
+  border-bottom: 3px solid var(--key);
+}
+.auction .posts {
+  padding: 0 16px;
+  background: var(--surface);
+}
+.auction .posts article {
+  border-bottom: 1px dashed var(--key);
+}
+.auction .form-guide {
+  border-left: 2px dashed var(--key);
+  box-shadow: 4px 4px #becfe5;
+}
+.auction .form-guide .stub {
+  margin-top: 0;
+}
+.auction .case-line .tag {
+  font-size: 19px;
+  white-space: nowrap;
+}
+.auction .case-line .code {
+  font-size: 16px;
+}
+.auction .lookup-index {
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 0 14px;
+}
+.auction .code-index {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-block: 14px;
+}
+.auction .code-index section {
+  background: var(--surface);
+  padding: 16px;
+  border-top: 4px solid var(--key);
+}
+.auction .code-index h3 {
+  margin-bottom: 12px;
+}
+.auction .code-index .field-stamp {
+  margin-right: 12px;
+}
+.auction .code-index :is(button, details) {
+  border-top: 1px dashed var(--line);
+  font-size: 15px;
+}
+.auction .code-index button {
+  width: 100%;
+  text-align: left;
+  color: var(--key);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.auction .code-index b {
+  font:
+    bold 16px ui-monospace,
+    monospace;
+  color: #ad2c11;
+}
+.auction .code-index p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding-block: 5px;
+}
+.auction .metrics {
+  border: 2px solid var(--key);
+  gap: 0;
+}
+.auction .metrics > div {
+  border: 1px dashed var(--line);
+}
+.auction .metrics dd {
+  font-family: ui-monospace, monospace;
+  color: var(--key);
+}
+@media (max-width: 1110px) {
+  .market .market-group {
+    grid-template-columns: 1fr;
+  }
+  .auction .case-line,
+  .knot .case-line,
+  .alley .case-line {
+    gap: 8px;
+    padding: 9px;
+  }
+  .glass .portal-layout,
+  .alley .portal-layout {
+    grid-template-columns: 1fr;
+  }
+  .glass .portal-layout .paths,
+  .alley .portal-layout .paths {
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 0;
+  }
+  .auction .code-index section {
+    padding: 10px;
+  }
+  .alley #request {
+    grid-template-columns: 1fr 1.65fr;
+  }
+  .alley .form-blocks {
+    grid-template-columns: 1fr;
+  }
+  .knot .case-line .joint {
+    flex: 0 0 24px;
+  }
+}
+@media (max-width: 930px) {
+  .market .practical .stalls,
+  .auction .code-index {
+    grid-template-columns: 1fr;
+  }
+  .market .practical .stalls {
+    gap: 18px;
+  }
+  .glass .practical .form-row,
+  .auction .form-row {
+    display: block;
+  }
+  .auction .case-line,
+  .knot .case-line,
+  .alley .case-line,
+  .market .case-line {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 6px 12px;
+  }
+  .second .case-line .badge {
+    grid-area: 1/3;
+    justify-self: end;
+  }
+  .second .case-line .secondary {
+    grid-area: 2/3/4/4;
+    justify-self: end;
+  }
+  .alley .case-topic,
+  .auction .case-topic {
+    grid-area: 2/1/3/3;
+  }
+  .second .case-line .case-topic small {
+    display: inline;
+    margin-left: 12px;
+  }
+  .auction .case-line {
+    grid-template-columns: auto 1fr auto;
+  }
+  .auction .case-line .received {
+    grid-area: 4/1/5/3;
+  }
+  .auction .case-line .tag {
+    font-size: 16px;
+    padding: 2px 6px;
+  }
+  .knot .case-line .joint {
+    display: none;
+  }
+  .knot .match[data-pair="field"] {
+    grid-area: 2/1/3/3;
+  }
+  .knot .match[data-pair="time"] {
+    grid-area: 3/2/4/3;
+  }
+  .knot .case-line .method {
+    grid-area: 3/1;
+  }
+}
+@media (max-width: 760px) {
+  .second .practical .portal-layout .paths {
+    grid-template-columns: 1fr;
+  }
+  .alley #request,
+  .glass #request,
+  .auction #request {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .alley #request .form-guide {
+    border: 0;
+    padding: 0;
+    margin-bottom: 12px;
+  }
+  .alley .form-guide nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .alley .form-guide button {
+    font-size: 14px;
+    gap: 6px;
+    background: var(--surface);
+    padding: 6px;
+  }
+  .alley .form-guide .marker {
+    width: 24px;
+    height: 24px;
+  }
+  .alley .form-guide button::before {
+    display: none;
+  }
+  .alley .form-guide small {
+    font-size: 12px;
+  }
+  .alley .receipt div {
+    grid-template-columns: 5em 1fr auto;
+  }
+  .knot .related {
+    margin: 0;
+    text-align: left;
+  }
+  .knot .paired-report {
+    padding: 12px;
+  }
+  .knot .paired-report .binding div {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .knot .paired-report .categories button {
+    padding: 5px 8px;
+  }
+  .glass .form-blocks,
+  .auction .form-blocks {
+    order: -1;
+    margin-bottom: 18px;
+  }
+  .glass .practical .gauge {
+    padding: 10px;
+  }
+  .glass .practical .gauge > strong {
+    width: 86px;
+    height: 86px;
+  }
+  .second .case-line .secondary {
+    padding: 6px;
+    gap: 3px;
+  }
+  .second .case-line .badge {
+    font-size: 13px;
+  }
+  .auction .code-index section {
+    padding-inline: 6px;
+  }
+  .market .stalls .post-title small {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .second .practical.office .work-area {
+    padding-inline: 10px;
+  }
+  .second .case-line {
+    padding: 9px 7px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .second .case-line .case-topic small {
+    display: block;
+    margin: 0;
+  }
+  .second .case-line .received,
+  .second .case-line .slot-time {
+    font-size: 13px;
+  }
+  .second .case-line .badge {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  .second .case-line .method {
+    font-size: 13px;
+  }
+  .alley .case-line,
+  .market .case-line,
+  .knot .case-line {
+    grid-template-columns: auto 1fr auto;
+  }
+  .knot .case-line .match {
+    padding: 4px;
+  }
+  .auction .lookup-index {
+    padding-inline: 8px;
+  }
+  .auction .case-line .code {
+    font-size: 14px;
+  }
+  .auction .case-line .slot-time {
+    grid-area: 3/2;
+  }
+  .second .practical .case-line .secondary {
+    font-size: 14px;
+  }
+  .market .market-group {
+    padding: 8px;
+  }
+  .glass .case-line .case-head {
+    flex-wrap: wrap;
+  }
+  .glass .practical .gauge > strong {
+    font-size: 14px;
+    width: 76px;
+    height: 76px;
+  }
+  .auction .code-index :is(button, details) {
+    font-size: 14px;
+  }
+  .auction .code-index b {
+    font-size: 14px;
+  }
+  .second .practical .post-title small {
+    min-width: 0;
+  }
+  .knot .practical .binding button {
+    font-size: 13px;
+  }
+}
+.knot .relations button {
+  color: var(--key);
+  margin-left: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.market .portal .stalls {
+  align-items: start;
+}
+.market .portal .stalls .paths:only-child {
+  margin-bottom: 0;
+}
+.glass .practical .gauge :is(p, b) {
+  text-wrap: balance;
+}
+@media (max-width: 380px) {
+  .glass .practical .gauge b {
+    font-size: 15px;
+  }
+  .glass .practical .gauge p {
+    font-size: 13px;
+  }
+}
