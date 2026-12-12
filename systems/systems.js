@@ -1,5 +1,6 @@
 "use strict";
 const guidelines = {
+  ...studyGuides,
   blue: {
     source: ["19766", "糸満市のシンボル・市の魚 タマン"],
     type: "ゴシック体。見出しは太く、入口と選択肢を左端でそろえます。8pxを単位に、選択肢は12px、別の工程は32px離します。",
@@ -120,19 +121,25 @@ function navigation() {
     civicSystems.find((item) => item.id === params.get("theme")) ||
     civicSystems[0];
   const requested = params.get("view");
-  const applied = Object.hasOwn(practical.views, requested);
+  const applied =
+    theme.hasPractical === true && Object.hasOwn(practical.views, requested);
   const choices = applied ? practical.views : views;
   view = Object.hasOwn(choices, requested) ? requested : "resident";
   document.title = `${theme.name}・${choices[view]}｜糸満意匠室`;
   document.querySelector("#stage").innerHTML = `
     <a href="${destination(theme.id, "resident")}" ${applied ? "" : 'aria-current="page"'}>初期試作</a>
-    <a href="${destination(theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較</a>`;
+    ${
+      theme.hasPractical
+        ? `<a href="${destination(theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較</a>`
+        : "<small>実用画面は青紋・花垣・真壁の地平のみ</small>"
+    }`;
   document.querySelector("#views").classList.toggle("applied", applied);
   document.querySelector("#themes").innerHTML = civicSystems
+    .filter((item) => !applied || item.hasPractical)
     .map(
       (item) =>
         `<a href="${destination(item.id, view)}" ${item === theme ? 'aria-current="page"' : ""}>
-      <img src="./${item.id}.webp" alt="">${item.name}</a>`,
+      <img src="./${item.image ?? item.id + ".webp"}" alt="">${item.name}</a>`,
     )
     .join("");
   document.querySelector("#views").innerHTML = Object.entries(choices)
@@ -146,18 +153,20 @@ function navigation() {
   const guide = guidelines[theme.id];
   document.querySelector("#notes").innerHTML = `
     <div><h2>${theme.name}の考え方</h2>
-    <p>${theme.overview}</p><a href="https://www.city.itoman.lg.jp/site/kankou-navi/${guide.source[0]}.html">糸満市「${guide.source[1]}」 ↗</a></div>
-    <div><h2>${applied ? choices[view]+"の見どころ" : "市民と職員での使い分け"}</h2>
+    <p>${theme.overview}</p>
+    ${theme.original ? `<a class="original" href="../?design=${theme.original}">個別案「${theme.name}」を見る →</a>` : ""}
+    <a href="${guide.url ?? `https://www.city.itoman.lg.jp/site/kankou-navi/${guide.source[0]}.html`}">${guide.url ? "" : "糸満市"}「${guide.source[1]}」 ↗</a></div>
+    <div><h2>${applied ? choices[view] + "の見どころ" : "市民と職員での使い分け"}</h2>
     <p>${applied ? practical.observations[theme.id][view] : guide.roles}</p>
     <a data-view href="${destination(theme.id, view === "guide" ? "resident" : "guide")}">${view === "guide" ? "市民向けを試す" : "設計と部品を見る"} →</a></div>`;
-  screenRoot.className = theme.id;
+  screenRoot.className = theme.original ? "study " + theme.id : theme.id;
   renderScreen();
 }
 
 function banner(title, subtitle) {
   return `<header class="banner"><div>
     <h1>${title}</h1><p>${subtitle}</p>
-    </div><img src="./${theme.id}.webp" alt=""></header>`;
+    </div><img src="./${theme.image ?? theme.id + ".webp"}" alt=""></header>`;
 }
 function dateLine() {
   return `<div class="date">${icon("date")}${day}<span>${icon("clock")}1枠 30分</span></div>`;
@@ -214,6 +223,7 @@ function resident() {
   }
   const action =
     '<button class="primary" type="submit">予約内容を確認する <span aria-hidden="true">→</span></button>';
+  if (theme.original) return studyBooking(action);
   if (theme.id === "horizon") {
     return (
       heading +
@@ -272,7 +282,7 @@ function detail(b) {
     "担当窓口に時間の再確認が必要です。",
   ];
   return `<div class="detail" id="info-${b.id}" ${state.expanded.has(b.id) ? "" : "hidden"}>
-    <strong>${day}　${b.time} から30分 ／ ${place(b.service)}</strong><p>${task[b.status]}</p></div>`;
+    <strong>${theme.id === "light" ? b.id + "　" : ""}${day}　${b.time} から30分 ／ ${place(b.service)}</strong><p>${task[b.status]}</p></div>`;
 }
 function table(rows) {
   return `<table><caption>相談予約一覧</caption>
@@ -291,6 +301,7 @@ function staff() {
   const rows = bookings.filter(
     (b) => state.filter === -1 || b.status === state.filter,
   );
+  if (theme.original) return studyDesk(rows);
   const cards = theme.id === "hedge";
   return (
     banner("相談予約の管理", day + "　窓口受付分") +
@@ -328,15 +339,15 @@ function guidePage() {
         <div class="panel">
           <h3>窓口相談</h3>
           <p class="notice"><b aria-hidden="true">ⓘ</b> 相談は1枠30分です。</p>
-          ${theme.id === "horizon" ? selectBox("time", "希望時間", slots) : timeChoice()}
+          ${theme.id === "light" ? lightPicker() : theme.id === "horizon" ? selectBox("time", "希望時間", slots) : timeChoice()}
           <div class="sample-links"><a data-view class="primary" href="${destination(theme.id, "resident")}">予約フォームへ →</a>
           <a data-view class="secondary" href="${destination(theme.id, "staff")}">受付一覧へ</a></div>
         </div>
         <h3>状態表示とテーブル</h3>
         ${table(bookings.slice(0, 3))}
       </section>
-      <section><h2>4つの画面への展開</h2><dl class="uses">
-        ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt><a data-view href="${destination(theme.id, Object.keys(practical.views)[i])}">${name} →</a></dt><dd>${guide.uses[i]}</dd></div>`).join("")}
+      <section><h2>4つの画面への展開${theme.hasPractical ? "" : "方針"}</h2><dl class="uses">
+        ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt>${theme.hasPractical ? `<a data-view href="${destination(theme.id, Object.keys(practical.views)[i])}">${name} →</a>` : name}</dt><dd>${guide.uses[i]}</dd></div>`).join("")}
       </dl></section>
     </div>`
   );
@@ -348,6 +359,7 @@ function renderScreen() {
     return;
   }
   screenRoot.innerHTML = { resident, staff, guide: guidePage }[view]();
+  if (theme.id === "lens") mountLenses();
 }
 document.addEventListener("click", (event) => {
   const link = event.target.closest("#stage a, .compare a, a[data-view]");
@@ -376,8 +388,13 @@ document.addEventListener("click", (event) => {
 });
 screenRoot.addEventListener("change", (event) => {
   if (Object.hasOwn(practical.views, view)) return;
-  state[event.target.name] = event.target.value;
+  const { name, value } = event.target;
+  if (name === "pair") [state.topic, state.time] = value.split("-");
+  else state[name] = value;
   state.reviewing = false;
+  if (theme.id === "tree" && name === "topic") updateBranch();
+  if (name === "pair")
+    screenRoot.querySelector(".lit-choice").textContent = lightChoice();
   const preview = document.querySelector("#preview");
   if (preview)
     preview.innerHTML = receipt(services[state.topic], slots[state.time]);
@@ -401,7 +418,7 @@ screenRoot.addEventListener("click", (event) => {
     state.filter = Number(button.dataset.filter);
     renderScreen();
     screenRoot
-      .querySelector('[aria-pressed="true"]')
+      .querySelector('.filters [aria-pressed="true"]')
       .focus({ preventScroll: true });
   } else if (button.dataset.booking) {
     const id = button.dataset.booking;
