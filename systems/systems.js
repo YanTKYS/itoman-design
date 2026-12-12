@@ -162,7 +162,7 @@ function navigation() {
     ${theme.original ? `<a class="original" href="../?design=${theme.original}">個別案「${theme.name}」を見る →</a>` : ""}
     <a href="${guide.url ?? `https://www.city.itoman.lg.jp/site/kankou-navi/${guide.source[0]}.html`}">${guide.url ? "" : "糸満市"}「${guide.source[1]}」 ↗</a></div>
     <div><h2>${applied ? choices[view] + "の見どころ" : "市民と職員での使い分け"}</h2>
-    <p>${applied ? practical.observations[theme.id][view] : guide.roles}</p>
+    <p>${applied ? theme.observations[view] : guide.roles}</p>
     <a data-view href="${destination(theme.id, view === "guide" ? "resident" : "guide")}">${view === "guide" ? "市民向けを試す" : "設計と部品を見る"} →</a></div>`;
   screenRoot.className = theme.exploration
     ? "study exploration " + theme.id
