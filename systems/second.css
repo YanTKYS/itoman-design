@@ -1,29 +1,24 @@
-/* 比較の初期試作は既存8案と追加5案を別の段に置く */
-#stage span {
-  align-self: center;
-  color: #53645c;
-  font-size: 14px;
-}
-#themes:has(.prototype) {
+/* 初期試作と実用画面で既存8案と追加5案の位置をそろえる */
+#themes:has(.second-wave) {
   display: flex;
   flex-wrap: wrap;
 }
 #themes a {
   flex: 1 0 calc(12.5% - 6px);
 }
-#themes .prototype {
+#themes .second-wave {
   flex-basis: calc(20% - 6px);
 }
 @media (max-width: 1150px) {
   #themes a {
     flex-basis: calc(25% - 6px);
   }
-  #themes .prototype img {
+  #themes .second-wave img {
     display: none;
   }
 }
 @media (max-width: 780px) {
-  #themes .prototype {
+  #themes .second-wave {
     flex-basis: calc(33.33% - 6px);
   }
 }
@@ -31,7 +26,7 @@
   #themes a {
     line-height: 1.3;
   }
-  #themes .prototype {
+  #themes .second-wave {
     font-size: 13px;
   }
 }
@@ -39,7 +34,7 @@
   #themes a {
     padding-inline: 1px;
   }
-  #themes .prototype {
+  #themes .second-wave {
     font-size: 12px;
   }
 }
