@@ -77,4 +77,59 @@ const civicSystems = [
       "米須山城海岸から大度海岸へ続く輪郭を、時間の流れを示す線に見立てました。真壁の地平の台帳とは異なり、同時刻の予定を束ねて前後のつながりを見せます。",
     palette: ["#484572", "#2b294a", "#f3f2fa", "#edb87d"],
   },
+  {
+    id: "alley",
+    name: "スージグヮー",
+    original: "o-suji",
+    image: "../assets/opus/suji.svg",
+    prototypeOnly: true,
+    principle: "今いる場所から、続きを始める。",
+    overview:
+      "石垣と赤瓦の路地を歩くように進む個別案。青紋の順路をさらに戻りやすくするため、選んだ内容と最近開いた受付を道しるべにしました。",
+    palette: ["#96351e", "#382c22", "#f3ebdb", "#d3b385"],
+  },
+  {
+    id: "knot",
+    name: "大綱",
+    original: "o-tsuna",
+    image: "../assets/opus/tsuna.svg",
+    prototypeOnly: true,
+    principle: "片方を残して、結び直す。",
+    overview:
+      "糸満大綱引で二本の綱を一本にするように、用件と時刻を結ぶ個別案。菊畑の灯りの交点とは違い、片方の条件だけを替えたり、共通する条件をたどったりできます。",
+    palette: ["#ac301c", "#211c16", "#f6f0e2", "#d0a344"],
+  },
+  {
+    id: "market",
+    name: "まちの店先",
+    original: "a63-market",
+    image: "../assets/astra63/market.webp",
+    prototypeOnly: true,
+    principle: "読んだ案内を、相談のそばに。",
+    overview:
+      "糸満の公設市場の軒先で尋ねるように、記事から相談を選ぶ個別案。祈りの丘のように説明から操作へ進んだ後も、元の記事と今の相談先の両方を確かめられます。",
+    palette: ["#006351", "#173c30", "#fff6df", "#e67846"],
+  },
+  {
+    id: "glass",
+    name: "琉球ガラスの器",
+    original: "g4n-ryukyuglass",
+    image: "../assets/gemini4neon/ryukyuglass.svg",
+    prototypeOnly: true,
+    principle: "操作の結果と、残りを映す。",
+    overview:
+      "琉球ガラスの気泡と光彩を映した個別案の即時プレビューを継承。真壁の地平の控えに加え、選択や展開のたびに、全体のどこまで進んだかを輪と数字で示します。",
+    palette: ["#006379", "#103848", "#eefaf9", "#f3be47"],
+  },
+  {
+    id: "auction",
+    name: "朝せりの札",
+    original: "a63-auction",
+    image: "../assets/astra63/auction.webp",
+    prototypeOnly: true,
+    principle: "札と控えを、符号で照らし合わせる。",
+    overview:
+      "糸満漁港北区の朝せりに着想を得た番号札と伝票の個別案。真壁の地平の列を目で追う代わりに、用件と時間を示す短い符号で控えと受付を照合できます。",
+    palette: ["#063e98", "#112d58", "#e8f0fa", "#db4424"],
+  },
 ];
