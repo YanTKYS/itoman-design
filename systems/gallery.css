@@ -615,3 +615,139 @@ html:has(#pair[open]) {
     gap: 2px;
   }
 }
+
+/* 目的別の選び方 */
+#systems .fit-link,
+#systems #end-guide {
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+  align-self: flex-start;
+  padding: 8px 16px;
+}
+#systems .fit-link {
+  margin-top: auto;
+  margin-bottom: 6px;
+}
+.study-card .card-tools {
+  margin-top: 0;
+}
+.study-card dl {
+  margin-bottom: 4px;
+}
+#selection {
+  background: #f0ede3;
+  border: 1px solid #dbd4c4;
+  padding: 0 20px;
+  margin: 0 0 18px;
+  font-size: 15px;
+}
+#selection > summary {
+  padding: 14px 0;
+  color: var(--accent);
+  font-size: 17px;
+}
+#selection > summary span,
+#selection > p {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 14px;
+}
+#selection > p {
+  margin: 0 0 12px;
+}
+#selection #goal {
+  width: auto;
+  max-width: 100%;
+  display: inline-block;
+  margin: 0 0 0 12px;
+  font-size: 16px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.choices article {
+  background: #fffef9;
+  padding: 16px 20px;
+  border-top: 3px solid var(--accent);
+  scroll-margin: 12px;
+}
+.choices header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font: 700 19px var(--serif);
+}
+.choices img {
+  width: 88px;
+  height: 46px;
+  object-fit: cover;
+}
+.choices details {
+  border-block: 1px solid var(--line);
+  padding: 9px 0 0;
+  border-bottom: none;
+}
+.choices summary,
+.choices a {
+  color: var(--accent);
+  font-weight: bold;
+}
+.choices h4 {
+  margin: 15px 0 0;
+}
+.choices details p {
+  font-size: 14px;
+  margin: 5px 0 12px;
+}
+.try-pair {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  border-left: 4px solid #ba7738;
+  padding: 10px 16px;
+  background: white;
+  margin-bottom: 12px;
+}
+#selection .try-pair p {
+  margin: 0;
+}
+.try-pair button {
+  flex: none;
+  border-radius: 4px;
+}
+#systems #end-guide {
+  padding: 4px 0 15px;
+}
+@media (max-width: 700px) {
+  #selection {
+    padding: 0 12px;
+  }
+  #selection > summary span {
+    display: none;
+  }
+  #selection #goal {
+    display: block;
+    margin: 4px 0 0;
+    width: 100%;
+  }
+  .choices {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .choices article {
+    padding: 12px;
+  }
+  .try-pair {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

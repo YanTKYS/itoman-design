@@ -44,6 +44,7 @@ function mountGallery(root) {
         </div>
       </a>
       <dl><div><dt>用途</dt><dd>${s.use}</dd></div><div><dt>制約</dt><dd>${s.limit}</dd></div></dl>
+      <button type="button" class="fit-link" data-fit="${s.id}" aria-label="${s.name}の4画面の適性を見る">4画面の適性を見る ↑</button>
       <div class="card-tools">
         <button type="button" data-pick="${s.id}" aria-label="${s.name}を比較に追加" aria-pressed="false">比較に追加</button>
         <a href="${url}&view=portal" aria-label="${s.name}の実用画面">実用画面 →</a>
@@ -70,6 +71,15 @@ function mountGallery(root) {
           .join("")}
       </div>
     </div>
+    <details id="selection">
+      <summary>目的別の選び方　<span>候補と比較のポイント</span></summary>
+      <p>用途によって強みは変わります。候補は比較の一例で、順位や公式の推奨ではありません。</p>
+      <label for="goal">重視すること</label>
+      <select id="goal"></select>
+      <div class="selection-result"></div>
+      <p>ガイドの候補は一覧の検索・選択とは別です。実画面は別タブで初期状態から開きます。</p>
+      <button type="button" id="end-guide">ガイドを閉じて一覧へ ↓</button>
+    </details>
     <div class="result-line"><strong role="status" id="study-count"></strong><span>比較候補は絞り込み後も残ります</span></div>
     <div class="system-grid">${civicSystems.map(card).join("")}</div>
     <p id="no-designs" hidden>該当する案がありません。キーワードや目的を変更してください。</p>
@@ -82,6 +92,18 @@ function mountGallery(root) {
   const cards = root.querySelectorAll(".study-card");
   const tray = root.querySelector(".shortlist");
   const start = root.querySelector("#start-pair");
+  const guide = root.querySelector("#selection");
+  const choose = mountSelection(root, purposes, (pair, scene) =>
+    openComparison(root.querySelector("#pair"), pair, scene),
+  );
+  let returnTo;
+  root.querySelector("#end-guide").onclick = () => {
+    guide.open = false;
+    (returnTo && returnTo.offsetWidth
+      ? returnTo
+      : guide.querySelector("summary")
+    ).focus();
+  };
   let purpose = "all";
   function filter() {
     const words = normalize(search.value).trim().split(/\s+/);
@@ -121,7 +143,12 @@ function mountGallery(root) {
     const button = event.target.closest("button");
     if (!button) return;
     const { purpose: key, pick, remove } = button.dataset;
-    if (key || button.id === "clear-search") {
+    if (button.dataset.fit) {
+      returnTo = button;
+      choose(null, button.dataset.fit);
+    } else if (key || button.id === "clear-search") {
+      returnTo = null;
+      choose(key);
       if (!key) {
         search.value = "";
         search.focus();
@@ -146,7 +173,7 @@ function mountGallery(root) {
   start.onclick = () => openComparison(root.querySelector("#pair"), designs());
 }
 
-function openComparison(dialog, pair) {
+function openComparison(dialog, pair, initial = scenarios[0]) {
   const shortNames = {
     portal: "ポータル",
     apply: "電子申請",
@@ -154,7 +181,7 @@ function openComparison(dialog, pair) {
     dashboard: "集計",
   };
   const narrow = matchMedia("(max-width: 960px)");
-  let current = scenarios[0];
+  let current = initial;
   let side = 0;
   let expanded = false;
   dialog.innerHTML = `
