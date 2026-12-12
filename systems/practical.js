@@ -17,7 +17,7 @@ const practical = (() => {
       portal:
         "相談への入口と新着を分け、青い見出しで行き先を示します。狭い画面では申請への入口が先に並びます。",
       apply:
-        "分野と方法を決めてから日時に進む順序を番号で示します。会場と機器は選んだ方法に応じて入れ替わります。",
+        "番号で入力の順序を示し、見出しの右に残りの項目数を表示します。相談方法に応じて会場か機器も数に含めます。",
       office:
         "青い索引で現在の絞り込みを保ちながら、行の直下で状態を変えられます。狭い画面では索引を表の上に移します。",
       dashboard:
@@ -29,7 +29,7 @@ const practical = (() => {
       apply:
         "用件をひとまとまり、日時と人数をもうひとまとまりに。入力項目が増えても、同じ枠内で相談方法と追加条件を確認できます。",
       office:
-        "担当・方法・状態を受付票の中で確認できます。横断的な照合では視線の移動が増えるため、検索と状態の絞り込みを先に置きました。",
+        "受付票の上段に番号・日付・状態をそろえ、下段に分野と担当・方法をまとめました。検索と絞り込みで比較する票を減らせます。",
       dashboard:
         "指標ごとに面を分け、内訳の全体感は円で、正確な件数は隣の数字で読めます。分野同士の比較には下の表を使います。",
     },
@@ -41,7 +41,7 @@ const practical = (() => {
       office:
         "番号と担当を同じ位置で追える台帳です。狭い画面では列を折り返し、受付番号と状態を一行目に残します。",
       dashboard:
-        "分野別の表を先に置き、月別の棒も左端をそろえました。狭い画面では分野ごとに列名を繰り返し、数字との対応を保ちます。",
+        "分野別の表を先に置き、月別の棒も左端をそろえました。狭い画面でも同じ指標の数字が縦に並び、分野間を比較できます。",
     },
   };
   const fields = [
@@ -265,7 +265,7 @@ const practical = (() => {
     const blocks = formGroups()
       .map(
         ([title, names], i) => `
-      <fieldset><legend>${id === "blue" ? `<span>${i + 1}</span>` : ""}${title}</legend>
+      <fieldset><legend>${id === "blue" ? `<span>${i + 1}</span>${title}<small class="step-status"></small>` : title}</legend>
       ${names.map(input).join("")}</fieldset>`,
       )
       .join("");
@@ -282,18 +282,27 @@ const practical = (() => {
       </form>`
     );
   }
-  function validateForm(root) {
-    const inputs = root.querySelectorAll("#request [name]");
+  function updateFeedback(form) {
     let count = 0;
-    for (const item of inputs) {
-      const issue = error(item.name);
-      item.setAttribute("aria-invalid", Boolean(issue));
-      root.querySelector("#err-" + item.name).textContent = issue;
-      if (issue) count++;
+    for (const step of form.querySelectorAll("fieldset")) {
+      let remaining = 0;
+      for (const item of step.elements) {
+        const issue = error(item.name);
+        if (issue) remaining++;
+        if (validated) {
+          item.setAttribute("aria-invalid", Boolean(issue));
+          form.querySelector("#err-" + item.name).textContent = issue;
+        }
+      }
+      count += remaining;
+      const status = step.querySelector(".step-status");
+      if (status)
+        status.textContent = remaining
+          ? `${validated ? "要確認" : "残り"} ${remaining}項目`
+          : "入力済み";
     }
-    root.querySelector("#error-count").textContent = count
-      ? `${count}項目を確認してください。`
-      : "";
+    form.querySelector("#error-count").textContent =
+      validated && count ? `${count}項目を確認してください。` : "";
     return count === 0;
   }
 
@@ -314,19 +323,20 @@ const practical = (() => {
     const active = filter.selected === c.id;
     const toggle = `<button class="secondary" data-case="${c.id}" aria-expanded="${active}" aria-controls="case-${c.id}" aria-label="${c.id} の詳細を${active ? "閉じる" : "開く"}">${active ? "閉じる −" : "詳細 ＋"}</button>`;
     const detail = `<div id="case-${c.id}" class="case-detail" ${active ? "" : "hidden"}>
-      <p><strong>${field.name}の相談</strong>　${c.way}・${c.time}開始</p>
+      <p><strong>${field.name}の相談</strong>　<span class="method">${c.way}・${c.time}開始</span></p>
       <p>${field.team} ／ ${c.way === "窓口" ? services[c.field].room : "ビデオ相談"}</p>
       <label>状態を変更<select id="status-${c.id}">${statuses.map((label, i) => `<option value="${i}" ${i === (c.pendingStatus ?? c.status) ? "selected" : ""}>${label}</option>`).join("")}</select></label>
       <button class="primary" data-save="${c.id}">状態を反映</button>
     </div>`;
+    const team = `${field.team} <span class="method">${c.way}</span>`;
     if (id === "hedge")
       return `<article class="panel">
-      <div class="case-head"><span class="code">${c.id}</span>${statusBadge(c.status)}</div>
-      <h3>${field.name}</h3><p>${field.team}</p>
-      <div class="case-foot"><span>${c.date}　${c.way}</span>${toggle}</div>${detail}</article>`;
+      <div class="case-head"><span class="code">${c.id}</span><span>${c.date}</span>${statusBadge(c.status)}</div>
+      <div class="case-summary"><div><h3>${field.name}</h3><p>${team}</p></div>${toggle}</div>
+      ${detail}</article>`;
     return `<tbody><tr>
       <th scope="row" class="code">${c.id}</th><td>${c.date}</td>
-      <td class="subject">${field.name}</td><td class="office">${field.team}　${c.way}</td>
+      <td class="subject">${field.name}</td><td class="office">${team}</td>
       <td>${statusBadge(c.status)}</td><td>${toggle}</td></tr>
       <tr class="extra"><td colspan="6">${detail}</td></tr></tbody>`;
   }
@@ -370,10 +380,7 @@ const practical = (() => {
   }
   function office(id) {
     return (
-      banner(
-        "相談申請の受付",
-        "2026年1〜6月　案件の詳細から状態を変更できます。",
-      ) +
+      banner("相談申請の受付", "2026年1〜6月　詳細で状態を変更できます。") +
       `<div class="work-area"><div class="search-case">
         <label for="case-search">案件検索</label>
         <input type="search" id="case-search" placeholder="受付番号・分野・担当・方法" autocomplete="off">
@@ -474,6 +481,7 @@ const practical = (() => {
       return;
     }
     form.elements.people.value = draft.people;
+    updateFeedback(form);
     form.oninput = (event) => {
       const control = event.target;
       draft[control.name] = control.value.normalize("NFKC").trim();
@@ -481,14 +489,14 @@ const practical = (() => {
         refresh("#request-way");
         return;
       }
-      if (validated) validateForm(root);
+      updateFeedback(form);
       if (id === "horizon")
         root.querySelector("#draft-summary").innerHTML = recap();
     };
     form.onsubmit = (event) => {
       event.preventDefault();
       validated = true;
-      if (!validateForm(root)) {
+      if (!updateFeedback(form)) {
         form.querySelector('[aria-invalid="true"]').focus();
         return;
       }
@@ -496,7 +504,6 @@ const practical = (() => {
       validated = false;
       refresh(".review h2");
     };
-    if (validated) validateForm(root);
   }
 
   function bindOffice(root, id) {

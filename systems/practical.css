@@ -220,8 +220,21 @@
   text-align: center;
   margin-top: 18px;
 }
+/* 庁内業務は地域の絵を帯に収め、一覧の表示領域を広げる */
+#screen .practical.office .banner img {
+  height: 92px;
+}
+.practical.office .banner > div {
+  padding-block: 12px;
+}
+.practical.office .banner h1 {
+  font-size: clamp(22px, 2vw, 28px);
+}
+.practical.office .work-area {
+  padding-top: 18px;
+}
 .practical .search-case {
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 .search-case label {
   font-weight: 700;
@@ -241,6 +254,13 @@
 #found {
   scroll-margin-top: 20px;
   font-size: 18px;
+  margin-bottom: 10px;
+}
+.results .method {
+  white-space: nowrap;
+}
+.results :is(td, .case-summary) .method {
+  margin-left: 0.4em;
 }
 .results .case-detail {
   padding: 18px;
@@ -436,6 +456,20 @@
   grid-template-columns: 1fr 1fr;
   gap: 36px;
 }
+.blue #request legend {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.blue .step-status {
+  margin-left: auto;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--key);
+}
+.blue fieldset:has([aria-invalid="true"]) .step-status {
+  color: #a51926;
+}
 .blue #request legend span {
   background: var(--key);
   color: white;
@@ -454,6 +488,11 @@
 .blue .results {
   grid-template-columns: 185px 1fr;
   gap: 22px;
+}
+@media (min-width: 761px) {
+  .blue .results tr:first-child :is(th, td) {
+    padding-block: 6px;
+  }
 }
 .blue .metrics > div {
   border-top: 4px solid var(--key);
@@ -563,10 +602,41 @@
 }
 .hedge .results .cases {
   align-items: start;
-  gap: 16px;
+  gap: 12px;
+}
+.hedge .results .filters {
+  margin-bottom: 14px;
 }
 .hedge .results article {
-  padding: 18px;
+  padding: 12px 16px;
+}
+.hedge .results article:has([aria-expanded="true"]) {
+  border-color: var(--key);
+}
+.hedge .results .case-head {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.hedge .case-head .badge {
+  margin-left: auto;
+}
+.case-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.case-summary h3 {
+  margin: 0;
+}
+.case-summary button {
+  flex: none;
+  padding: 6px 12px;
 }
 .hedge .metrics > div {
   text-align: center;
@@ -939,6 +1009,39 @@
     display: block;
     font: 13px/1.6 system-ui;
   }
+  /* 真壁は分野名だけ折り返し、同じ指標を一列に保つ */
+  .horizon .practical .comparison :is(table, tbody, tr) {
+    display: revert;
+  }
+  .horizon .comparison table {
+    font-size: clamp(13px, 3.6vw, 15px);
+    line-height: 1.45;
+  }
+  .horizon .comparison thead {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    overflow: visible;
+  }
+  .horizon .comparison thead th {
+    padding: 8px 3px;
+    white-space: nowrap;
+  }
+  #screen.horizon .comparison tbody :is(th, td) {
+    padding: 10px 3px;
+  }
+  .horizon .comparison tbody th {
+    font: inherit;
+    font-weight: bold;
+    text-wrap: balance;
+  }
+  .horizon .comparison td {
+    font-size: 15px;
+  }
+  .horizon .comparison td::before {
+    content: none;
+  }
   .blue .form-blocks {
     grid-template-columns: 1fr;
   }
@@ -1026,6 +1129,21 @@
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 6px;
+  }
+  #screen:is(.hedge, .horizon) .practical.office .banner img {
+    height: 52px;
+  }
+  .hedge .practical.office .banner {
+    gap: 0;
+  }
+  .hedge .practical.office .banner > div {
+    padding-bottom: 0;
+  }
+  .hedge .results article {
+    padding: 10px 12px;
+  }
+  .case-summary button {
+    padding-inline: 8px;
   }
   .search-case input {
     grid-row: 2;
