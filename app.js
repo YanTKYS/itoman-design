@@ -113,7 +113,7 @@ function systemsGallery() {
       <a class="system-link" href="./systems/?theme=${system.id}">
         <img alt="" src="./systems/${system.image ?? system.id + ".webp"}">
         <div class="system-info">
-          <small>${system.hasPractical ? "初期試作・実用画面" : "初期試作"}</small><h3>${system.name}</h3><p>${system.principle}</p>
+          <small>初期試作・実用画面</small><h3>${system.name}</h3><p>${system.principle}</p>
           ${system.palette.map(color => `<i style="background:${color}"></i>`).join("")}
         </div>
       </a>`).join("")}

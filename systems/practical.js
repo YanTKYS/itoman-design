@@ -13,6 +13,56 @@ const practical = (() => {
     dashboard: "chart",
   };
   const observations = {
+    lens: {
+      portal:
+        "表示レンズで文字と明暗差を調整できます。拡大時は入口と記事を縦に並べ、長い見出しにも幅を残します。",
+      apply:
+        "選択中の内容とエラーも一緒に拡大します。入力を保ったまま表示を変えられますが、縦の移動量は増えます。",
+      office:
+        "標準では表の列をそろえ、拡大時は一件を複数行に分けます。件数より受付番号や状態の読み取りを優先できます。",
+      dashboard:
+        "棒の長さと実数を併記しました。くっきり表示では網掛けでも受付と完了を区別し、拡大時は図を縦に並べます。",
+    },
+    tree: {
+      portal:
+        "相談先と記事を同じ分野の枝に置きます。分野を絞ると関連情報がまとまり、すべてに戻すと別の枝にも移れます。",
+      apply:
+        "相談分野から担当係へ、相談方法から会場や機器へ枝が伸びます。前の選択を見ながら条件を変えられます。",
+      office:
+        "現在のページの案件を担当係ごとにまとめます。引き継ぎ先を追いやすい一方、係をまたぐ受付日の比較には向きません。",
+      dashboard:
+        "全体から分野と担当係の内訳へたどります。枝の長さは全受付に占める割合、右端の数字は各分野の完了率です。",
+    },
+    light: {
+      portal:
+        "分野と掲載時期の交点に記事を配置します。絞り込みでもほかの分野の位置を残し、対象外は横線で示します。",
+      apply:
+        "希望日と時刻を一度に指定できます。候補が多い場合は表が広がるため、ここでは3日間と3時刻を見渡せる幅にしています。",
+      office:
+        "分野と開始時刻を固定し、同じ枠の案件をすべて並べます。枠内の件数は今のページと絞り込み結果全体を分けて示します。",
+      dashboard:
+        "受付月と分野が交わるマスで受付件数を比較します。色の濃さに加えて実数を示し、月別の完了数は棒グラフで確認できます。",
+    },
+    peace: {
+      portal:
+        "新着の本文を読み、対象の相談に進めます。一列に絞って行間を確保するため、件数が多いときは分野で絞り込めます。",
+      apply:
+        "相談方法ごとに必要になる情報を先に説明します。選択後は会場や機器の欄の近くで、その目的も読めます。",
+      office:
+        "状態ごとに確認することを一度だけ掲げ、番号と日付は各行に残します。処理の方針と個々の案件を続けて読めます。",
+      dashboard:
+        "完了率の分母と未完了の内訳を文章で補います。期間を切り替えると、注釈の数字も変わります。",
+    },
+    tide: {
+      portal:
+        "新着を掲載日順にたどり、開いた記事から相談に進めます。日付によらない相談先は別の入口にまとめています。",
+      apply:
+        "希望日と開始時刻を先に指定し、その後に相談方法と人数を決めます。確認画面でも予定を先頭に置きます。",
+      office:
+        "受付日を新しい順につなぎ、相談の開始時刻を別に示します。月をまたぐページでも受付順を追えます。",
+      dashboard:
+        "月ごとの受付と完了を時系列でたどれます。月は受付日を基準とし、処理状態や分野の内訳は別にまとめています。",
+    },
     blue: {
       portal:
         "相談への入口と新着を分け、青い見出しで行き先を示します。狭い画面では申請への入口が先に並びます。",
@@ -170,19 +220,16 @@ const practical = (() => {
   }
 
   function portal(id) {
-    const links = fields
-      .map(
-        (f, i) => `
+    const links = fields.map(
+      (f, i) => `
       <a data-view data-field="${i}" href="${destination(id, "apply")}&field=${i}">
-        ${icon(f.icon)}<span><strong>${f.name}</strong><small>${f.hint}</small></span><b aria-hidden="true">→</b>
+        ${icon(f.icon)}<span><strong>${f.name}${id === "tree" ? "の相談を申し込む" : ""}</strong><small>${f.hint}</small></span><b aria-hidden="true">→</b>
       </a>`,
-      )
-      .join("");
-    const list = posts
-      .map(([date, category, title, body], i) => {
-        if (filter.category !== -1 && filter.category !== category) return "";
-        const open = filter.openPost === i;
-        return `<article>
+    );
+    const articles = posts.map(([date, category, title, body], i) => {
+      if (filter.category !== -1 && filter.category !== category) return "";
+      const open = filter.openPost === i;
+      return `<article>
         <button class="post-title" data-post="${i}" aria-expanded="${open}" aria-controls="post-${i}">
           <time datetime="2026-${date.replace(".", "-")}">${date}</time>
           <small>${fields[category].name}</small><strong>${title}</strong><b aria-hidden="true">${open ? "−" : "＋"}</b>
@@ -190,18 +237,53 @@ const practical = (() => {
         <div id="post-${i}" class="post-content" ${open ? "" : "hidden"}><p>${body}</p>
           <a data-view data-field="${category}" href="${destination(id, "apply")}&field=${category}">${fields[category].name}の相談を申し込む →</a>
         </div></article>`;
-      })
-      .join("");
+    });
+    const categories = `<div class="categories" role="group" aria-label="分野で絞り込む">
+        ${["すべて", ...fields.map((f) => f.name)].map((name, i) => `<button data-category="${i - 1}" aria-pressed="${filter.category === i - 1}">${name}</button>`).join("")}
+      </div>`;
+    const paths = `<section><h2>分野から相談を申し込む</h2><div class="paths">${links.join("")}</div></section>`;
+    let news = `<div class="posts">${articles.join("")}</div>`;
+    if (id === "tree") {
+      news = fields
+        .map((f, i) =>
+          filter.category !== -1 && filter.category !== i
+            ? ""
+            : `
+        <section class="bough"><h3>${f.name}　<small>${f.team}</small></h3>
+        <div class="twigs"><div class="paths">${links[i]}</div>
+        <div class="posts">${articles.filter((_, j) => posts[j][1] === i).join("")}</div></div></section>`,
+        )
+        .join("");
+    }
+    if (id === "light") {
+      news = `<div class="news-grid">${fields
+        .map(
+          (f, i) => `
+        <section><h3>${f.name}</h3>
+        ${[
+          ["6月21〜30日", 21, 30],
+          ["6月11〜20日", 11, 20],
+        ]
+          .map(([label, min, max]) => {
+            const matches = articles
+              .filter((_, j) => {
+                const day = Number(posts[j][0].slice(3));
+                return posts[j][1] === i && day >= min && day <= max;
+              })
+              .join("");
+            return `<div class="news-cell"><small>${label}</small>${matches || "—"}</div>`;
+          })
+          .join("")}</section>`,
+        )
+        .join("")}</div>`;
+    }
+    const updates = `<section><h2>${id === "tree" ? "分野別の相談と新着情報" : "新着情報"}</h2>${categories}${news}</section>`;
     return (
       banner("暮らしの案内", "分野別の相談申請と、地域の新着情報") +
-      `
-      <div class="work-area">
+      `<div class="work-area">
         <aside class="urgent"><strong>重要</strong><span>7月1日（水）は設備点検のため、本館の相談窓口は午後から開きます。</span></aside>
         <div class="portal-layout">
-          <section><h2>分野から相談を申し込む</h2><div class="paths">${links}</div></section>
-          <section><h2>新着情報</h2><div class="categories" role="group" aria-label="分野で絞り込む">
-            ${["すべて", ...fields.map((f) => f.name)].map((name, i) => `<button data-category="${i - 1}" aria-pressed="${filter.category === i - 1}">${name}</button>`).join("")}
-          </div><div class="posts">${list}</div></section>
+          ${id === "tree" ? updates : ["tide", "peace"].includes(id) ? updates + paths : paths + updates}
         </div>
       </div>`
     );
@@ -213,13 +295,25 @@ const practical = (() => {
     if (draft.way === "1") return "device";
     return null;
   }
-  function formGroups() {
+  function formGroups(id) {
+    if (id === "tide")
+      return [
+        ["相談の予定", ["date", "time"]],
+        [
+          "相談内容と人数",
+          ["field", "way", extraField(), "people"].filter(Boolean),
+        ],
+      ];
     return [
       ["相談内容", ["field", "way", extraField()].filter(Boolean)],
       ["日時と人数", ["date", "time", "people"]],
     ];
   }
   function error(name) {
+    if (name === "slot")
+      return draft.date && draft.time
+        ? ""
+        : "希望日と時間の交点を選んでください。";
     if (!draft[name])
       return name === "people"
         ? "人数を入力してください。"
@@ -242,8 +336,8 @@ const practical = (() => {
     return `<div class="form-row"><label for="request-${name}">${labels[name]}${name === "people" ? "（1〜5人）" : ""}</label>
       <div>${control}<span class="invalid" id="err-${name}">${issue}</span></div></div>`;
   }
-  function recap() {
-    return `<dl class="receipt">${formGroups()
+  function recap(id) {
+    return `<dl class="receipt">${formGroups(id)
       .flatMap(([, names]) =>
         names.map(
           (name) => `
@@ -252,6 +346,58 @@ const practical = (() => {
       )
       .join("")}</dl>`;
   }
+  function appointmentGrid() {
+    const value = `${draft.date}-${draft.time}`;
+    return `<div class="lights" role="radiogroup" aria-label="希望日と希望時間" aria-describedby="err-slot">
+      <strong>希望日</strong>${options.time.map((time) => `<strong>${time}</strong>`).join("")}
+      ${options.date
+        .map(
+          (date, i) => `<div class="axis">${date}</div>
+        ${options.time.map((time, j) => `<label><input type="radio" required name="slot" value="${i}-${j}" aria-label="${date} ${time}" aria-describedby="err-slot" ${value === `${i}-${j}` ? "checked" : ""}><span aria-hidden="true"></span></label>`).join("")}`,
+        )
+        .join("")}
+      </div><span class="invalid" id="err-slot"></span>
+      <p class="lit-choice" aria-live="polite">${appointmentText()}</p>`;
+  }
+  function appointmentText() {
+    return [
+      options.date[draft.date] || "希望日未選択",
+      options.time[draft.time] || "時間未選択",
+    ].join("　");
+  }
+  function formContent(id, names) {
+    if (id === "light" && names.includes("date"))
+      return appointmentGrid() + input("people");
+    if (id === "tree" && names.includes("field"))
+      return `${input("field")}
+      <div class="twigs"><p id="assigned" aria-live="polite">${assignment()}</p>
+      ${input("way")}${extraField() ? `<div class="twigs">${input(extraField())}</div>` : ""}</div>`;
+    if (id === "peace") {
+      const intro = names.includes("field")
+        ? "窓口での相談には希望会場、オンラインでの相談には使用する機器の選択が必要です。"
+        : "ご希望の開始時刻を選び、一緒に相談する方を含めた人数を入力してください。";
+      const help = {
+        room: "当日お越しになる会場を選びます。",
+        device: "相談に使う機器に合わせて接続方法をご案内します。",
+      };
+      return (
+        `<p class="explain">${intro}</p>` +
+        names
+          .map(
+            (name) =>
+              (help[name] ? `<p class="explain">${help[name]}</p>` : "") +
+              input(name),
+          )
+          .join("")
+      );
+    }
+    return names.map(input).join("");
+  }
+  function assignment() {
+    return fields[draft.field]
+      ? "担当　" + fields[draft.field].team
+      : "分野を選ぶと担当係が表示されます。";
+  }
   function application(id) {
     if (checking)
       return (
@@ -259,14 +405,14 @@ const practical = (() => {
           "申請内容の確認",
           "この試作は確認までです。申請内容は送信されません。",
         ) +
-        `<div class="panel review"><h2 tabindex="-1">暮らしの相談申請</h2>${recap()}
+        `<div class="panel review"><h2 tabindex="-1">暮らしの相談申請</h2>${recap(id)}
         <button class="primary" data-edit>入力内容を修正する</button></div>`
       );
-    const blocks = formGroups()
+    const blocks = formGroups(id)
       .map(
         ([title, names], i) => `
       <fieldset><legend>${id === "blue" ? `<span>${i + 1}</span>${title}<small class="step-status"></small>` : title}</legend>
-      ${names.map(input).join("")}</fieldset>`,
+      ${formContent(id, names)}</fieldset>`,
       )
       .join("");
     return (
@@ -285,14 +431,17 @@ const practical = (() => {
   function updateFeedback(form) {
     let count = 0;
     for (const step of form.querySelectorAll("fieldset")) {
-      let remaining = 0;
+      // 日時のラジオボタンは、同じ名前の選択肢全体を1項目として扱う。
+      const issues = new Map();
       for (const item of step.elements) {
-        const issue = error(item.name);
+        if (!issues.has(item.name)) issues.set(item.name, error(item.name));
+        if (validated)
+          item.setAttribute("aria-invalid", Boolean(issues.get(item.name)));
+      }
+      let remaining = 0;
+      for (const [name, issue] of issues) {
         if (issue) remaining++;
-        if (validated) {
-          item.setAttribute("aria-invalid", Boolean(issue));
-          form.querySelector("#err-" + item.name).textContent = issue;
-        }
+        if (validated) form.querySelector("#err-" + name).textContent = issue;
       }
       count += remaining;
       const status = step.querySelector(".step-status");
@@ -329,6 +478,18 @@ const practical = (() => {
       <button class="primary" data-save="${c.id}">状態を反映</button>
     </div>`;
     const team = `${field.team} <span class="method">${c.way}</span>`;
+    if (id === "light")
+      return `<article class="case-ticket">
+      <div class="ticket-head"><strong class="code">${c.id}</strong>${statusBadge(c.status)}</div>
+      <div class="ticket-foot"><span>${c.date}　${c.way}</span>${toggle}</div>${detail}</article>`;
+    if (["tree", "peace", "tide"].includes(id))
+      return `<article class="docket">
+      <div class="docket-line">
+        <span class="date-stamp">${c.date}${id === "tide" ? `<small>開始 ${c.time}</small>` : ""}</span>
+        <strong class="code">${c.id}</strong>
+        <span class="assignment">${id === "tree" ? c.way : `<strong>${field.name}</strong> ${team}`}</span>
+        ${id === "peace" ? "" : statusBadge(c.status)}${toggle}
+      </div>${detail}</article>`;
     if (id === "hedge")
       return `<article class="panel">
       <div class="case-head"><span class="code">${c.id}</span><span>${c.date}</span>${statusBadge(c.status)}</div>
@@ -340,6 +501,61 @@ const practical = (() => {
       <td>${statusBadge(c.status)}</td><td>${toggle}</td></tr>
       <tr class="extra"><td colspan="6">${detail}</td></tr></tbody>`;
   }
+  function caseList(id, visible, rows) {
+    const entries = (items) => items.map((c) => officeRow(c, id)).join("");
+    if (id === "light") {
+      // ページングの後に分類する。交点の全件数は検索・状態で絞った全ページから数える。
+      return `<p class="key-note">分野 × 開始時刻　／　各枠の件数は「このページ / 絞り込み全体」</p>
+        ${fields
+          .map(
+            (f, i) => `<section class="case-matrix">
+          <h3>${f.name}　<small>${f.team}</small></h3>
+          <div>${options.time
+            .map((time) => {
+              const matches = (c) => c.field === i && c.time === time;
+              const here = visible.filter(matches);
+              return `<section class="case-cell"><h4>${time} <small>${here.length} / ${rows.filter(matches).length}件</small></h4>
+            ${entries(here) || '<span class="unlit">—</span>'}</section>`;
+            })
+            .join("")}</div></section>`,
+          )
+          .join("")}`;
+    }
+    if (id === "tree")
+      return fields
+        .map((f, i) => {
+          const group = visible.filter((c) => c.field === i);
+          return group.length
+            ? `<section class="bough"><h3>${f.team}　<small>${f.name} ・ このページ ${group.length}件</small></h3><div class="twigs">${entries(group)}</div></section>`
+            : "";
+        })
+        .join("");
+    if (id === "peace") {
+      const policy = [
+        "まず相談分野と担当係を照合します。",
+        "対応を終えた案件です。必要に応じて記録を確認します。",
+        "詳細で相談方法と開始時刻を確認し、対応を進めます。",
+      ];
+      return [0, 2, 1]
+        .map((index) => {
+          const group = visible.filter((c) => c.status === index);
+          return group.length
+            ? `<section class="policy"><h3>${statusBadge(index)}${policy[index]}</h3>${entries(group)}</section>`
+            : "";
+        })
+        .join("");
+    }
+    if (id === "tide")
+      return [...new Set(visible.map((c) => c.month))]
+        .map(
+          (month) => `
+      <section class="month-log"><h3>${month}月の受付</h3>${entries(visible.filter((c) => c.month === month))}</section>`,
+        )
+        .join("");
+    if (id === "hedge") return `<div class="cases">${entries(visible)}</div>`;
+    return `<table><caption>相談申請の受付台帳</caption><thead><tr><th>受付番号</th><th>受付日</th><th>分野</th><th>担当・方法</th><th>状態</th><th>操作</th></tr></thead>${entries(visible)}</table>`;
+  }
+
   function resultList(id) {
     const found = searchResults();
     const rows = found.filter(
@@ -347,7 +563,6 @@ const practical = (() => {
     );
     const start = filter.page * pageSize;
     const visible = rows.slice(start, start + pageSize);
-    const items = visible.map((c) => officeRow(c, id)).join("");
     const pages = Math.ceil(rows.length / pageSize);
     return `<div class="filters" role="group" aria-label="処理状態で絞り込む">
       ${["すべて", ...statuses]
@@ -361,13 +576,7 @@ const practical = (() => {
         .join("")}
       </div><section>
       <h2 tabindex="-1" id="found" aria-live="polite">${rows.length ? `${rows.length}件中 ${start + 1}〜${start + visible.length}件` : "該当する案件はありません"}</h2>
-      ${
-        !rows.length
-          ? ""
-          : id === "hedge"
-            ? `<div class="cases">${items}</div>`
-            : `<table><caption>相談申請の受付台帳</caption><thead><tr><th>受付番号</th><th>受付日</th><th>分野</th><th>担当・方法</th><th>状態</th><th>操作</th></tr></thead>${items}</table>`
-      }
+      ${rows.length || id === "light" ? caseList(id, visible, rows) : ""}
       ${
         pages > 1
           ? `<nav class="pager" aria-label="案件のページ">
@@ -437,6 +646,37 @@ const practical = (() => {
         )
         .join("")}</section>`;
   }
+  function monthGrid(rows) {
+    const period = months.slice(-filter.period);
+    const counts = fields.map((_, i) =>
+      period.map(
+        (m) => rows.filter((c) => c.month === m && c.field === i).length,
+      ),
+    );
+    const max = Math.max(...counts.flat());
+    return `<section class="heat"><h2>分野と受付月</h2>
+      <p>明るいほど受付件数が多い月です（期間内の最大 ${max}件）。</p>
+      <div style="--months:${period.length}"><strong>分野</strong>${period.map((m) => `<strong>${m}月</strong>`).join("")}
+        ${fields.map((f, i) => `<strong>${f.name}</strong>${counts[i].map((n, j) => `<span style="--heat:${n / max}" role="img" aria-label="${f.name} ${period[j]}月 ${n}件">${n}</span>`).join("")}`).join("")}
+      </div></section>`;
+  }
+  function reportNotes(id, rows, total) {
+    if (id === "light") return monthGrid(rows);
+    if (id === "tree")
+      return `<section class="bough"><h2>全受付 ${total.total}件の内訳</h2>
+      <div class="twigs">${fields
+        .map((f, i) => {
+          const group = stats(rows.filter((c) => c.field === i));
+          return `<div class="share"><strong>${f.name}　${f.team}</strong><span class="track"><i style="width:${(group.total / total.total) * 100}%"></i></span>
+          <b>${group.total}件</b><span>完了率 ${group.rate}%</span></div>`;
+        })
+        .join("")}</div></section>`;
+    if (id === "peace")
+      return `<p class="explain">期間中に受け付けた${total.total}件のうち、${total.counts[1]}件が完了しています。完了率はこの割合を四捨五入した値です。未完了には未処理の${total.counts[0]}件と対応中の${total.counts[2]}件を含みます。</p>`;
+    if (id === "tide")
+      return '<p class="key-note">受付月ごとの推移です。完了は、その月に受け付けた相談のうち、現在までに対応を終えた件数です。</p>';
+    return "";
+  }
   function dashboard(id) {
     const rows = cases.filter((c) => c.month > 6 - filter.period);
     const total = stats(rows);
@@ -456,6 +696,7 @@ const practical = (() => {
         <div class="period"><h2>処理状況</h2><div class="categories" role="group" aria-label="集計期間">
           ${[3, 6].map((n) => `<button data-period="${n}" aria-pressed="${filter.period === n}">${7 - n}〜6月</button>`).join("")}</div></div>
         <dl class="metrics">${metrics.map(([name, n, unit]) => `<div><dt>${name}</dt><dd>${n}<small>${unit}</small></dd></div>`).join("")}</dl>
+        ${reportNotes(id, rows, total)}
         <div class="graphs">${trend(rows)}${breakdown(total, id)}</div>
         <section class="comparison"><h2>分野別の比較</h2>
           <table><caption>分野別の受付件数と完了率</caption>
@@ -476,7 +717,7 @@ const practical = (() => {
     if (!form) {
       root.querySelector("[data-edit]").onclick = () => {
         checking = false;
-        refresh("#request-field");
+        refresh(id === "tide" ? "#request-date" : "#request-field");
       };
       return;
     }
@@ -484,7 +725,12 @@ const practical = (() => {
     updateFeedback(form);
     form.oninput = (event) => {
       const control = event.target;
-      draft[control.name] = control.value.normalize("NFKC").trim();
+      if (control.name === "slot") {
+        [draft.date, draft.time] = control.value.split("-");
+        form.querySelector(".lit-choice").textContent = appointmentText();
+      } else draft[control.name] = control.value.normalize("NFKC").trim();
+      if (id === "tree" && control.name === "field")
+        form.querySelector("#assigned").textContent = assignment();
       if (control.name === "way") {
         refresh("#request-way");
         return;
@@ -578,6 +824,7 @@ const practical = (() => {
   function render(screen, view, id) {
     screen.innerHTML = `<div class="practical ${view}">${screens[view](id)}</div>`;
     const root = screen.firstElementChild;
+    if (id === "lens") mountLenses();
     function refresh(selector) {
       render(screen, view, id);
       screen.querySelector(selector).focus();

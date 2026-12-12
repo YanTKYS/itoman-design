@@ -121,21 +121,15 @@ function navigation() {
     civicSystems.find((item) => item.id === params.get("theme")) ||
     civicSystems[0];
   const requested = params.get("view");
-  const applied =
-    theme.hasPractical === true && Object.hasOwn(practical.views, requested);
+  const applied = Object.hasOwn(practical.views, requested);
   const choices = applied ? practical.views : views;
   view = Object.hasOwn(choices, requested) ? requested : "resident";
   document.title = `${theme.name}・${choices[view]}｜糸満意匠室`;
   document.querySelector("#stage").innerHTML = `
     <a href="${destination(theme.id, "resident")}" ${applied ? "" : 'aria-current="page"'}>初期試作</a>
-    ${
-      theme.hasPractical
-        ? `<a href="${destination(theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較</a>`
-        : "<small>実用画面は青紋・花垣・真壁の地平のみ</small>"
-    }`;
+    <a href="${destination(theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較</a>`;
   document.querySelector("#views").classList.toggle("applied", applied);
   document.querySelector("#themes").innerHTML = civicSystems
-    .filter((item) => !applied || item.hasPractical)
     .map(
       (item) =>
         `<a href="${destination(item.id, view)}" ${item === theme ? 'aria-current="page"' : ""}>
@@ -346,8 +340,8 @@ function guidePage() {
         <h3>状態表示とテーブル</h3>
         ${table(bookings.slice(0, 3))}
       </section>
-      <section><h2>4つの画面への展開${theme.hasPractical ? "" : "方針"}</h2><dl class="uses">
-        ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt>${theme.hasPractical ? `<a data-view href="${destination(theme.id, Object.keys(practical.views)[i])}">${name} →</a>` : name}</dt><dd>${guide.uses[i]}</dd></div>`).join("")}
+      <section><h2>4つの画面への展開</h2><dl class="uses">
+        ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt><a data-view href="${destination(theme.id, Object.keys(practical.views)[i])}">${name} →</a></dt><dd>${guide.uses[i]}</dd></div>`).join("")}
       </dl></section>
     </div>`
   );

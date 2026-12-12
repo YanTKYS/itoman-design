@@ -3,7 +3,6 @@ const civicSystems = [
   {
     id: "blue",
     name: "青紋",
-    hasPractical: true,
     en: "Seimon",
     principle: "次の一手を、青で示す。",
     overview:
@@ -13,7 +12,6 @@ const civicSystems = [
   {
     id: "hedge",
     name: "花垣",
-    hasPractical: true,
     en: "Hanagaki",
     principle: "用件のまとまりで探す。",
     overview:
@@ -23,7 +21,6 @@ const civicSystems = [
   {
     id: "horizon",
     name: "真壁の地平",
-    hasPractical: true,
     en: "Makabe",
     principle: "視線をそろえ、差を読む。",
     overview:
