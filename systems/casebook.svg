@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
+ <defs>
+  <pattern id="waves" width="82" height="38" patternUnits="userSpaceOnUse">
+   <path d="M-41 1Q0 47 41 1T123 1M-41 11Q0 57 41 11T123 11" fill="none" stroke="#438d92" stroke-width="2"/>
+  </pattern>
+  <g id="box">
+   <rect width="106" height="182" rx="30" fill="#071e2e" x="9" y="10"/>
+   <rect width="106" height="182" rx="30" fill="currentColor"/>
+   <path d="M78 0Q107 6 106 30v122q0 30-32 30Q89 80 78 0" fill="#10263e" opacity=".26"/>
+   <path d="M0 55h106M0 63h106" stroke="#0c313f" stroke-width="4"/>
+   <path d="M17 44V26q0-11 15-13M17 77v61" stroke="#fff7cf" opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <path d="M53 36V-90" stroke="#e9c383" stroke-width="5"/>
+   <circle cx="53" cy="35" r="8" fill="#0c313f"/><circle cx="53" cy="35" r="4" fill="#ffedc7"/>
+   <path d="m53 91 17 23-17 23-17-23z" fill="none" stroke="#123643" stroke-width="3"/><path d="m53 104 7 10-7 10-7-10z" fill="#123643"/>
+  </g>
+ </defs>
+ <rect width="600" height="260" fill="#0c313f"/>
+ <path fill="#075966" d="M0 70Q110 10 290 111T600 80V260H0"/>
+ <rect width="600" height="260" fill="url(#waves)"/>
+ <g transform="rotate(-13 300 130)">
+  <use href="#box" x="88" y="11" color="#66b8a8"/>
+  <use href="#box" x="247" y="41" color="#f5bd62"/>
+  <use href="#box" x="406" y="76" color="#b5e2ce"/>
+ </g>
+ <g fill="none" stroke="#a5dfcd" stroke-width="4"><circle cx="36" cy="69" r="14"/><circle cx="68" cy="33" r="7"/><circle cx="556" cy="155" r="12"/><circle cx="569" cy="115" r="5"/></g>
+</svg>

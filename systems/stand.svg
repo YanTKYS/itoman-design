@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
+ <defs>
+  <pattern id="weave" width="34" height="16" patternUnits="userSpaceOnUse"><path fill="#d08b52" d="M0 0h34v16H0z"/><path fill="#f7c67c" d="M1 1h24v6H1zm17 8h16v6H18zM0 9h9v6H0z"/></pattern>
+  <g id="leaf"><path fill="#347354" d="M0 0Q-90-129 17-156Q87-63 0 0"/><path d="M0 0 14-136M9-86l31-27M6-59l-32-46M3-30l36-46" stroke="#bad67d" stroke-width="4" fill="none"/></g>
+  <g id="fruit"><circle r="66" fill="#c64132"/><path fill="#ed673d" d="M-63 18A66 66 0 0 1 39-53Q17 21-63 18"/><path fill="#234f43" d="m0-26-45-12 35-3-7-21 21 16 35-7-22 18 14 20-28-12-20 15z"/><path stroke="#ffc17a" stroke-width="8" d="M-49-11q2-9 12-13" fill="none" stroke-linecap="round"/></g>
+  <g id="root"><path fill="#207053" d="m3 8-45-75 30 15 8-54 12 41 33-30-19 53 26-8z"/><path fill="#f07c25" d="M-47 24C-46-14 43-18 49 20Q41 90 5 211Q-34 128-47 24"/><path fill="#ffaf40" d="M-47 24Q-45-4-4 1L5 211Q-34 128-47 24"/><path d="M-45 29h36M7 55h34M-32 82h21M2 120h19" stroke="#ce5122" stroke-width="6"/></g>
+ </defs>
+ <rect width="600" height="260" fill="#ffe8b6"/>
+ <circle cx="395" cy="52" r="111" fill="#ffcf61"/>
+ <use href="#leaf" transform="translate(140 154) rotate(-53) scale(1.25)"/>
+ <use href="#leaf" transform="translate(111 153) rotate(-3)"/>
+ <use href="#leaf" transform="translate(402 156) rotate(30)"/>
+ <use href="#leaf" transform="translate(504 122) rotate(32)"/>
+ <use href="#root" transform="translate(241 59) rotate(33)"/>
+ <use href="#root" transform="translate(337 73) rotate(30)"/>
+ <use href="#root" transform="translate(415 101) rotate(27)"/>
+ <use href="#fruit" x="36" y="163"/><use href="#fruit" x="158" y="189"/>
+ <use href="#fruit" x="565" y="125"/><use href="#fruit" x="451" y="182"/>
+ <path fill="url(#weave)" stroke="#823354" stroke-width="12" d="M-10 188Q280 238 610 176V275H-10Z"/>
+</svg>

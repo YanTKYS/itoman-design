@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
+ <defs>
+  <pattern id="stone" width="54" height="44" patternUnits="userSpaceOnUse"><rect width="54" height="44" fill="#e6dfcb"/><path fill="#c8bfa9" d="M3 2h7l-4 5zM24 21l8 4-6 2zm10-11 4 2v-4zM8 35l6-4v5z"/></pattern>
+  <g id="ripple" fill="none" stroke="#9ee0da" stroke-width="3"><ellipse rx="165" ry="53"/><ellipse rx="131" ry="43"/><ellipse rx="108" ry="32"/><ellipse rx="74" ry="22"/></g>
+ </defs>
+ <rect width="600" height="260" fill="#536793"/>
+ <ellipse cx="300" cy="195" rx="372" ry="175" fill="url(#stone)"/>
+ <path d="M300 26v50M36 61l95 67M566 63l-88 54M142 24l65 62M450 20l-49 68" stroke="#938e86" stroke-width="5"/>
+ <ellipse cx="300" cy="188" rx="290" ry="127" fill="#253657"/>
+ <ellipse cx="300" cy="223" rx="263" ry="124" fill="#25818e"/>
+ <use href="#ripple" x="304" y="161"/>
+ <path d="M0 176Q275 294 600 174v86H0" fill="#958f82"/>
+ <path d="M0 157Q275 279 600 155v75Q321 337 0 231Z" fill="url(#stone)"/>
+ <path d="m153 204-20 56m296-58 22 58M276 218v31m24-31v42m25-43v25" stroke="#999186" stroke-width="7" stroke-linecap="round"/>
+ <path d="M302-10v94m-49 24q0-70 49-57t49 57" fill="none" stroke="#e1ad61" stroke-width="7"/>
+ <path d="M243 94h118l-13 71q-47 20-93 0z" fill="#c97842"/>
+ <path d="M258 96l9 73m13-73 4 78m20-75v76m23-78-5 77m23-76-9 71" stroke="#924e36" stroke-width="4"/>
+ <path d="M247 121q55 20 110 0m-105 29q50 20 100 0" fill="none" stroke="#f3bf61" stroke-width="7"/>
+ <ellipse cx="302" cy="94" rx="56" ry="14" fill="#253657" stroke="#f9cb77" stroke-width="5"/>
+</svg>

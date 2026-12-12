@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
+ <defs>
+  <pattern id="current" width="76" height="24" patternUnits="userSpaceOnUse"><path d="M0 8h46m3 12h19" stroke-width="2" stroke="#647da6"/></pattern>
+  <g id="tuna">
+   <path fill="#f39c67" d="m-30-32 42-37 2 38zm42 63 39 20-26-33zm76-8 18 8-7-16zm24-6 17 9-6-17zm-3-28 11-14 8 16zm-28-8 11-18 10 25z"/>
+   <path fill="#b2dbe3" d="M-159 4Q-55-91 126-3L159-2l53-58-23 60 21 58-51-51-29-1Q-33 83-159 4"/>
+   <path fill="#5082ac" d="M-159 4Q-55-91 126-3L158-2Q21-13-86 10Z"/>
+   <path fill="#fff6dd" d="M-149 10q165 20 265 0Q-35 77-149 10"/>
+   <path d="M-87-25q28 20 5 53m-77-24 33 4" stroke="#223963" stroke-width="4" fill="none"/>
+   <circle cx="-116" cy="-4" r="9" fill="#fff6dd"/><circle cx="-117" cy="-5" r="5" fill="#162945"/>
+   <path fill="#234475" d="M-63 1 34 24-37-5Z"/>
+   <path d="m4-29 5 13m16-10 6 12m15-9 6 10m15-7 5 8" stroke="#294a78" stroke-width="4"/>
+  </g>
+ </defs>
+ <rect width="600" height="260" fill="#203d74"/><rect width="600" height="260" fill="url(#current)"/>
+ <g fill="#fff2df" stroke="#e76e56" stroke-width="6">
+  <circle cx="87" cy="130" r="80"/><circle cx="300" cy="130" r="80"/><circle cx="513" cy="130" r="80"/>
+ </g>
+ <path d="M178 130h24l-11-12m11 12-11 12m200-12h24l-11-12m11 12-11 12" fill="none" stroke="#ffca91" stroke-width="6"/>
+ <path d="M11 139q24-10 53 1t60 0 41 0q-14 67-78 67t-76-68" fill="#96c3d8"/>
+ <use href="#tuna" transform="translate(77 126) rotate(-20) scale(.42)"/>
+ <g transform="translate(300 130) rotate(-22)">
+  <path d="M-55 8q-8-55 43-61 54-3 69 45 8 61-56 65Q-49 59-55 8" fill="#243d61"/>
+  <path d="M-52-4q0-45 47-47Q48-51 55-4 58 42 2 43-49 43-52-4" fill="#d25847" stroke="#feb583" stroke-width="6"/>
+  <path d="M-50-2Q-32-14 0-4T54-4M-2-51q-12 16-2 42T3 42M-31-38Q-41-15-27-4M-16-46Q-24-21-16-8M20-45Q8-21 15-2M36-34Q26-16 30 0M-30 33q-7-14 0-38M-15 42q-6-21-1-46M20 36Q10 10 17 0M35 28Q26 9 32 0" fill="none" stroke="#ffb297" stroke-width="3"/>
+  <circle cy="-4" r="8" fill="#ffe4bf"/>
+ </g>
+ <g transform="translate(513 130)">
+  <circle r="65" stroke="#203d74" stroke-width="3" fill="none"/>
+  <path d="M0 36Q-62 12-31-41L-6-31 30-49Q54 9 0 36" fill="#51937f"/>
+  <g fill="#e76e56" stroke="#a53d39" stroke-width="2" transform="rotate(16)">
+   <path d="M-38-23H29L41-6H-26Z"/><path d="M-38-6H29L41 11H-26Z"/><path d="M-38 11H29L41 28H-26Z"/>
+  </g>
+  <path d="m-19-23 14 53m5-48 14 53" stroke="#ffd6b4" stroke-width="4"/>
+ </g>
+</svg>
