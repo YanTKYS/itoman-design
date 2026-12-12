@@ -1,0 +1,1032 @@
+/* 比較用の導線 */
+.by-astra63,
+.card[data-by="astra63"] .art span {
+  background: #403977;
+  color: white;
+}
+.group-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.group-links a {
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 650;
+}
+.group-links a:hover {
+  background: #e5e7df;
+}
+.grouphead h3 {
+  scroll-margin-top: 18px;
+}
+.switcher nav {
+  min-width: 0;
+}
+.study63 {
+  position: relative;
+  padding-top: 24px;
+}
+.study63 .compare {
+  border: 0;
+  padding: 0;
+}
+.compare > summary {
+  position: absolute;
+  right: 0;
+  top: 24px;
+  font-size: 14px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+}
+.compare[open] .switcher {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.compare .switcher a {
+  min-width: 0;
+}
+.study-title {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.study-title a {
+  font-size: 14px;
+  display: inline-block;
+  padding-block: 5px;
+  text-decoration: none;
+}
+.study-title h1 {
+  font: 700 clamp(26px, 3vw, 38px) / 1.4 var(--serif);
+  margin-top: 6px;
+}
+.study-title > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.study63 .note {
+  max-width: 48em;
+  margin: 38px auto 0;
+}
+.study63 .note h2 {
+  font-size: 24px;
+}
+
+/* 5案に共通する文字とフォームの基本動作 */
+.civic {
+  --pad: clamp(24px, 4vw, 54px);
+  --gap: clamp(18px, 2.8vw, 40px);
+  --ink63: #1f3431;
+  color: var(--ink63);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.civic :where(section, article, fieldset, form, label) {
+  min-width: 0;
+}
+.civic h2 {
+  font-size: clamp(28px, 3.5vw, 50px);
+  line-height: 1.3;
+}
+.civic h3 {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.45;
+  margin: 0 0 18px;
+}
+.civic h4 {
+  margin: 8px 0;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.civic small {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+}
+.civic fieldset {
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+.civic legend {
+  font-weight: 700;
+  font-size: 15px;
+  padding: 0;
+  margin-bottom: 10px;
+}
+.civic label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  cursor: pointer;
+}
+.civic input {
+  width: 19px;
+  height: 19px;
+  margin: 0 9px 0 0;
+  flex: none;
+  cursor: pointer;
+  accent-color: var(--action);
+}
+.civic button {
+  background: var(--action);
+  color: var(--button-text, white);
+  padding: 13px 20px;
+  min-height: 48px;
+}
+.civic form {
+  margin: 0;
+  gap: 20px;
+}
+.civic .confirm {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.civic :is(input, button, select, summary, a):focus-visible,
+.civic .review h4:focus {
+  outline: 3px solid var(--focus, var(--action));
+  outline-offset: 4px;
+}
+.civic .review h4 {
+  width: fit-content;
+}
+.civic .selection {
+  font-weight: 700;
+  font-size: 19px;
+  margin: 14px 0 8px;
+}
+.civic .review button {
+  margin-top: 18px;
+}
+.civic summary {
+  display: grid;
+  align-items: center;
+  list-style: none;
+}
+.civic summary::-webkit-details-marker {
+  display: none;
+}
+.civic summary::after {
+  content: "＋";
+  font-size: 22px;
+}
+.civic details[open] summary::after {
+  content: "−";
+}
+
+/* 電照菊畑 */
+.light {
+  --action: #fff192;
+  --button-text: #141328;
+  --ink63: #fafaff;
+  background: #161733;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.light header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+  background: #111330;
+  padding: var(--pad);
+  min-height: 200px;
+}
+.light h2 {
+  letter-spacing: 0.08em;
+  font-family: var(--serif);
+}
+.light .print {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  width: 60%;
+  object-fit: cover;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, black 36%);
+}
+.light .field {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: var(--pad);
+  padding: var(--pad);
+}
+.light details {
+  padding: 16px 0;
+  border-color: #515476;
+}
+.light summary {
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  font-size: 18px;
+}
+.light summary::after {
+  grid-column: 2;
+  grid-row: 1/3;
+  color: #fff192;
+}
+.light small,
+.light .grid > span {
+  color: #c1c5f8;
+}
+.light details p {
+  color: #e0e2f7;
+  line-height: 1.9;
+}
+.light #reserve {
+  padding: var(--gap);
+  background: #272849;
+  border: 1px solid #494a71;
+  border-radius: 16px;
+}
+.light .grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.light .grid strong {
+  text-align: left;
+  font-size: 15px;
+}
+.light label {
+  justify-content: center;
+  background: #191b38;
+  border-radius: 10px;
+  min-height: 54px;
+  border: 1px solid #57597e;
+}
+.light input {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+.light label span {
+  pointer-events: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 2px solid #a8acd9;
+}
+.light label:hover {
+  border-color: #fff7b7;
+}
+.light label:has(:checked) {
+  background: #423a43;
+  border-color: var(--action);
+}
+.light input:checked + span {
+  color: #171733;
+  background: var(--action);
+  border-color: var(--action);
+  box-shadow: 0 0 16px #ffcd6d;
+  display: grid;
+  place-content: center;
+  font-size: 13px;
+}
+.light input:checked + span::after {
+  content: "✓";
+}
+.light button {
+  border-radius: 40px;
+}
+
+/* 漁港の伝票 */
+.auction {
+  --action: #073892;
+  --ink63: #0b3077;
+  --focus: #b62c14;
+  background: #e8f0f4;
+  border: 2px solid;
+}
+.auction header {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  background: var(--action);
+  color: white;
+  padding-right: var(--gap);
+}
+.auction .print {
+  width: 33%;
+  height: 148px;
+  object-fit: cover;
+}
+.auction h2,
+.auction h3 {
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+.auction header a {
+  margin-left: auto;
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 3px solid #ff7859;
+  padding: 6px 0;
+}
+.auction .lots,
+.auction #reserve {
+  margin: var(--gap);
+}
+.auction details {
+  border-top: 1px solid;
+  border-bottom: 0;
+  padding: 0;
+}
+.auction details:last-child {
+  border-bottom: 1px solid;
+}
+.auction summary {
+  grid-template-columns: 64px 160px 1fr auto;
+  gap: 14px;
+  padding: 10px 12px 10px 0;
+}
+.auction summary b {
+  font: bold 25px/1.6 monospace;
+  border-right: 1px dashed;
+  text-align: center;
+  color: #a82f17;
+}
+.auction summary strong {
+  font-size: 19px;
+}
+.auction details p {
+  margin: 0 5% 16px 78px;
+}
+.auction #reserve {
+  background: #fffdf6;
+  border: 2px solid;
+  padding: 24px;
+  box-shadow: 5px 5px 0 #b6c8da;
+}
+.auction form:not([hidden]) {
+  grid-template-columns: 1fr minmax(220px, 30%);
+  gap: 18px 30px;
+}
+.auction .slip {
+  grid-row: span 2;
+}
+.auction fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.auction fieldset + fieldset {
+  border-top: 1px solid #a9bbc8;
+  margin-top: 16px;
+}
+.auction legend {
+  padding-right: 10px;
+}
+.auction label {
+  padding: 10px;
+  border: 1px solid #89a2c1;
+  font-weight: 700;
+}
+.auction label:has(:checked) {
+  background: #d9ecff;
+  border-color: var(--action);
+}
+.auction .stub {
+  border-left: 2px dashed #7f939e;
+  padding: 8px 0 10px 24px;
+  font-weight: 700;
+}
+.auction .stub b {
+  display: block;
+  width: fit-content;
+  margin-bottom: 14px;
+  color: #a82f17;
+  border: 2px solid;
+  padding: 2px 10px;
+  transform: rotate(-3deg);
+  letter-spacing: 0.12em;
+}
+.auction .confirm {
+  align-self: end;
+}
+
+/* 糸満市場 */
+.market {
+  --ink63: #124b3b;
+  --action: #085b47;
+  background: #fff4dd;
+  border-radius: 28px;
+  padding: var(--pad);
+}
+.market header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.market header a {
+  display: inline-block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+.market .print {
+  width: 48%;
+  border-radius: 100px 100px 10px 10px;
+  max-height: 190px;
+  object-fit: cover;
+}
+.market section {
+  margin-top: var(--gap);
+}
+.market .stalls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.market article {
+  --shop: #a83828;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 38px 22px 22px;
+  color: #253e33;
+  background: white;
+  border-radius: 8px 8px 20px 20px;
+}
+.market article:nth-child(2) {
+  --shop: #116956;
+}
+.market article:nth-child(3) {
+  --shop: #915408;
+}
+.market article::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 20px;
+  border-radius: 8px 8px 0 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--shop) 0 22px,
+    #ffdfa9 22px 44px
+  );
+}
+.market small,
+.market article h4 {
+  color: var(--shop);
+}
+.market article p {
+  margin: 4px 0 20px;
+  line-height: 1.85;
+}
+.market article button {
+  margin-top: auto;
+  color: var(--shop);
+  background: white;
+  border: 1.5px solid;
+  border-radius: 40px;
+  padding: 10px;
+}
+.market article button:hover {
+  color: white;
+  background: var(--shop);
+}
+.market #reserve {
+  background: #fffaf0;
+  border: 2px dashed #d1b985;
+  padding: var(--gap);
+  border-radius: 20px;
+}
+.market fieldset {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.market label {
+  background: white;
+  padding: 12px 20px;
+  border: 1px solid #729283;
+  border-radius: 32px;
+}
+.market label:has(:checked) {
+  background: #d3ebd7;
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+.market #reserve button {
+  justify-self: start;
+  border-radius: 30px;
+  min-width: 45%;
+}
+
+/* 野面積み */
+.stone {
+  --ink63: #202f28;
+  --action: #233b33;
+  --focus: #904012;
+  background: #273930;
+  padding: 7px;
+}
+.wall {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 7px;
+}
+.stone .wall > * {
+  border-radius: 3px;
+  padding: var(--gap);
+}
+.stone header {
+  grid-column: span 5;
+  background: #f4deb0;
+  display: grid;
+  align-content: space-between;
+  gap: 16px;
+}
+.stone h2,
+.stone h4 {
+  font-family: var(--serif);
+}
+.stone h3 {
+  margin: 0;
+}
+.stone .print {
+  grid-column: span 7;
+  width: 100%;
+  height: 205px;
+  padding: 0;
+  object-fit: cover;
+}
+.stone article {
+  grid-column: span 4;
+  background: #f3eee1;
+}
+.stone article:nth-of-type(2) {
+  grid-column: span 3;
+  background: #ddaa7d;
+}
+.stone article:last-child {
+  grid-column: span 5;
+  background: #c6dcd5;
+}
+.stone article h4 {
+  font-size: 23px;
+  margin: 14px 0;
+}
+.stone #reserve {
+  background: #f3e6ce;
+  margin-top: 7px;
+  padding: var(--gap);
+}
+.stone form:not([hidden]) {
+  grid-template-columns: 1fr 1.5fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+.stone fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+.stone .topic {
+  grid-template-columns: repeat(3, 1fr);
+}
+.stone label {
+  background: #fffaf1;
+  border: 1px solid #70634c;
+  padding: 14px 10px;
+  justify-content: center;
+  text-align: center;
+}
+.stone label:has(:checked) {
+  background: #b7d6cc;
+  border-color: var(--action);
+  box-shadow: inset 0 -5px var(--action);
+}
+.stone .confirm {
+  grid-column: 1/-1;
+}
+
+/* 山巓毛 */
+.gong {
+  --ink63: #492339;
+  --action: #78293b;
+  background: #fbf1e9;
+  font-family: var(--serif);
+  border: 1px solid #d6b3a5;
+}
+.gong .resonance {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+}
+.gong header {
+  position: relative;
+  background: #662c3c;
+  color: #fff7dc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.gong h2 {
+  letter-spacing: 0.1em;
+  font-size: 32px;
+  padding: 24px 0;
+}
+.gong .print {
+  height: 245px;
+  object-fit: cover;
+}
+.gong section {
+  padding: var(--pad);
+  text-align: center;
+}
+.gong .tuning {
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 32px);
+  margin: 24px 0 30px;
+}
+.gong .tuning button {
+  background: transparent;
+  color: var(--action);
+  border: 1px solid;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+}
+.gong .tuning [aria-pressed="true"] {
+  background: #78293b;
+  color: #fff6eb;
+  box-shadow:
+    0 0 0 3px #fbf1e9,
+    0 0 0 4px #a76250,
+    0 0 0 8px #fbf1e9,
+    0 0 0 9px #be8660;
+}
+.gong .tuning button:focus-visible {
+  outline-offset: 11px;
+}
+.gong article {
+  max-width: 30em;
+  margin: auto;
+  min-height: 160px;
+}
+.gong article h4 {
+  font-size: clamp(21px, 2.1vw, 30px);
+  margin: 10px 0 18px;
+}
+.gong article p {
+  text-align: left;
+  line-height: 2;
+}
+.gong #reserve {
+  background: #f5e2d6;
+  border-top: 3px double #af8277;
+  padding: var(--gap);
+}
+.gong .sentence {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 18px;
+}
+.gong select {
+  display: inline-block;
+  padding: 12px 6px;
+  width: auto;
+  margin: 0 6px 0 0;
+  border: 0;
+  border-bottom: 2px solid;
+  background: #fffaf6;
+  color: var(--action);
+  font-size: 17px;
+}
+.gong #reserve button {
+  justify-self: center;
+  padding-inline: 32px;
+  border-radius: 2px;
+}
+
+@media (max-width: 950px) {
+  .light .field,
+  .auction form:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+  .auction .stub {
+    border: 0;
+    border-top: 2px dashed #7f939e;
+    padding: 20px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .auction .stub b {
+    white-space: nowrap;
+    margin: 0;
+  }
+  .market .stalls {
+    grid-template-columns: 1fr;
+  }
+  .market article {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 20px;
+    padding-top: 32px;
+  }
+  .market article p,
+  .market article h4 {
+    margin: 0;
+    grid-column: 1;
+  }
+  .market article button {
+    grid-row: 1/4;
+    grid-column: 2;
+    align-self: center;
+    margin: 0;
+    padding-inline: 18px;
+  }
+  .stone form:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+  .stone article,
+  .stone article:nth-of-type(2) {
+    grid-column: span 6;
+  }
+  .stone article:last-child {
+    grid-column: span 12;
+  }
+  .gong .resonance {
+    grid-template-columns: 1fr;
+  }
+  .gong header {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .gong .print {
+    width: 47%;
+    height: 142px;
+  }
+  .gong h2 {
+    width: 53%;
+    text-align: center;
+  }
+}
+@media (max-width: 660px) {
+  .civic {
+    --pad: 20px;
+    --gap: 16px;
+  }
+  .group-links a {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .study63 {
+    padding-top: 16px;
+  }
+  .compare > summary {
+    top: 16px;
+    font-size: 13px;
+  }
+  .compare[open] .switcher {
+    padding-top: 46px;
+  }
+  .study-title {
+    display: block;
+    margin-bottom: 14px;
+  }
+  .study-title h1 {
+    margin-top: 14px;
+  }
+  .study-title > span {
+    display: block;
+    margin-top: 4px;
+  }
+  .civic label {
+    font-size: 15px;
+  }
+  .light {
+    border-radius: 14px;
+  }
+  .light header {
+    min-height: 0;
+    padding: 0;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    background: none;
+  }
+  .light h2 {
+    padding: 0 20px;
+    margin-top: 10px;
+  }
+  .light .print {
+    position: static;
+    width: 100%;
+    height: 148px;
+    mask-image: linear-gradient(black 75%, transparent);
+  }
+  .light .field {
+    padding-top: 22px;
+  }
+  .light #reserve {
+    margin: 0 -10px;
+    padding: 14px;
+  }
+  .light .grid {
+    gap: 6px;
+    grid-template-columns: minmax(5em, 1.5fr) 1fr 1fr;
+    font-size: 13px;
+  }
+  .light .grid strong {
+    font-size: 14px;
+  }
+  .light summary {
+    font-size: 16px;
+  }
+  .auction header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px 6px;
+    padding: 0 0 14px;
+  }
+  .auction .print {
+    grid-column: 1/-1;
+    width: 100%;
+    height: 112px;
+  }
+  .auction h2 {
+    padding-left: 14px;
+    font-size: clamp(22px, 6vw, 28px);
+    letter-spacing: 0;
+  }
+  .auction header a {
+    margin-right: 14px;
+    font-size: 14px;
+  }
+  .auction summary {
+    grid-template-columns: 36px 1fr auto;
+    gap: 5px 10px;
+    padding-right: 0;
+  }
+  .auction summary b,
+  .auction summary::after {
+    grid-row: 1/3;
+  }
+  .auction summary::after {
+    grid-column: 3;
+  }
+  .auction summary strong {
+    font-size: 16px;
+  }
+  .auction details p {
+    margin: 0 0 16px 46px;
+  }
+  .auction #reserve {
+    padding: 15px;
+  }
+  .auction label {
+    width: 100%;
+  }
+  .market {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .market h2 {
+    font-size: 23px;
+  }
+  .market header {
+    gap: 6px;
+  }
+  .market .print {
+    width: 39%;
+    height: 105px;
+    border-radius: 60px 60px 8px 8px;
+  }
+  .market header a {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .market article {
+    display: flex;
+    padding: 30px 16px 16px;
+  }
+  .market article button {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .market label {
+    width: 100%;
+    padding: 10px 14px;
+  }
+  .market #reserve button {
+    width: 100%;
+  }
+  .wall {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .stone {
+    padding: 4px;
+  }
+  .stone header {
+    grid-column: span 3;
+    padding: 12px;
+    gap: 10px;
+  }
+  .stone h2 {
+    font-size: 22px;
+  }
+  .stone .print {
+    grid-column: span 2;
+    height: 100%;
+    min-height: 124px;
+    object-position: 57% center;
+  }
+  .stone h3 {
+    font-size: 17px;
+  }
+  .stone article,
+  .stone article:nth-of-type(2),
+  .stone article:last-child {
+    grid-column: span 5;
+  }
+  .stone article h4 {
+    font-size: 20px;
+    margin: 8px 0;
+  }
+  .stone article {
+    border-left: 8px solid #d1a376;
+  }
+  .stone article:nth-of-type(2) {
+    border-left: 0;
+    border-right: 16px solid #a06540;
+  }
+  .stone article:last-child {
+    border-left: 22px solid #6f998b;
+  }
+  .stone #reserve {
+    margin-top: 4px;
+  }
+  .stone label {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 4px;
+    line-height: 1.55;
+  }
+  .stone input {
+    margin: 0;
+  }
+  .stone .topic {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stone .topic label:first-of-type {
+    grid-column: 1/-1;
+    flex-direction: row;
+  }
+  .gong h2 {
+    font-size: 22px;
+    padding: 14px 8px;
+  }
+  .gong .tuning {
+    gap: 20px;
+  }
+  .gong .tuning button {
+    width: 66px;
+    height: 66px;
+    font-size: 15px;
+  }
+  .gong article {
+    min-height: 0;
+  }
+  .gong .sentence {
+    font-size: 16px;
+    display: grid;
+    justify-items: start;
+    text-align: left;
+    line-height: 2;
+  }
+  .gong select {
+    font-size: 16px;
+    padding: 9px 3px;
+  }
+  .gong #reserve button {
+    padding-inline: 14px;
+  }
+}
