@@ -93,6 +93,7 @@ const screenRoot = document.querySelector("#screen");
 let theme, view;
 
 const icons = {
+  chart: '<path d="M3 3v18h18M8 17v-6m5 6V5m5 12V9"/>',
   resident: '<path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/>',
   staff:
     '<rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 6V3h8v3M3 11h18M10 11v3h4v-3"/>',
@@ -118,10 +119,15 @@ function navigation() {
   theme =
     civicSystems.find((item) => item.id === params.get("theme")) ||
     civicSystems[0];
-  view = Object.hasOwn(views, params.get("view"))
-    ? params.get("view")
-    : "resident";
-  document.title = `${theme.name}・${views[view]}｜糸満意匠室`;
+  const requested = params.get("view");
+  const applied = Object.hasOwn(practical.views, requested);
+  const choices = applied ? practical.views : views;
+  view = Object.hasOwn(choices, requested) ? requested : "resident";
+  document.title = `${theme.name}・${choices[view]}｜糸満意匠室`;
+  document.querySelector("#stage").innerHTML = `
+    <a href="${destination(theme.id, "resident")}" ${applied ? "" : 'aria-current="page"'}>初期試作</a>
+    <a href="${destination(theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較</a>`;
+  document.querySelector("#views").classList.toggle("applied", applied);
   document.querySelector("#themes").innerHTML = civicSystems
     .map(
       (item) =>
@@ -129,19 +135,20 @@ function navigation() {
       <img src="./${item.id}.webp" alt="">${item.name}</a>`,
     )
     .join("");
-  document.querySelector("#views").innerHTML = Object.entries(views)
+  document.querySelector("#views").innerHTML = Object.entries(choices)
     .map(
       ([key, label]) =>
-        `<a href="${destination(theme.id, key)}" ${key === view ? 'aria-current="page"' : ""}>${icon(key)}${label}</a>`,
+        `<a href="${destination(theme.id, key)}" ${key === view ? 'aria-current="page"' : ""}>${icon(practical.symbols[key] ?? key)}${label}</a>`,
     )
     .join("");
   document.querySelector("#current").textContent =
-    theme.name + "　/　" + views[view];
+    theme.name + "　/　" + choices[view];
   const guide = guidelines[theme.id];
   document.querySelector("#notes").innerHTML = `
     <div><h2>${theme.name}の考え方</h2>
     <p>${theme.overview}</p><a href="https://www.city.itoman.lg.jp/site/kankou-navi/${guide.source[0]}.html">糸満市「${guide.source[1]}」 ↗</a></div>
-    <div><h2>市民と職員での使い分け</h2><p>${guide.roles}</p>
+    <div><h2>${applied ? choices[view]+"の見どころ" : "市民と職員での使い分け"}</h2>
+    <p>${applied ? practical.observations[theme.id][view] : guide.roles}</p>
     <a data-view href="${destination(theme.id, view === "guide" ? "resident" : "guide")}">${view === "guide" ? "市民向けを試す" : "設計と部品を見る"} →</a></div>`;
   screenRoot.className = theme.id;
   renderScreen();
@@ -329,17 +336,21 @@ function guidePage() {
         ${table(bookings.slice(0, 3))}
       </section>
       <section><h2>4つの画面への展開</h2><dl class="uses">
-        ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt>${name}</dt><dd>${guide.uses[i]}</dd></div>`).join("")}
+        ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt><a data-view href="${destination(theme.id, Object.keys(practical.views)[i])}">${name} →</a></dt><dd>${guide.uses[i]}</dd></div>`).join("")}
       </dl></section>
     </div>`
   );
 }
 
 function renderScreen() {
+  if (Object.hasOwn(practical.views, view)) {
+    practical.render(screenRoot, view, theme.id);
+    return;
+  }
   screenRoot.innerHTML = { resident, staff, guide: guidePage }[view]();
 }
 document.addEventListener("click", (event) => {
-  const link = event.target.closest(".compare a, a[data-view]");
+  const link = event.target.closest("#stage a, .compare a, a[data-view]");
   if (
     !link ||
     event.ctrlKey ||
@@ -350,6 +361,7 @@ document.addEventListener("click", (event) => {
   )
     return;
   event.preventDefault();
+  if (link.dataset.field) practical.startApplication(link.dataset.field);
   const navId = link.parentElement.id;
   history.pushState(null, "", link.href);
   navigation();
@@ -363,6 +375,7 @@ document.addEventListener("click", (event) => {
   }
 });
 screenRoot.addEventListener("change", (event) => {
+  if (Object.hasOwn(practical.views, view)) return;
   state[event.target.name] = event.target.value;
   state.reviewing = false;
   const preview = document.querySelector("#preview");
@@ -370,12 +383,14 @@ screenRoot.addEventListener("change", (event) => {
     preview.innerHTML = receipt(services[state.topic], slots[state.time]);
 });
 screenRoot.addEventListener("submit", (event) => {
+  if (Object.hasOwn(practical.views, view)) return;
   event.preventDefault();
   state.reviewing = true;
   renderScreen();
   screenRoot.querySelector("h2").focus();
 });
 screenRoot.addEventListener("click", (event) => {
+  if (Object.hasOwn(practical.views, view)) return;
   const button = event.target.closest("button");
   if (!button) return;
   if (button.id === "edit") {

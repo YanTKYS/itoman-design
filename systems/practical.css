@@ -1,0 +1,1128 @@
+/* 初期試作と実用画面を同じテーマで行き来する */
+#stage {
+  display: flex;
+  gap: 22px;
+  border-bottom: 1px solid var(--rule);
+  margin-top: 6px;
+}
+#stage a {
+  display: block;
+  padding: 12px 2px;
+  border-bottom: 3px solid transparent;
+  font-size: 15px;
+  text-decoration: none;
+}
+#stage a[aria-current],
+#stage a:hover {
+  color: #164d3c;
+  border-bottom-color: currentColor;
+  font-weight: bold;
+}
+#stage + .compare {
+  padding-block: 16px;
+}
+#views.applied a {
+  font-size: 14px;
+  gap: 6px;
+  padding: 6px 10px;
+}
+.practical .work-area {
+  padding: clamp(20px, 2.6vw, 36px);
+}
+.practical .banner img {
+  height: 135px;
+}
+.practical .banner h1 {
+  font-size: clamp(26px, 2.5vw, 36px);
+}
+.practical h2 {
+  font-size: 21px;
+  margin-bottom: 16px;
+}
+.practical :is(select, input) {
+  font-size: 16px;
+  border: 1px solid #767d80;
+  padding: 10px 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border-radius: var(--radius);
+  color: var(--text);
+  background: var(--surface);
+}
+.practical :is([tabindex="-1"], button, select, input, a):focus-visible {
+  outline-offset: 3px;
+}
+.practical
+  :is(
+    .categories,
+    .paths a,
+    .urgent,
+    .post-title,
+    .case-head,
+    .search-case,
+    .pager,
+    .case-detail label,
+    .period,
+    .legend,
+    .legend span,
+    .part,
+    .metrics dd
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.practical :is(.categories, .search-case, .period) {
+  flex-wrap: wrap;
+}
+.practical :is(.categories button, .paths a, .post-title, .pager button) {
+  font-weight: 650;
+}
+.practical .categories {
+  gap: 7px;
+}
+.practical .categories button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 7px 14px;
+  border-radius: var(--control);
+  font-size: 14px;
+}
+.practical .categories [aria-pressed="true"] {
+  background: var(--key);
+  color: white;
+  border-color: var(--key);
+}
+.practical :is(.categories button, .paths a):hover {
+  border-color: var(--key);
+}
+.practical .urgent {
+  padding: 14px 18px;
+  background: #fff1d8;
+  border-radius: var(--radius);
+  color: #6b3717;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+.urgent strong {
+  flex: none;
+  background: #913912;
+  color: white;
+  padding: 3px 10px;
+  font-size: 14px;
+  border-radius: var(--control);
+}
+.paths {
+  display: grid;
+  gap: 12px;
+}
+.paths a {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  padding: 19px;
+}
+.paths a svg {
+  color: var(--key);
+  width: 26px;
+  height: 26px;
+}
+.paths strong {
+  display: block;
+  font-size: 18px;
+}
+.paths small {
+  font-size: 14px;
+  font-weight: 400;
+}
+.paths b {
+  margin-left: auto;
+  color: var(--key);
+  font-size: 22px;
+}
+.posts {
+  margin-top: 14px;
+}
+.posts article {
+  border-bottom: 1px solid var(--line);
+}
+.post-title {
+  width: 100%;
+  padding: 15px 0;
+  text-align: left;
+}
+.post-title b {
+  margin-left: auto;
+  color: var(--key);
+  font-size: 20px;
+}
+.post-title time {
+  font:
+    15px ui-monospace,
+    monospace;
+}
+.post-title small {
+  min-width: 8em;
+  background: var(--wash);
+  text-align: center;
+  font-size: 13px;
+  padding: 3px 5px;
+  border-radius: var(--control);
+}
+.post-title:is(:hover, [aria-expanded="true"]) strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.post-content {
+  padding: 0 12px 18px;
+}
+.post-content a {
+  color: var(--key);
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 650;
+}
+#request fieldset {
+  min-width: 0;
+}
+#request legend {
+  margin-bottom: 14px;
+}
+.form-row + .form-row {
+  margin-top: 16px;
+}
+.form-row label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+#request .primary {
+  width: 100%;
+  max-width: 400px;
+  margin: 24px auto 0;
+}
+.invalid {
+  font-size: 15px;
+  color: #a51926;
+  font-weight: 650;
+}
+.invalid:not(:empty) {
+  display: block;
+  margin-top: 6px;
+}
+#request [aria-invalid="true"] {
+  border: 2px solid #ad2634;
+  background: #fff6f5;
+}
+#request #error-count {
+  text-align: center;
+  margin-top: 18px;
+}
+.practical .search-case {
+  margin-bottom: 20px;
+}
+.search-case label {
+  font-weight: 700;
+}
+.search-case input {
+  flex: 1;
+}
+.search-case button {
+  min-height: 46px;
+}
+#saved:not(:empty) {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--key);
+  background: var(--wash);
+}
+#found {
+  scroll-margin-top: 20px;
+  font-size: 18px;
+}
+.results .case-detail {
+  padding: 18px;
+  background: var(--wash);
+  border-left: 4px solid var(--key);
+}
+.results .case-detail label {
+  font-weight: 650;
+  margin: 12px 12px 0 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+.case-detail select {
+  width: auto;
+}
+.case-detail .primary {
+  display: inline-flex;
+  min-height: 46px;
+  margin-top: 12px;
+}
+.results tbody .code {
+  font-size: 15px;
+}
+.results tbody tr:has([aria-expanded="true"]) {
+  background: var(--wash);
+}
+.practical .pager {
+  justify-content: center;
+  margin-top: 24px;
+  gap: 20px;
+  font-size: 15px;
+}
+.pager button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pager span {
+  font-variant-numeric: tabular-nums;
+}
+.report {
+  font-variant-numeric: tabular-nums;
+}
+.report .period {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.report .period h2 {
+  margin: 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.metrics > div,
+.graphs > section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+.metrics dt {
+  font-weight: 650;
+  font-size: 15px;
+}
+.metrics dd {
+  font-size: 34px;
+  line-height: 1.4;
+  font-weight: 750;
+  gap: 5px;
+  align-items: baseline;
+}
+.metrics small {
+  font-size: 16px;
+}
+.graphs {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 18px;
+  margin-block: 22px;
+}
+.report .legend {
+  font-size: 14px;
+  gap: 16px;
+}
+.legend span::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: var(--key);
+  border-radius: 3px;
+}
+.legend span + span::before {
+  background: var(--secondary);
+}
+.plot {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  margin-top: 36px;
+  font-size: 14px;
+  text-align: center;
+}
+.column {
+  flex: 1;
+  min-width: 0;
+}
+.pair {
+  height: 130px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--text);
+  margin-bottom: 6px;
+}
+.pair > div {
+  position: relative;
+  max-width: 36px;
+  width: 41%;
+  height: var(--measure);
+  background: var(--key);
+}
+.pair > div + div {
+  background: var(--secondary);
+}
+.pair span {
+  white-space: nowrap;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 650;
+}
+.part {
+  margin-block: 20px;
+}
+.part .badge {
+  width: 6.4em;
+  justify-content: center;
+}
+.part strong {
+  min-width: 3em;
+  text-align: right;
+}
+.track {
+  display: block;
+  flex: 1;
+  background: var(--wash);
+  height: 12px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #26578b;
+}
+.status-1 + .track i {
+  background: #146547;
+}
+.status-2 + .track i {
+  background: #b7511b;
+}
+.comparison table :is(th, td):not(:first-child) {
+  text-align: right;
+}
+.comparison tbody th {
+  font-size: 16px;
+}
+
+/* 青紋 — 右の内容に対応する左端の目印と順路 */
+.blue .practical {
+  --secondary: #187880;
+}
+.blue .portal-layout,
+.blue .results {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+}
+.blue .practical h2 {
+  border-left: 5px solid var(--key);
+  padding-left: 12px;
+}
+.blue .paths a:hover {
+  background: var(--wash);
+}
+.blue .paths a {
+  border-left: 4px solid var(--key);
+}
+.blue .form-blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+.blue #request legend span {
+  background: var(--key);
+  color: white;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font: 700 17px system-ui;
+  width: 30px;
+  height: 30px;
+  margin-right: 9px;
+}
+.blue #request fieldset + fieldset {
+  border-left: 1px solid var(--line);
+  padding-left: 36px;
+}
+.blue .results {
+  grid-template-columns: 185px 1fr;
+  gap: 22px;
+}
+.blue .metrics > div {
+  border-top: 4px solid var(--key);
+  background: var(--wash);
+}
+.blue .metrics dd {
+  color: var(--key);
+}
+.blue .breakdown .part {
+  margin-block: 32px;
+}
+.blue .report .graphs {
+  gap: 14px;
+}
+
+/* 花垣 — 用件ごとに独立したカード */
+.hedge .practical {
+  --secondary: #267250;
+}
+.hedge .practical .banner img {
+  height: 112px;
+}
+.hedge .practical select,
+.hedge .practical input {
+  border-radius: 14px;
+}
+.hedge .urgent {
+  border: 1px solid #e5c494;
+}
+.hedge .paths,
+.hedge .posts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.hedge .paths {
+  margin-bottom: 30px;
+}
+.hedge .paths svg {
+  background: var(--wash);
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 50%;
+}
+.hedge .paths a {
+  padding: 22px 16px;
+}
+.hedge .paths a:hover {
+  background: var(--wash);
+}
+.hedge .posts {
+  display: grid;
+  align-items: start;
+}
+.hedge .posts article,
+.hedge #request fieldset {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.hedge .posts article {
+  padding: 16px 18px;
+}
+.hedge .post-title {
+  padding: 0;
+  flex-wrap: wrap;
+}
+.hedge .post-title strong {
+  order: 4;
+  width: 100%;
+  font-size: 17px;
+}
+.hedge .post-content {
+  padding: 14px 0 4px;
+}
+.hedge .form-blocks {
+  display: grid;
+  gap: 24px;
+}
+.hedge #request fieldset {
+  padding: 14px 24px 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.hedge #request legend {
+  padding-inline: 8px;
+  margin-bottom: 4px;
+}
+.hedge .form-row + .form-row {
+  margin: 0;
+}
+.hedge .practical .case-detail {
+  border-radius: 14px;
+  border: 0;
+  padding: 14px;
+  margin-top: 14px;
+}
+.hedge .practical .case-detail label,
+.hedge .practical .case-detail select,
+.hedge .practical .case-detail button {
+  width: 100%;
+  gap: 6px;
+}
+.hedge .practical .case-detail button {
+  padding-inline: 8px;
+}
+.hedge .results .cases {
+  align-items: start;
+  gap: 16px;
+}
+.hedge .results article {
+  padding: 18px;
+}
+.hedge .metrics > div {
+  text-align: center;
+}
+.hedge .metrics dd {
+  justify-content: center;
+}
+.hedge .metrics > div:last-child {
+  color: var(--key);
+  background: var(--wash);
+}
+.hedge .pair > div {
+  border-radius: 14px 14px 0 0;
+}
+.hedge .breakdown .part {
+  margin-block: 6px;
+  justify-content: space-between;
+}
+.hedge .part .track {
+  display: none;
+}
+.ring {
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin: 0 auto 12px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #26578b var(--first),
+    #146547 var(--first) var(--second),
+    #b7511b var(--second)
+  );
+}
+.ring b {
+  background: white;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  font-size: 21px;
+}
+
+/* 真壁の地平 — 同じ基準線で条件・件数を照合 */
+.horizon .practical {
+  --secondary: #45614b;
+}
+.horizon .practical .banner img {
+  height: 130px;
+}
+.horizon .urgent {
+  background: transparent;
+  border-block: 2px solid;
+  padding-inline: 0;
+}
+.horizon .paths {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-block: 2px solid;
+  margin-bottom: 26px;
+}
+.horizon .paths a {
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--line);
+}
+.horizon .paths a:last-child {
+  border: 0;
+}
+.horizon .paths a:hover {
+  background: var(--wash);
+}
+.horizon .paths svg {
+  display: none;
+}
+.horizon .posts {
+  border-block: 2px solid;
+}
+.horizon .post-title {
+  padding: 10px 8px;
+  gap: 24px;
+}
+.horizon .post-title small {
+  background: transparent;
+  text-align: left;
+  border-right: 1px solid;
+}
+.horizon .post-title time,
+.horizon .metrics dd,
+.horizon .comparison td {
+  font-family: ui-monospace, monospace;
+}
+.horizon #request {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space);
+}
+.horizon #request legend,
+.horizon #request h2 {
+  padding-bottom: 10px;
+  border-bottom: 2px solid;
+  width: 100%;
+  margin-bottom: 0;
+}
+.horizon #request fieldset + fieldset {
+  margin-top: 24px;
+}
+.horizon .form-row,
+.horizon .practical .receipt div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 8em minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  margin: 0;
+}
+.horizon #request aside {
+  align-self: start;
+}
+.horizon .form-row label {
+  margin: 0;
+  font-size: 15px;
+}
+.horizon .practical .receipt div {
+  padding-block: 16px;
+}
+.horizon #request .primary {
+  max-width: none;
+}
+.horizon .practical table .secondary {
+  min-height: 36px;
+}
+.horizon .practical .results td {
+  padding-block: 5px;
+}
+.horizon .practical .extra td {
+  padding-block: 0;
+}
+.horizon .report {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.horizon .metrics {
+  gap: 0;
+  border-block: 2px solid;
+}
+.horizon .metrics > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--line);
+}
+.horizon .metrics > div:last-child {
+  border: 0;
+}
+.horizon .metrics dd {
+  font-size: 28px;
+}
+.horizon .comparison {
+  grid-row: 3;
+  margin-block: 24px;
+}
+.horizon .graphs {
+  margin: 0;
+  grid-template-columns: 1.3fr 1fr;
+}
+.horizon .graphs section {
+  background: none;
+  border: 0;
+  border-top: 3px solid;
+  padding: 15px 0;
+}
+.horizon .plot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+.horizon .column {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 12px;
+}
+.horizon .pair {
+  display: initial;
+  height: auto;
+  flex: 1;
+  text-align: left;
+  border: 0;
+  margin: 0;
+  padding-right: 30px;
+}
+.horizon .pair > div {
+  height: 10px !important;
+  width: var(--measure);
+  max-width: none;
+  margin: 7px 0;
+}
+.horizon .pair span {
+  left: calc(100% + 6px);
+  bottom: 50%;
+  transform: translateY(50%);
+}
+
+@media (max-width: 1100px) {
+  #views.applied {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 1.35fr;
+    width: 100%;
+  }
+  #views.applied a {
+    justify-content: center;
+  }
+  .blue .results {
+    grid-template-columns: 1fr;
+  }
+  .blue .results .filters {
+    display: flex;
+    border: 0;
+    padding: 0;
+  }
+  .blue .results .filters button {
+    width: auto;
+    flex: 1;
+  }
+  .hedge .paths svg {
+    display: none;
+  }
+  .metrics > div,
+  .graphs > section {
+    padding: 16px;
+  }
+}
+@media (max-width: 900px) {
+  .blue .portal-layout {
+    grid-template-columns: 1fr;
+  }
+  .blue .paths {
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 4px;
+  }
+  .blue .paths a {
+    padding: 12px;
+  }
+  .blue .paths svg {
+    display: none;
+  }
+  .hedge .posts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hedge #request fieldset {
+    grid-template-columns: 1fr;
+  }
+  .horizon #request {
+    grid-template-columns: 1fr;
+  }
+  .horizon .form-row,
+  .horizon .practical .receipt div {
+    grid-template-columns: 8em 1fr;
+  }
+  .graphs,
+  .horizon .graphs {
+    grid-template-columns: 1fr;
+  }
+  .hedge .breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+  }
+  .hedge .breakdown h2 {
+    grid-column: 1/-1;
+  }
+  .ring {
+    grid-row: span 3;
+    align-self: center;
+    margin: 0 auto;
+  }
+  .blue .breakdown .part {
+    margin-block: 18px;
+  }
+  .blue .form-blocks {
+    gap: 22px;
+  }
+  .blue #request fieldset + fieldset {
+    padding-left: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .practical .paths {
+    grid-template-columns: 1fr;
+  }
+  .practical .paths svg {
+    display: block;
+  }
+  .practical .paths a {
+    padding: 14px 16px;
+  }
+  .hedge .paths a {
+    padding: 12px 14px;
+  }
+  .horizon .paths a {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .horizon .paths a:last-child {
+    border-bottom: 0;
+  }
+  .practical .post-title {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .post-title strong {
+    order: 4;
+    width: 100%;
+  }
+  .practical .results td,
+  .practical .results th {
+    font-size: 14px;
+  }
+  .practical .results .case-detail {
+    font-size: 15px;
+  }
+  .practical .results .case-detail label {
+    margin: 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .practical .results .case-detail button {
+    width: 100%;
+  }
+  .practical .results .code {
+    font-size: 14px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .horizon .metrics > div:nth-child(even) {
+    border-right: 0;
+  }
+  .horizon .metrics > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .comparison tbody tr,
+  .comparison tbody tr:first-child {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 12px 0;
+    gap: 6px 2px;
+    border-top: 1px solid var(--line);
+  }
+  .comparison tbody th {
+    grid-column: 1/-1;
+    font-size: 16px;
+  }
+  .comparison tbody tr:first-child td:nth-child(5),
+  .comparison tbody tr:first-child td:last-child {
+    grid-area: auto;
+    justify-self: stretch;
+  }
+  .comparison td::before {
+    content: attr(data-title);
+    display: block;
+    font: 13px/1.6 system-ui;
+  }
+  .blue .form-blocks {
+    grid-template-columns: 1fr;
+  }
+  .blue #request fieldset + fieldset {
+    border: 0;
+    padding-left: 0;
+  }
+  .blue .results .filters button {
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    margin: 0;
+  }
+  .blue .results .filters [aria-pressed="true"] {
+    border-color: var(--key);
+  }
+  .hedge .posts {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  #stage {
+    justify-content: center;
+  }
+  #stage a {
+    font-size: 14px;
+    padding: 9px 6px;
+  }
+  #views.applied {
+    grid-template-columns: repeat(3, 1fr) 1.45fr;
+    gap: 0;
+  }
+  #views.applied a {
+    padding: 6px 1px;
+    font-size: 13px;
+  }
+  #views.applied svg {
+    display: none;
+  }
+  .practical .work-area {
+    padding: 16px;
+  }
+  .practical .banner img {
+    height: auto;
+  }
+  .hedge .practical .banner img,
+  .horizon .practical .banner img {
+    height: 82px;
+  }
+  .practical .banner h1 {
+    font-size: 22px;
+  }
+  .practical h2 {
+    font-size: 18px;
+  }
+  .practical .urgent {
+    align-items: flex-start;
+    font-size: 15px;
+    margin-bottom: 20px;
+    padding: 12px;
+  }
+  .practical .categories {
+    gap: 6px;
+  }
+  .practical .portal-layout .categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .practical .categories button {
+    padding: 6px 10px;
+  }
+  .hedge #request fieldset {
+    padding: 10px 14px 16px;
+    gap: 14px;
+  }
+  .horizon .form-row {
+    display: block;
+  }
+  .horizon .form-row label {
+    margin-bottom: 6px;
+  }
+  .horizon .practical .receipt div {
+    grid-template-columns: 6em 1fr;
+  }
+  .practical.office .search-case {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .search-case input {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .search-case button {
+    font-size: 14px;
+  }
+  .practical .results .filters button {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .blue .results .filters button {
+    padding-inline: 0;
+  }
+  .practical .pager {
+    gap: 12px;
+  }
+  .pager .secondary {
+    padding-inline: 10px;
+  }
+  .metrics {
+    gap: 8px;
+  }
+  .metrics > div,
+  .horizon .metrics > div {
+    padding: 10px 12px;
+  }
+  .metrics dd {
+    font-size: 28px;
+  }
+  .horizon .metrics > div {
+    display: block;
+  }
+  .graphs > section {
+    padding: 14px 10px;
+  }
+  .plot {
+    gap: 2px;
+    font-size: 13px;
+  }
+  .pair {
+    gap: 2px;
+  }
+  .pair span {
+    font-size: 12px;
+  }
+  .blue .pair > div,
+  .hedge .pair > div {
+    width: 46%;
+  }
+  .ring {
+    width: 100px;
+    height: 100px;
+  }
+  .ring b {
+    width: 62px;
+    height: 62px;
+    font-size: 16px;
+  }
+  .hedge .part {
+    gap: 4px;
+  }
+  .hedge .part .badge {
+    width: auto;
+  }
+  .hedge .breakdown {
+    grid-template-columns: auto 1fr;
+    column-gap: 8px;
+  }
+  .hedge .part strong {
+    font-size: 14px;
+  }
+}
+@media (max-width: 390px) {
+  #views.applied a {
+    font-size: 12px;
+  }
+  .report .period {
+    gap: 10px;
+  }
+  .report .period .categories {
+    width: 100%;
+  }
+  .report .period button {
+    flex: 1;
+  }
+  .comparison td::before {
+    font-size: 12px;
+  }
+  .practical .results .filters button {
+    font-size: 13px;
+  }
+  .hedge .breakdown {
+    display: block;
+  }
+  .ring {
+    margin: 0 auto 14px;
+  }
+}
