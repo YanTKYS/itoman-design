@@ -21,7 +21,7 @@
 }
 .system-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 22px;
   margin-top: 24px;
 }
@@ -35,6 +35,7 @@
 }
 .system-link img {
   aspect-ratio: 144/65;
+  object-fit: cover;
 }
 .system-info {
   display: block;
@@ -63,6 +64,15 @@
   vertical-align: middle;
   margin-right: 3px;
   border: 1px solid #0001;
+}
+.system-info small {
+  color: #456057;
+  font-weight: 600;
+}
+@media (max-width: 1080px) {
+  .system-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 @media (max-width: 800px) {
   .system-grid {

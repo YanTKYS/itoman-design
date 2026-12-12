@@ -1,0 +1,996 @@
+/* 実用画面の比較は既存3案、初期試作は8案。 */
+#stage small {
+  align-self: center;
+  color: #465e54;
+}
+#notes .original {
+  display: block;
+  width: fit-content;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+#themes:has(a:nth-child(4)) {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 100%;
+}
+#themes:has(a:nth-child(4)) a {
+  justify-content: center;
+  padding: 5px;
+  gap: 6px;
+}
+.compare:has(#themes a:nth-child(4)) {
+  justify-content: center;
+  gap: 12px;
+}
+.compare:has(#themes a:nth-child(4)) #views a {
+  justify-content: center;
+}
+@media (max-width: 1150px) {
+  #themes:has(a:nth-child(4)) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 610px) {
+  #themes:has(a:nth-child(4)) a {
+    padding: 3px;
+    font-size: clamp(12px, 3.4vw, 14px);
+  }
+  #themes:has(a:nth-child(4)) img {
+    display: none;
+  }
+  #stage:has(small) {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  #stage small {
+    font-size: 12px;
+  }
+}
+
+/* 追加5案だけの共通部品 */
+.study {
+  --surface: #fff;
+  --radius: 10px;
+  --control: 6px;
+}
+.study .banner h1 {
+  font-size: clamp(25px, 2.6vw, 36px);
+}
+.study .banner img {
+  height: 148px;
+}
+.study .booking {
+  display: grid;
+  gap: var(--space);
+  align-items: start;
+}
+.study .booking > * {
+  min-width: 0;
+}
+.study .booking .primary {
+  width: 100%;
+}
+.study .time .options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.study .time label {
+  justify-content: center;
+  padding: 14px 4px;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.study .filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.study .filters button {
+  border: 1px solid var(--line);
+  border-radius: var(--control);
+  background: var(--surface);
+}
+.study .filters button[aria-pressed="true"] {
+  color: white;
+  background: var(--key);
+  border-color: var(--key);
+}
+.study .filters button:hover {
+  border-color: var(--key);
+}
+.study .entry-line {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 12px 0;
+}
+.study .stamp {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.study .subject {
+  flex: 1;
+}
+.study :is(.subject, .group h3) small {
+  display: block;
+  font-size: 0.88em;
+  font-weight: 400;
+}
+.study .entry + .entry {
+  border-top: 1px solid var(--line);
+}
+.study .entry .secondary {
+  padding: 7px 12px;
+}
+.study .entry:has([aria-expanded="true"]) .secondary {
+  background: var(--wash);
+}
+.study .detail {
+  font-size: 1em;
+}
+.study .samples h3 {
+  margin-bottom: 10px;
+}
+.study .notice {
+  background: var(--wash);
+}
+.study .secondary:hover {
+  border-color: var(--text);
+}
+.study :is(.options label, .filters button, .secondary):focus-within {
+  outline: 3px solid var(--key);
+  outline-offset: 3px;
+}
+
+/* ミーカガン */
+.lens {
+  --key: #00636b;
+  --text: #082d39;
+  --page: #e8f7f6;
+  --wash: #d2eeed;
+  --line: #5e8587;
+  --radius: 16px;
+  --control: 32px;
+}
+.lens .banner {
+  background: #fff;
+}
+.lens .banner img {
+  width: 30%;
+  object-fit: contain;
+  height: auto;
+}
+.lenses {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-block: 2px solid;
+  background: var(--surface);
+  padding: 10px var(--space);
+}
+.lenses strong {
+  margin-right: 8px;
+}
+.lenses button {
+  padding: 6px 16px;
+  border: 2px solid;
+  border-radius: 26px;
+  font-weight: 700;
+}
+.lenses button::before {
+  content: "○ ";
+  font-weight: bold;
+}
+.lenses button[aria-pressed="true"] {
+  color: white;
+  background: var(--key);
+  border-color: var(--key);
+}
+.lenses button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+.lens .booking {
+  grid-template-columns: 1.3fr 1fr;
+}
+.lens .booking .time .options {
+  grid-template-columns: 1fr;
+}
+.lens .booking .time label {
+  justify-content: start;
+  padding: 13px 20px;
+}
+.lens .options label {
+  border-width: 2px;
+}
+.lens .options strong {
+  font-size: 1.2em;
+}
+.lens .options small {
+  font-size: 1em;
+}
+.lens .entries {
+  background: var(--surface);
+  border: 2px solid;
+  border-radius: var(--radius);
+  padding: 4px var(--gap);
+}
+.lens .entry-line {
+  font-size: 1.125em;
+}
+.lens :is(.code, .badge, .secondary, .detail, .receipt dt) {
+  font-size: 1em;
+}
+.lens .stamp {
+  font-size: 1.1em;
+}
+.lens.large {
+  font-size: 1.25rem;
+}
+.lens.large :is(h2, legend) {
+  font-size: 1.4em;
+}
+.lens.large .banner h1 {
+  font-size: 2em;
+}
+.lens.large :is(.booking, .manual) {
+  grid-template-columns: 1fr;
+}
+.lens.large .booking .time .options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lens.large
+  :is(.date span, .uses dd, .filters small, table, .palette, table th) {
+  font-size: 1em;
+}
+.lens.contrast {
+  --text: #000;
+  --line: #000;
+  --page: #fff;
+  --key: #00243d;
+  --wash: #fff3ac;
+}
+.lens.contrast .badge {
+  background: black;
+  color: white;
+}
+.lens.contrast :is(.entry + .entry, .filters button, .secondary) {
+  border-width: 2px;
+}
+
+/* ガジュマル */
+.tree {
+  --key: #255637;
+  --text: #193528;
+  --page: #f5f3e7;
+  --wash: #e1ecd7;
+  --line: #a1b69a;
+  --radius: 18px;
+  --control: 30px;
+}
+.tree .banner {
+  background: #193528;
+  color: white;
+}
+.tree .banner img {
+  width: 35%;
+  border-radius: 85px 0 0 0;
+  object-position: 50% 62%;
+}
+.tree .booking {
+  grid-template-columns: 1fr 1.25fr;
+  gap: 0;
+  align-items: center;
+}
+.tree .topic .options {
+  padding-left: 24px;
+  position: relative;
+}
+.tree .topic .options::before,
+.tree .group > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #85694d;
+  border-radius: 3px;
+}
+.tree .topic label::before,
+.tree .entry::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  width: 24px;
+  top: 50%;
+  height: 2px;
+  background: #85694d;
+}
+.tree .topic label {
+  border-radius: 6px 24px 24px 6px;
+}
+.tree .topic label span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tree .topic label svg {
+  color: var(--key);
+}
+.tree .branch {
+  margin-left: 32px;
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--gap);
+}
+.tree .branch-name span,
+.study .destination {
+  display: inline-block;
+}
+@media (min-width: 931px) {
+  .tree .topic label:has(:checked)::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    width: 33px;
+    height: 3px;
+    background: var(--key);
+  }
+}
+.tree .branch-name {
+  font-weight: 700;
+  color: var(--key);
+  background: var(--wash);
+  padding: 14px;
+  border-radius: 8px;
+}
+.tree .branch-times > * {
+  margin-top: 20px;
+}
+.tree .entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 22px;
+}
+.tree .group h3 {
+  padding: 13px 18px;
+  background: var(--key);
+  color: white;
+  border-radius: 20px 20px 20px 0;
+}
+.tree .group > div {
+  position: relative;
+  padding: 14px 0 0 24px;
+}
+.tree .entry {
+  background: white;
+  border: 1px solid var(--line);
+  position: relative;
+  padding-inline: 12px;
+  border-radius: 6px 18px 18px 6px;
+}
+.tree .entry + .entry {
+  margin-top: 12px;
+}
+.tree .entry-line {
+  gap: 6px;
+  justify-content: space-between;
+}
+.tree .stamp {
+  flex-direction: column;
+  align-items: start;
+  gap: 0;
+}
+.tree .detail {
+  margin-bottom: 12px;
+  padding: 10px;
+}
+.tree .uses div {
+  border: 0;
+  border-left: 3px solid var(--key);
+  padding: 10px 16px;
+  background: var(--wash);
+}
+
+/* 菊畑の灯り */
+.light {
+  --key: #ffdf79;
+  --text: #faf9ff;
+  --page: #171931;
+  --surface: #252845;
+  --wash: #353858;
+  --line: #777da6;
+  --control: 8px;
+  --radius: 12px;
+}
+.light .banner img {
+  width: 48%;
+  mask-image: linear-gradient(to right, transparent, #000 20%);
+}
+.light .primary,
+.light .filters button[aria-pressed="true"] {
+  color: #171931;
+}
+.light .booking {
+  max-width: 920px;
+  margin: auto;
+  gap: 20px;
+}
+.light .booking .primary {
+  max-width: 420px;
+  justify-self: center;
+}
+.light .lights {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(3, 1fr);
+  gap: 8px;
+  align-items: stretch;
+  font-variant-numeric: tabular-nums;
+}
+.lights > strong {
+  text-align: center;
+  padding-block: 10px;
+}
+.lights > strong:first-child {
+  text-align: left;
+}
+.axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: bold;
+  border-bottom: 1px solid var(--line);
+}
+.axis small {
+  color: #d0d3ee;
+  font-weight: 400;
+}
+.lights label,
+.unlit,
+.lit-record {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.lights input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.lights label span {
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  border: 2px solid #c1c6ec;
+  display: grid;
+  place-items: center;
+}
+.lights label:has(:checked),
+.lit-record:has([aria-expanded="true"]) {
+  border-color: var(--key);
+  background: #423857;
+}
+.lights input:checked + span {
+  background: var(--key);
+  border-color: var(--key);
+  box-shadow: 0 0 22px #ffdf7999;
+}
+.lights input:checked + span::before {
+  content: "✓";
+  font: bold 16px/1 system-ui;
+  color: #141830;
+}
+.lights label:hover,
+.lights label:has(:focus-visible),
+.light :focus-visible {
+  outline: 3px solid var(--key);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.lit-choice {
+  text-align: center;
+  text-wrap: balance;
+  background: var(--wash);
+  color: var(--key);
+  border-radius: var(--control);
+  padding: 12px;
+  margin-top: 18px;
+  font-weight: bold;
+}
+.lit-record {
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px;
+}
+.lit-record .secondary {
+  grid-column: 1/-1;
+  width: 100%;
+  padding: 4px;
+}
+.lights .detail {
+  grid-column: 1/-1;
+}
+.unlit {
+  background: #101226;
+  color: #b5b9d9;
+  border: 0;
+}
+.light .options input {
+  color-scheme: dark;
+}
+.light .palette i {
+  border-color: var(--line);
+}
+
+/* 祈りの丘 */
+.peace {
+  --key: #405e52;
+  --text: #293c35;
+  --page: #fffdf7;
+  --wash: #eeeede;
+  --line: #b5b9a9;
+  --control: 2px;
+  --radius: 0;
+}
+.peace .banner {
+  display: block;
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+.peace .banner img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-position: center 40%;
+}
+.peace .banner > div {
+  background: #fffdf7eb;
+  width: fit-content;
+  max-width: 85%;
+  margin: 32px auto;
+  padding: 18px 38px;
+}
+.peace :is(h1, h2, h3, legend, .topic, .when p, .manual p, .detail, .subject) {
+  font-family: var(--serif);
+}
+.peace .booking {
+  max-width: calc(36em + 2 * var(--space));
+  margin: auto;
+  gap: 32px;
+  font-size: 18px;
+}
+.peace .topic .options {
+  border-top: 1px solid var(--line);
+  gap: 0;
+}
+.peace .topic label {
+  background: none;
+  border-width: 0 0 1px;
+  align-items: baseline;
+  padding: 18px 10px;
+}
+.peace .topic label:has(:checked) {
+  background: var(--wash);
+  box-shadow: none;
+}
+.peace .topic small,
+.peace .when p,
+.peace .detail {
+  font-size: 1em;
+  line-height: 2;
+  text-wrap: pretty;
+}
+.peace .topic strong {
+  font-size: 1.14em;
+}
+.peace .desk {
+  max-width: 890px;
+  margin: auto;
+}
+.peace .group {
+  margin-top: 32px;
+}
+.peace .group h3 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  line-height: 1.9;
+}
+.peace .entry-line {
+  padding: 18px 0;
+}
+.peace .subject strong {
+  font-size: 19px;
+}
+.peace .stamp {
+  flex-direction: column;
+  gap: 0;
+}
+.peace .secondary {
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  background: none;
+}
+.peace .manual p {
+  font-size: 17px;
+  line-height: 2;
+}
+
+/* 潮の輪郭 */
+.tide {
+  --key: #484572;
+  --text: #2b294a;
+  --page: #f3f2fa;
+  --wash: #e4e1f6;
+  --line: #aaa7c5;
+  --radius: 14px;
+  --control: 24px;
+}
+.tide .banner {
+  background: #414064;
+  color: white;
+}
+.tide .banner img {
+  width: 45%;
+  mask-image: linear-gradient(to right, transparent, black 15%);
+}
+.tide .booking {
+  grid-template-columns: 1fr 1.45fr;
+}
+.tide .booking .time {
+  margin-top: 22px;
+}
+.tide .booking .time .options {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.tide .booking .time label,
+.tide .group {
+  border: 0;
+  border-left: 3px solid var(--key);
+  border-radius: 0;
+  background: none;
+  padding: 16px 0 16px 24px;
+  justify-content: start;
+  margin-left: 12px;
+  position: relative;
+  gap: 14px;
+}
+.tide .booking .time label:has(:checked) {
+  box-shadow: none;
+  background: var(--wash);
+}
+.tide .booking .time input {
+  position: absolute;
+  left: -12px;
+  height: 21px;
+  width: 21px;
+}
+.tide .booking .time strong,
+.tide .group h3 {
+  font:
+    bold 26px ui-monospace,
+    monospace;
+  color: var(--key);
+}
+.tide .booking .time small {
+  margin: 0;
+  font:
+    16px ui-monospace,
+    monospace;
+}
+.tide .booking .primary {
+  margin-top: 20px;
+}
+.tide .group {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  padding-top: 0;
+  padding-bottom: 22px;
+}
+.tide .group::before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  top: 7px;
+  left: -11px;
+  border: 2px solid var(--key);
+  background: #edb87d;
+  border-radius: 50%;
+}
+.tide .group h3 small {
+  font-size: 16px;
+  margin-top: 6px;
+}
+.tide .group > div {
+  background: white;
+  border-radius: var(--radius);
+  padding-inline: 20px;
+}
+.tide .group .subject {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.tide .uses div {
+  border-top: 0;
+  border-left: 3px solid var(--key);
+  padding: 8px 14px;
+}
+
+@media (max-width: 930px) {
+  .study .booking {
+    grid-template-columns: 1fr;
+  }
+  .tree .branch {
+    margin: 24px 0 0;
+  }
+  .tree .booking:has(.topic :checked) .branch::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -25px;
+    width: 4px;
+    height: 24px;
+    background: #85694d;
+  }
+  .lit-record {
+    grid-template-columns: 1fr;
+  }
+  .tide .group .subject {
+    display: block;
+  }
+  .tide .group {
+    grid-template-columns: 100px 1fr;
+  }
+  .lens .entry-line {
+    gap: 12px;
+  }
+  .lens .stamp {
+    flex-direction: column;
+    gap: 0;
+  }
+  .lens.large .time .options {
+    grid-template-columns: 1fr;
+  }
+  .study .filters button {
+    padding: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .study .banner img {
+    width: 34%;
+    height: auto;
+  }
+  .study .banner > div {
+    padding: 18px;
+  }
+  .study .banner p {
+    font-size: 14px;
+  }
+  .study .banner h1 {
+    font-size: clamp(21px, 5.9vw, 25px);
+  }
+  .study .banner > div {
+    padding-inline: 14px;
+  }
+  .study .topic .destination {
+    display: block;
+  }
+  .tree .branch-name span {
+    display: block;
+  }
+
+  .study .filters {
+    gap: 5px;
+  }
+  .study .filters button {
+    flex-direction: column;
+    padding: 6px 2px;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .lens .entry-line,
+  .tide .entry-line {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .lens .entry-line .subject,
+  .tide .entry-line .subject {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .lens .entry-line .badge,
+  .tide .entry-line .badge {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .lens .stamp {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .lens.large .entry-line {
+    font-size: 1em;
+  }
+  .lens.large .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lens.large .filters button {
+    font-size: 1em;
+    flex-direction: row;
+    padding-inline: 10px;
+  }
+  .lens.large .samples tr:first-child {
+    grid-template-columns: 1fr auto;
+  }
+  .lens.large .samples tr:first-child td:is(:nth-child(5), :last-child) {
+    grid-area: auto;
+  }
+  .lens.large .samples td.office {
+    font-size: 1em;
+  }
+  .lenses {
+    gap: 6px;
+    padding: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .lenses button {
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+  .lenses strong {
+    font-size: 14px;
+    margin: 0;
+  }
+  .tree .booking {
+    gap: 0;
+  }
+  .tree .entries {
+    grid-template-columns: 1fr;
+  }
+  .study .time label {
+    flex-direction: column;
+  }
+  .tide .booking .time label,
+  .lens .booking .time label,
+  .lens.large .time label {
+    flex-direction: row;
+  }
+  .tide .group {
+    grid-template-columns: 1fr;
+    padding-left: 18px;
+  }
+  .tide .group > div {
+    padding-inline: 12px;
+  }
+  .tide .group h3 small {
+    display: inline;
+    margin-left: 12px;
+  }
+  .peace .banner img {
+    width: 100%;
+    height: 100%;
+  }
+  .peace .banner > div {
+    margin: 22px auto;
+    padding: 14px 18px;
+  }
+  .peace .booking {
+    font-size: 16px;
+  }
+  .peace .entry-line {
+    gap: 8px;
+  }
+  .peace .group h3 {
+    font-size: 16px;
+  }
+  .peace .subject strong {
+    font-size: 16px;
+  }
+  .peace .entry .secondary {
+    padding-inline: 2px;
+    flex: none;
+  }
+  .light .lights {
+    gap: 5px;
+    grid-template-columns: 1.3fr repeat(3, 1fr);
+  }
+  .light .axis {
+    font-size: 14px;
+    text-wrap: balance;
+  }
+  .light .axis small {
+    font-size: 12px;
+  }
+  .lit-record {
+    padding: 6px 2px;
+  }
+  .lit-record :is(.badge, .code, .secondary) {
+    font-size: 13px;
+    padding-inline: 1px;
+  }
+  .lit-record .badge {
+    gap: 2px;
+  }
+  .lit-record .secondary {
+    gap: 2px;
+  }
+}
+@media (max-width: 510px) {
+  .light .desk,
+  .light .booking {
+    padding-inline: 10px;
+  }
+  .light .lights {
+    font-size: 14px;
+  }
+  .light .desk .lights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .light .desk .lights > strong:first-child {
+    display: none;
+  }
+  .light .desk .axis {
+    grid-column: 1/-1;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0 4px;
+  }
+  .study .entry .secondary {
+    gap: 3px;
+  }
+  .lens.large .banner img {
+    display: none;
+  }
+  .lens.large .banner h1 {
+    font-size: 1.4em;
+  }
+  .lens.large .entry-line {
+    grid-template-columns: 1fr;
+  }
+  .lens.large .entry-line .badge {
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: start;
+  }
+  .lens.large .receipt div {
+    grid-template-columns: 1fr;
+  }
+  .lens.large .samples .secondary {
+    min-width: 0;
+  }
+  .tree .entry {
+    padding: 0 6px;
+  }
+  .tree .entry-line .secondary {
+    padding-inline: 6px;
+  }
+}
