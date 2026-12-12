@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 200" role="img" aria-label="枝を広げたガジュマルの木と、六本の根が地面に広がる図案">
+  <rect width="470" height="200" fill="#f1efe4"/>
+  <rect y="178" width="470" height="22" fill="#e2dcc8"/>
+  <g fill="#1e3a2a">
+    <circle cx="118" cy="44" r="52"/><circle cx="196" cy="22" r="58"/><circle cx="274" cy="26" r="56"/><circle cx="350" cy="46" r="48"/><circle cx="56" cy="66" r="34"/><circle cx="414" cy="70" r="32"/><circle cx="236" cy="62" r="44"/>
+  </g>
+  <g fill="#3d6b46">
+    <circle cx="150" cy="30" r="20"/><circle cx="246" cy="14" r="22"/><circle cx="322" cy="40" r="16"/><circle cx="86" cy="56" r="14"/><circle cx="388" cy="62" r="12"/>
+  </g>
+  <g stroke="#8f7b66" stroke-width="2.2" fill="none" stroke-linecap="round">
+    <path d="M96 86c2 30-2 60 1 92M122 92c-2 28 2 52 0 86M152 88c3 34-2 60 0 90"/>
+    <path d="M318 88c-2 30 2 58 0 90M344 84c2 32-2 64 1 94M372 92c-1 26 2 54 0 86"/>
+  </g>
+  <path d="M214 70C210 112 204 150 194 182H276C266 150 260 112 256 70Z" fill="#6a5847"/>
+  <path d="M226 80C224 120 220 150 214 180M244 80C246 118 250 150 256 180" stroke="#544537" stroke-width="3" fill="none"/>
+  <g stroke="#6a5847" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M222 182C170 186 90 188 40 198M228 184C200 190 140 194 110 199M234 186C222 192 202 196 190 199M240 186C252 192 270 196 282 199M246 184C276 190 330 194 362 199M250 182C300 186 380 188 432 198"/>
+  </g>
+  <g fill="#e8d98f" stroke="#6a5847" stroke-width="2">
+    <circle cx="40" cy="196" r="5"/><circle cx="110" cy="197" r="5"/><circle cx="190" cy="197" r="5"/><circle cx="282" cy="197" r="5"/><circle cx="362" cy="197" r="5"/><circle cx="432" cy="196" r="5"/>
+  </g>
+</svg>

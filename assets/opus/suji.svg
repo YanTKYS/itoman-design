@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 200" role="img" aria-label="石垣の路地の先に海が見える図案">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f1f0"/><stop offset="1" stop-color="#d3e6e7"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d8299"/><stop offset="1" stop-color="#145267"/></linearGradient>
+    <pattern id="st" width="34" height="18" patternUnits="userSpaceOnUse">
+      <rect width="34" height="18" fill="#dccfb5"/>
+      <path d="M0 17.5H34M0 8.5H34M12 0V8.5M28 9V18" stroke="#b9a785" stroke-width="1.6" fill="none"/>
+    </pattern>
+    <pattern id="st2" width="30" height="16" patternUnits="userSpaceOnUse">
+      <rect width="30" height="16" fill="#d2c4a8"/>
+      <path d="M0 15.5H30M0 7.5H30M20 0V7.5M8 8V16" stroke="#ae9b77" stroke-width="1.4" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="470" height="200" fill="url(#sky)"/>
+  <rect x="196" y="92" width="78" height="46" fill="url(#sea)"/>
+  <rect x="196" y="91" width="78" height="3" fill="#f6faf8"/>
+  <path d="M206 108h18M236 116h22M214 126h14" stroke="#8fc3cf" stroke-width="2"/>
+  <g fill="#2d4a36">
+    <circle cx="36" cy="6" r="44"/><circle cx="96" cy="-4" r="40"/><circle cx="4" cy="44" r="30"/>
+  </g>
+  <g fill="#3f6649"><circle cx="58" cy="14" r="20"/><circle cx="112" cy="8" r="16"/></g>
+  <polygon points="0,200 196,138 274,138 470,200" fill="#e9dfca"/>
+  <path d="M118 200 210 138M352 200 260 138M54 182H416M138 161H332M178 148H292" stroke="#cdbc9b" stroke-width="2" fill="none"/>
+  <polygon points="0,30 196,78 196,138 0,200" fill="url(#st)"/>
+  <polygon points="470,44 274,84 274,138 470,200" fill="url(#st2)"/>
+  <path d="M0 28 196 76" stroke="#a3402a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M470 42 274 82" stroke="#a3402a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M30 40c2 30-3 52 0 70M52 44c-2 22 2 40 0 58M76 52c1 18-2 30 0 44" stroke="#4b3a2a" stroke-width="2" fill="none" opacity=".75"/>
+  <rect x="262" y="110" width="11" height="28" rx="1.5" fill="#efe9dc" stroke="#9c8a6a" stroke-width="1.5"/>
+  <polygon points="350,0 470,0 470,22 392,22" fill="#a3402a"/>
+  <path d="M398 6h72M404 14h66" stroke="#7f2f1e" stroke-width="2"/>
+</svg>
