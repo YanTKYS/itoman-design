@@ -146,6 +146,22 @@
   font-weight: 500;
   font-size: 14px;
 }
+.alley .form-guide button:has([aria-current]) {
+  color: var(--key);
+}
+.alley .practical .recent button {
+  text-decoration: none;
+  text-align: left;
+  padding: 4px 0;
+}
+.alley .practical .recent b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.alley .practical .recent span {
+  display: block;
+  font-weight: 500;
+}
 .alley .receipt div {
   grid-template-columns: 6em 1fr auto;
   align-items: center;
@@ -214,12 +230,27 @@
   background: var(--key);
   border-radius: 0 30px 30px 0;
 }
+.knot .case-line {
+  padding-block: 6px;
+}
 .knot .case-line .match {
   min-width: 0;
   flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.35;
 }
 .knot .case-line .match[data-pair="time"] {
-  flex: 0 0 125px;
+  flex: 0 0 148px;
+}
+.knot .unpair {
+  font-size: 13px;
+  border: 1px solid;
+  padding: 2px 4px;
+  white-space: nowrap;
+  border-radius: 4px;
 }
 .knot .case-line:has([aria-pressed="true"]) .joint::after {
   background: var(--key);
@@ -284,7 +315,7 @@
   padding: 0 0 14px;
 }
 .market .reference {
-  padding: 20px;
+  padding: 14px;
   background: #fffdf7;
   border-top: 12px solid;
   border-image: repeating-linear-gradient(
@@ -294,14 +325,32 @@
     )
     12;
 }
+.market .reference h2,
+.market .current-field,
+.market-group h3 {
+  display: flex;
+  gap: 4px 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
 .market .reference h2 {
   margin-bottom: 8px;
+  color: var(--secondary);
+  font-size: 16px;
+}
+.market .reference h2 small {
+  font-size: 14px;
+  border: 1px solid;
+  padding-inline: 6px;
 }
 .market .current-field {
-  margin-top: 14px;
-  background: var(--wash);
-  padding: 10px 14px;
-  border-left: 4px solid var(--key);
+  margin-top: 10px;
+  background: var(--key);
+  color: white;
+  padding: 8px 12px;
+}
+.market .current-field small {
+  font-size: 14px;
 }
 .market .market-group {
   display: grid;
@@ -324,14 +373,21 @@
 .market-group.stall-2 aside {
   border-color: #a75b0d;
 }
-.market-group aside > strong {
-  display: block;
-  margin-top: 12px;
+.market-group h3 small,
+.market-group aside > p {
+  font-size: 14px;
+  font-weight: 500;
 }
 .market .practical details {
   font-size: 15px;
   border-top: 1px solid var(--line);
   margin-top: 8px;
+}
+.market .market-group details {
+  margin-top: 2px;
+}
+.market .market-group summary {
+  padding-block: 6px;
 }
 .market .practical details p {
   padding-bottom: 12px;
@@ -407,6 +463,17 @@
 .glass .form-guide .gauge {
   margin: 0;
   background: var(--wash);
+}
+.glass .form-guide .gauge b {
+  word-break: keep-all;
+}
+.glass #request .gauge p {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.glass .gauge .needs-check {
+  color: #a51926;
+  font-weight: bold;
 }
 .glass .practical .form-row,
 .auction .form-row {
@@ -494,7 +561,11 @@
   font-size: 19px;
   white-space: nowrap;
 }
+.auction .case-id {
+  font-size: 13px;
+}
 .auction .case-line .code {
+  white-space: nowrap;
   font-size: 16px;
 }
 .auction .lookup-index {
@@ -526,8 +597,16 @@
 }
 .auction .code-index button {
   width: 100%;
-  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
   color: var(--key);
+}
+.auction .code-index button:hover {
+  background: var(--wash);
+}
+.auction .code-index button b {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -600,6 +679,32 @@
   .auction .form-row {
     display: block;
   }
+  .auction .lookup-index .code-index {
+    gap: 8px;
+  }
+  .auction .lookup-index section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 6px 0 0;
+  }
+  .auction .lookup-index h3 {
+    grid-column: 1/-1;
+    margin-bottom: 6px;
+  }
+  .auction .code-index button {
+    flex-direction: column;
+    padding-block: 6px;
+    line-height: 1.5;
+  }
+  .auction .code-index button + button {
+    border-left: 1px dashed var(--line);
+  }
+  .market .market-group {
+    gap: 6px;
+  }
+  .market-group aside {
+    padding: 8px 10px 2px;
+  }
   .auction .case-line,
   .knot .case-line,
   .alley .case-line,
@@ -616,6 +721,9 @@
     grid-area: 2/3/4/4;
     justify-self: end;
   }
+  .market .case-line .secondary {
+    grid-row: 2;
+  }
   .alley .case-topic,
   .auction .case-topic {
     grid-area: 2/1/3/3;
@@ -625,7 +733,10 @@
     margin-left: 12px;
   }
   .auction .case-line {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 5em 1fr auto;
+  }
+  .auction .case-line .tag {
+    justify-self: start;
   }
   .auction .case-line .received {
     grid-area: 4/1/5/3;
@@ -706,6 +817,27 @@
     order: -1;
     margin-bottom: 18px;
   }
+  .glass #request .form-guide {
+    display: contents;
+  }
+  .glass #request .gauge {
+    order: -2;
+    background: var(--surface);
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px #08516320;
+  }
+  .glass #request .receipt {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 0 16px;
+    margin: 0;
+  }
+  .glass #request .receipt div {
+    grid-template-columns: 6.25em 1fr;
+  }
+  .glass #request .receipt div:first-child {
+    border: 0;
+  }
   .glass .practical .gauge {
     padding: 10px;
   }
@@ -725,6 +857,16 @@
   }
   .market .stalls .post-title small {
     display: none;
+  }
+}
+@media (max-width: 760px) and (min-height: 560px) {
+  .glass #request .gauge {
+    position: sticky;
+    top: 6px;
+    z-index: 2;
+  }
+  .glass #request :is(input, select) {
+    scroll-margin-top: 140px;
   }
 }
 @media (max-width: 520px) {
@@ -756,6 +898,16 @@
   .knot .case-line {
     grid-template-columns: auto 1fr auto;
   }
+  .alley .practical .recent button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    border-top: 1px solid var(--line);
+  }
+  .alley .practical .recent b {
+    flex: none;
+  }
   .knot .case-line .match {
     padding: 4px;
   }
@@ -764,6 +916,10 @@
   }
   .auction .case-line .code {
     font-size: 14px;
+  }
+  .auction .case-line .case-topic small {
+    display: inline-block;
+    margin-left: 8px;
   }
   .auction .case-line .slot-time {
     grid-area: 3/2;
