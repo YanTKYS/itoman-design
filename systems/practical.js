@@ -13,6 +13,7 @@ const practical = (() => {
     dashboard: "chart",
   };
   const observations = {
+    ...explorationNotes,
     alley: {
       portal:
         "開いた記事への道順と、途中の申請へ戻る入口を残します。再開は同じページ内で試す操作です。",
@@ -270,7 +271,50 @@ const practical = (() => {
   let relation = null;
   // 職員側の併読用。申請で参照した記事とは共有しない。
   const officeNotices = new Set();
-  function startApplication(value, article) {
+  const studies = createAppliedStudies({
+    fields,
+    posts,
+    cases,
+    filter,
+    draft,
+    options,
+    labels,
+    statuses,
+    stats,
+    error,
+    displayValue,
+    statusBadge,
+  });
+  const emptyDraft = { ...draft };
+  const savedDrafts = [];
+  let confirmed, previous;
+  // うみふぞーの分野移動時だけ下書きを交換。他案への切替では共通の draft をそのまま使う。
+  function switchDraft(field, index) {
+    if (draft.field === field && index === undefined) return;
+    // 他案で編集中の分野を変えても、同じ分野の仮置きを上書きしない。
+    const target =
+      index ?? savedDrafts.findIndex((item) => item.values.field === field);
+    const saved = target >= 0 ? savedDrafts.splice(target, 1)[0] : undefined;
+    if (draft.field) {
+      savedDrafts.push({
+        values: { ...draft },
+        sourcePost,
+        confirmed,
+        previous,
+        validated,
+      });
+    }
+    if (draft.field || saved) {
+      Object.assign(draft, saved?.values ?? emptyDraft);
+      sourcePost = saved?.sourcePost;
+      confirmed = saved?.confirmed;
+      previous = saved?.previous;
+      validated = saved?.validated ?? false;
+    }
+    draft.field = field;
+  }
+  function startApplication(value, article, id) {
+    if (id === "casebook") switchDraft(value);
     sourcePost = posts[article];
     draft.field = value;
     checking = false;
@@ -303,7 +347,7 @@ const practical = (() => {
     const links = fields.map(
       (f, i) => `
       <a data-view data-field="${i}" href="${destination(id, "apply")}&field=${i}">
-        ${id === "auction" ? fieldStamp(i) : icon(f.icon)}<span><strong>${f.name}${id === "tree" ? "の相談を申し込む" : ""}</strong><small>${f.hint}</small></span><b aria-hidden="true">→</b>
+        ${id === "auction" ? fieldStamp(i) : icon(f.icon)}<span><strong>${f.name}${id === "tree" ? "の相談を申し込む" : ""}</strong><small>${studies.pathHint(id, i)}</small></span><b aria-hidden="true">→</b>
       </a>`,
     );
     const articles = posts.map(([date, category, title, body], i) => {
@@ -316,9 +360,9 @@ const practical = (() => {
       return `<article>
         <button class="post-title" data-post="${i}" aria-expanded="${open}" aria-controls="post-${i}">
           <time datetime="2026-${date.replace(".", "-")}">${date}</time>
-          <small>${id === "auction" ? fieldStamp(category) : ""}${fields[category].name}</small><strong>${title}</strong><b aria-hidden="true">${open ? "−" : "＋"}</b>
+          <small>${id === "auction" ? fieldStamp(category) : ""}${fields[category].name}</small><strong>${id === "traces" && studies.isRevision(i) ? '<span class="revision">改訂例</span> ' : ""}${title}</strong><b aria-hidden="true">${open ? "−" : "＋"}</b>
         </button>
-        <div id="post-${i}" class="post-content" ${open ? "" : "hidden"}><p>${body}</p>
+        <div id="post-${i}" class="post-content" ${open ? "" : "hidden"}>${studies.article(id, i, body)}
           <a data-view data-article="${i}" data-field="${category}" href="${destination(id, "apply")}&field=${category}">${fields[category].name}の相談を申し込む →</a>
           ${related < 0 ? "" : `<button class="related" data-related="${related}">同じ分野の記事へ　${posts[related][2]} →</button>`}
         </div></article>`;
@@ -326,7 +370,7 @@ const practical = (() => {
     const categories = `<div class="categories" role="group" aria-label="分野で絞り込む">
         ${["すべて", ...fields.map((f) => f.name)].map((name, i) => `<button data-category="${i - 1}" aria-pressed="${filter.category === i - 1}">${name}</button>`).join("")}
       </div>`;
-    const paths = `<section><h2>分野から相談を申し込む</h2><div class="paths">${links.join("")}</div></section>`;
+    const paths = `<section><h2>分野から相談を申し込む</h2>${studies.portalTools(id)}<div class="paths">${links.join("")}</div></section>`;
     let news = `<div class="posts">${articles.join("")}</div>`;
     if (id === "tree") {
       news = fields
@@ -394,7 +438,7 @@ const practical = (() => {
     return (
       banner("暮らしの案内", "分野別の相談申請と、地域の新着情報") +
       `<div class="work-area">
-        <aside class="urgent"><strong>重要</strong><span>7月1日（水）は設備点検のため、本館の相談窓口は午後から開きます。</span></aside>
+        <aside class="urgent"><strong>重要</strong><span>7月1日（水）は設備点検のため、本館の相談窓口は午後から開きます。</span>${id === "watch" ? "<button data-paths>相談先を確認 ↓</button>" : ""}</aside>
         <div class="portal-layout">
           ${id === "alley" ? intro : ""}
           ${id === "tree" || id === "market" ? updates : newsFirst ? updates + paths : paths + updates}
@@ -521,6 +565,14 @@ const practical = (() => {
   }
   function formGuide(id) {
     const names = formGroups(id).flatMap(([, items]) => items);
+    if (theme.exploration)
+      return studies.application(
+        id,
+        names,
+        checking,
+        checking ? previous : confirmed,
+        savedDrafts,
+      );
     if (id === "alley") {
       const next = names.find((name) => error(name));
       return `<h2>申請の道しるべ</h2><p>項目を押すと入力欄に移動します。再読み込みで入力は消えます。</p>
@@ -590,7 +642,7 @@ const practical = (() => {
         "すべての項目が必須です。架空の内容でお試しください。",
       ) +
       `<form id="request" class="work-area" novalidate>
-        ${secondStudy ? '<div class="form-guide" aria-live="polite"></div>' : ""}
+        ${secondStudy || theme.exploration ? '<div class="form-guide" aria-live="polite"></div>' : ""}
         <div class="form-blocks">${blocks}</div>
         <aside>${id === "horizon" ? '<h2>入力中の控え</h2><div id="draft-summary">' + recap() + "</div>" : ""}
           <p role="alert" class="invalid" id="error-count"></p>
@@ -659,9 +711,11 @@ const practical = (() => {
     const detail = `<div id="case-${c.id}" class="case-detail" ${active ? "" : "hidden"}>
       <p><strong>${field.name}の相談</strong>　<span class="method">${c.way}・${c.time}開始</span></p>
       <p>${field.team} ／ ${c.way === "窓口" ? services[c.field].room : "ビデオ相談"}</p>
+      ${id === "relay" ? studies.handoff(c) : ""}
       <label>状態を変更<select id="status-${c.id}">${statuses.map((label, i) => `<option value="${i}" ${i === (c.pendingStatus ?? c.status) ? "selected" : ""}>${label}</option>`).join("")}</select></label>
       <button class="primary" data-save="${c.id}">状態を反映</button>
     </div>`;
+    if (theme.exploration) return studies.row(c, id, toggle, detail);
     if (secondStudy) {
       const number = `<strong class="code">${c.id}</strong>`;
       const label = `${id === "auction" ? `<span class="case-id">受付番号 ${number}</span>` : number}<span class="received">受付 ${c.date}</span>`;
@@ -719,6 +773,7 @@ const practical = (() => {
   }
   function caseList(id, visible, rows) {
     const entries = (items) => items.map((c) => officeRow(c, id)).join("");
+    if (theme.exploration) return studies.office(id, visible, rows, entries);
     if (id === "alley") return `<div class="trail">${entries(visible)}</div>`;
     if (id === "glass") return `<div class="vessels">${entries(visible)}</div>`;
     if (id === "auction") return entries(visible);
@@ -802,6 +857,7 @@ const practical = (() => {
   }
 
   function officeSummary(id, rows) {
+    if (id === "casebook") return studies.shelf();
     if (id === "alley") {
       const links = recentCases.map((c) => {
         const conditions = document.createElement("span");
@@ -944,6 +1000,7 @@ const practical = (() => {
       </div></section>`;
   }
   function reportNotes(id, rows, total) {
+    if (theme.exploration) return studies.report(id, rows, total);
     if (id === "alley")
       return `<nav class="route-bar" aria-label="集計の道しるべ">
       <strong>${7 - filter.period}〜6月の受付</strong>
@@ -1027,6 +1084,17 @@ const practical = (() => {
 
   function bindForm(root, id, refresh) {
     root.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (button?.dataset.method) {
+        draft.way = button.dataset.method;
+        refresh('[data-method][aria-pressed="true"]');
+        return;
+      }
+      if (button?.dataset.draft) {
+        switchDraft(button.dataset.draft, button.dataset.saved);
+        refresh('[data-draft][aria-pressed="true"]');
+        return;
+      }
       const jump = event.target.closest("[data-return-field]");
       if (!jump) return;
       const selector = "#request-" + jump.dataset.returnField;
@@ -1050,6 +1118,11 @@ const practical = (() => {
     updateFeedback(form);
     form.oninput = (event) => {
       const control = event.target;
+      if (id === "casebook" && control.name === "field") {
+        switchDraft(control.value);
+        refresh("#request-field");
+        return;
+      }
       if (control.name === "slot") {
         [draft.date, draft.time] = control.value.split("-");
         form.querySelector(".lit-choice").textContent = appointmentText();
@@ -1068,9 +1141,16 @@ const practical = (() => {
       event.preventDefault();
       validated = true;
       if (!updateFeedback(form)) {
-        form.querySelector('[aria-invalid="true"]').focus();
+        const priority =
+          id === "watch" && form.querySelector("[data-return-field]");
+        if (priority) form.elements[priority.dataset.returnField].focus();
+        else form.querySelector('[aria-invalid="true"]').focus();
         return;
       }
+      previous = confirmed;
+      confirmed = studies.snapshot(
+        formGroups(id).flatMap(([, names]) => names),
+      );
       checking = true;
       validated = false;
       refresh(".review h2");
@@ -1107,6 +1187,8 @@ const practical = (() => {
     list.onchange = (event) => {
       const current = cases.find((c) => c.id === filter.selected);
       current.pendingStatus = Number(event.target.value);
+      if (id === "casebook")
+        list.querySelector(".shelf").outerHTML = studies.shelf();
     };
     const index = root.querySelector(".lookup-index");
     if (index)
@@ -1123,7 +1205,33 @@ const practical = (() => {
       const button = event.target.closest("button");
       if (!button) return;
       const data = button.dataset;
-      if (data.revisit) {
+      if (data.keep) {
+        const c = cases.find((row) => row.id === data.keep);
+        if (studies.working.has(c)) studies.working.delete(c);
+        else studies.working.add(c);
+        update(`[data-keep="${c.id}"]`);
+      } else if (data.work) {
+        const c = cases.find((row) => row.id === data.work);
+        let rows = searchResults().filter(
+          (row) => filter.status === -1 || row.status === filter.status,
+        );
+        const clear = !rows.includes(c);
+        if (clear) {
+          filter.query = search.value = "";
+          filter.status = -1;
+          rows = cases;
+        }
+        relation = null;
+        filter.page = Math.floor(rows.indexOf(c) / pageSize);
+        filter.selected = c.id;
+        update(
+          `[data-case="${c.id}"]`,
+          clear ? "対象の案件を開くため検索と絞り込みを解除しました。" : "",
+        );
+        list
+          .querySelector(`[data-case="${c.id}"]`)
+          .scrollIntoView({ block: "center" });
+      } else if (data.revisit) {
         relation = null;
         const saved = recentCases.find((c) => c.id === data.revisit);
         filter.query = search.value = saved.query;
@@ -1187,7 +1295,9 @@ const practical = (() => {
         update(`[data-case="${data.case}"]`);
       } else if (data.save) {
         const c = cases.find((c) => c.id === data.save);
-        c.status = Number(list.querySelector("#status-" + c.id).value);
+        const next = Number(list.querySelector("#status-" + c.id).value);
+        if (next !== c.status) c.previousStatus = c.status;
+        c.status = next;
         delete c.pendingStatus;
         const removed = filter.status !== -1 && filter.status !== c.status;
         if (removed) {
@@ -1229,12 +1339,15 @@ const practical = (() => {
         );
       }
     }
+    if (view === "dashboard" && id === "watch")
+      root.querySelector(".comparison h2").tabIndex = -1;
     if (view === "apply") bindForm(root, id, refresh);
     if (view === "office") bindOffice(root, id);
     root.onclick = (event) => {
       const button = event.target.closest("button");
       if (!button) return;
       const data = button.dataset;
+      if (theme.exploration && studies.handle(data, refresh, view)) return;
       if (button.hasAttribute("data-paths")) {
         const paths = root.querySelector(".paths");
         paths.querySelector("a").focus({ preventScroll: true });

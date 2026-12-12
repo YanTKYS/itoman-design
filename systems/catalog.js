@@ -135,7 +135,7 @@ const civicSystems = [
   {
     id: "stand",
     name: "道の駅の彩り",
-    initialOnly: true,
+    exploration: true,
     image: "stand.svg",
     principle: "比べたい項目を、手前に並べる。",
     overview:
@@ -145,7 +145,7 @@ const civicSystems = [
   {
     id: "casebook",
     name: "うみふぞー",
-    initialOnly: true,
+    exploration: true,
     image: "casebook.svg",
     principle: "用件を替えても、作業を分けて保つ。",
     overview:
@@ -155,7 +155,7 @@ const civicSystems = [
   {
     id: "traces",
     name: "シリーンカー",
-    initialOnly: true,
+    exploration: true,
     image: "traces.svg",
     principle: "前の内容を残し、変化を読む。",
     overview:
@@ -165,7 +165,7 @@ const civicSystems = [
   {
     id: "watch",
     name: "照屋の石獅子",
-    initialOnly: true,
+    exploration: true,
     image: "watch.svg",
     principle: "先に確かめる一件に、視線を向ける。",
     overview:
@@ -175,7 +175,7 @@ const civicSystems = [
   {
     id: "relay",
     name: "水揚げの先へ",
-    initialOnly: true,
+    exploration: true,
     image: "relay.svg",
     principle: "誰が何を受け取り、次に何をするか。",
     overview:
