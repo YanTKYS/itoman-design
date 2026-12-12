@@ -21,7 +21,7 @@ const practical = (() => {
       office:
         "標準では表の列をそろえ、拡大時は一件を複数行に分けます。件数より受付番号や状態の読み取りを優先できます。",
       dashboard:
-        "棒の長さと実数を併記しました。くっきり表示では網掛けでも受付と完了を区別し、拡大時は図を縦に並べます。",
+        "文字の拡大に合わせて主要な件数と完了率も大きく表示します。くっきり表示では棒の網掛けでも受付と完了を区別できます。",
     },
     tree: {
       portal:
@@ -29,7 +29,7 @@ const practical = (() => {
       apply:
         "相談分野から担当係へ、相談方法から会場や機器へ枝が伸びます。前の選択を見ながら条件を変えられます。",
       office:
-        "現在のページの案件を担当係ごとにまとめます。引き継ぎ先を追いやすい一方、係をまたぐ受付日の比較には向きません。",
+        "広い画面では担当係の枝を横に並べ、同じページ内の案件を見渡せます。係ごとにまとめるため、全体の受付順は追いにくくなります。",
       dashboard:
         "全体から分野と担当係の内訳へたどります。枝の長さは全受付に占める割合、右端の数字は各分野の完了率です。",
     },
@@ -39,13 +39,13 @@ const practical = (() => {
       apply:
         "希望日と時刻を一度に指定できます。候補が多い場合は表が広がるため、ここでは3日間と3時刻を見渡せる幅にしています。",
       office:
-        "分野と開始時刻を固定し、同じ枠の案件をすべて並べます。枠内の件数は今のページと絞り込み結果全体を分けて示します。",
+        "分野と開始時刻ごとに、このページと絞り込み全体の件数を示します。別のページにだけ案件がある枠から、最初の該当ページへ移動できます。",
       dashboard:
         "受付月と分野が交わるマスで受付件数を比較します。色の濃さに加えて実数を示し、月別の完了数は棒グラフで確認できます。",
     },
     peace: {
       portal:
-        "新着の本文を読み、対象の相談に進めます。一列に絞って行間を確保するため、件数が多いときは分野で絞り込めます。",
+        "一列で本文を読み進め、記事に関連する相談に進めます。用件が決まっているときは、新着の見出しから申請先へ直接移動できます。",
       apply:
         "相談方法ごとに必要になる情報を先に説明します。選択後は会場や機器の欄の近くで、その目的も読めます。",
       office:
@@ -59,7 +59,7 @@ const practical = (() => {
       apply:
         "希望日と開始時刻を先に指定し、その後に相談方法と人数を決めます。確認画面でも予定を先頭に置きます。",
       office:
-        "受付日を新しい順につなぎ、相談の開始時刻を別に示します。月をまたぐページでも受付順を追えます。",
+        "左の線に沿って受付日を新しい順に並べます。相談開始の時刻は相談方法に添え、受付日と区別しています。",
       dashboard:
         "月ごとの受付と完了を時系列でたどれます。月は受付日を基準とし、処理状態や分野の内訳は別にまとめています。",
     },
@@ -277,13 +277,18 @@ const practical = (() => {
         )
         .join("")}</div>`;
     }
-    const updates = `<section><h2>${id === "tree" ? "分野別の相談と新着情報" : "新着情報"}</h2>${categories}${news}</section>`;
+    const newsFirst = id === "peace" || id === "tide";
+    const heading = newsFirst
+      ? `<div class="news-heading"><h2>新着情報</h2>
+         <button data-paths>相談の申請先へ <span aria-hidden="true">↓</span></button></div>`
+      : `<h2>${id === "tree" ? "分野別の相談と新着情報" : "新着情報"}</h2>`;
+    const updates = `<section>${heading}${categories}${news}</section>`;
     return (
       banner("暮らしの案内", "分野別の相談申請と、地域の新着情報") +
       `<div class="work-area">
         <aside class="urgent"><strong>重要</strong><span>7月1日（水）は設備点検のため、本館の相談窓口は午後から開きます。</span></aside>
         <div class="portal-layout">
-          ${id === "tree" ? updates : ["tide", "peace"].includes(id) ? updates + paths : paths + updates}
+          ${id === "tree" ? updates : newsFirst ? updates + paths : paths + updates}
         </div>
       </div>`
     );
@@ -482,14 +487,23 @@ const practical = (() => {
       return `<article class="case-ticket">
       <div class="ticket-head"><strong class="code">${c.id}</strong>${statusBadge(c.status)}</div>
       <div class="ticket-foot"><span>${c.date}　${c.way}</span>${toggle}</div>${detail}</article>`;
-    if (["tree", "peace", "tide"].includes(id))
+    if (["tree", "peace", "tide"].includes(id)) {
+      const assignment =
+        id === "tree"
+          ? c.way
+          : `<span><strong>${field.name}</strong> ${team}</span>`;
+      const startTime =
+        id === "tide"
+          ? `<span class="start-time">相談開始 ${c.time}</span>`
+          : "";
       return `<article class="docket">
       <div class="docket-line">
-        <span class="date-stamp">${c.date}${id === "tide" ? `<small>開始 ${c.time}</small>` : ""}</span>
+        <span class="date-stamp">${id === "tide" ? "<small>受付</small>" : ""}${c.date}</span>
         <strong class="code">${c.id}</strong>
-        <span class="assignment">${id === "tree" ? c.way : `<strong>${field.name}</strong> ${team}`}</span>
+        <span class="assignment">${assignment}${startTime}</span>
         ${id === "peace" ? "" : statusBadge(c.status)}${toggle}
       </div>${detail}</article>`;
+    }
     if (id === "hedge")
       return `<article class="panel">
       <div class="case-head"><span class="code">${c.id}</span><span>${c.date}</span>${statusBadge(c.status)}</div>
@@ -505,7 +519,7 @@ const practical = (() => {
     const entries = (items) => items.map((c) => officeRow(c, id)).join("");
     if (id === "light") {
       // ページングの後に分類する。交点の全件数は検索・状態で絞った全ページから数える。
-      return `<p class="key-note">分野 × 開始時刻　／　各枠の件数は「このページ / 絞り込み全体」</p>
+      return `<p class="key-note">分野 × 相談開始時刻　全件数は現在の検索・絞り込み条件に基づきます。</p>
         ${fields
           .map(
             (f, i) => `<section class="case-matrix">
@@ -514,15 +528,21 @@ const practical = (() => {
             .map((time) => {
               const matches = (c) => c.field === i && c.time === time;
               const here = visible.filter(matches);
-              return `<section class="case-cell"><h4>${time} <small>${here.length} / ${rows.filter(matches).length}件</small></h4>
-            ${entries(here) || '<span class="unlit">—</span>'}</section>`;
+              const all = rows.filter(matches);
+              let content = entries(here);
+              if (!here.length && all.length) {
+                const page = Math.floor(rows.indexOf(all[0]) / pageSize);
+                content = `<button class="cell-jump" data-jump="${page}" data-target="${all[0].id}" aria-label="${f.name} ${time}の案件を${page + 1}ページ目で見る">${page + 1}ページ目で見る →</button>`;
+              }
+              return `<section class="case-cell"><h4>${time} <small>このページ <b>${here.length}件</b>　全${all.length}件</small></h4>
+            ${content || '<span class="unlit">該当なし</span>'}</section>`;
             })
             .join("")}</div></section>`,
           )
           .join("")}`;
     }
-    if (id === "tree")
-      return fields
+    if (id === "tree") {
+      const branches = fields
         .map((f, i) => {
           const group = visible.filter((c) => c.field === i);
           return group.length
@@ -530,6 +550,8 @@ const practical = (() => {
             : "";
         })
         .join("");
+      return `<div class="teams">${branches}</div>`;
+    }
     if (id === "peace") {
       const policy = [
         "まず相談分野と担当係を照合します。",
@@ -789,11 +811,16 @@ const practical = (() => {
         filter.status = Number(data.state);
         clearPage();
         update('[aria-pressed="true"]');
-      } else if (data.page) {
-        filter.page += Number(data.page);
+      } else if (data.page || data.jump) {
+        filter.page = data.jump
+          ? Number(data.jump)
+          : filter.page + Number(data.page);
         filter.selected = null;
-        update("#found");
-        list.querySelector("#found").scrollIntoView({ block: "start" });
+        const target = data.target ? `[data-case="${data.target}"]` : "#found";
+        update(target);
+        list
+          .querySelector(target)
+          .scrollIntoView({ block: data.target ? "center" : "start" });
       } else if (data.case) {
         filter.selected = filter.selected === data.case ? null : data.case;
         update(`[data-case="${data.case}"]`);
@@ -835,7 +862,11 @@ const practical = (() => {
       const button = event.target.closest("button");
       if (!button) return;
       const data = button.dataset;
-      if (data.category) {
+      if (button.hasAttribute("data-paths")) {
+        const paths = root.querySelector(".paths");
+        paths.querySelector("a").focus({ preventScroll: true });
+        paths.parentElement.scrollIntoView({ block: "start" });
+      } else if (data.category) {
         filter.category = Number(data.category);
         filter.openPost = null;
         refresh('[data-category][aria-pressed="true"]');
