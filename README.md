@@ -8,9 +8,9 @@
 
 一覧から意匠を選ぶと、同じお知らせの展開、相談枠の選択、予約内容の確認・修正を試せます。各画面の上部から別の意匠に移動できます。
 
-一覧・切り替えは制作担当ごとに分かれています。Astra の5案（Issue #1 / PR #2）と、Opus が独立に考案した5案（Issue #3）を、同じお知らせ3件と相談予約で比較できます。
+一覧・切り替えは制作担当ごとに分かれています。Astra 6.2（Issue #1）、Opus（Issue #3）、Astra 6.3（Issue #5）の各5案、計15案を、同じお知らせ3件と相談予約で比較できます。
 
-### Astra 制作の5案
+### Astra 6.2 制作の5案
 
 | 意匠 | 比較のポイント | 着想に使った糸満市の資料 |
 | --- | --- | --- |
@@ -22,7 +22,7 @@
 
 ### Opus 制作の5案
 
-Opus の5案は `opus/`（`opus.js`・`opus.css`）と `assets/opus/`（自作の SVG 図版）にまとめ、Astra 案の画面とスタイルは変更していません。
+Opus の5案は `opus/`（`opus.js`・`opus.css`）と `assets/opus/`（自作の SVG 図版）にまとめ、Astra 6.2 案の画面とスタイルは変更していません。
 
 | 意匠 | 比較のポイント | 着想に使った資料 |
 | --- | --- | --- |
@@ -31,5 +31,17 @@ Opus の5案は `opus/`（`opus.js`・`opus.css`）と `assets/opus/`（自作�
 | 日日のこよみ | 日付を最大の文字にした日めくり、旧暦併記、時刻表の帯で選ぶ予約 | [糸満市のシンボル](https://www.city.itoman.lg.jp/site/kankou-navi/19766.html)、[県「市町村別概要」](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/016/769/sityousonbetugaiyou_6_r3.pdf) |
 | ミーカガン | タスク先行、折りたたまない本文、文字拡大・高コントラスト・ふりがなの「レンズ」 | [琉球新報（ミーカガン）](https://ryukyushimpo.jp/news/prentry-225506.html)、[観光振興基本計画 第2章](https://www.city.itoman.lg.jp/uploaded/attachment/4174.pdf) |
 | ガジュマル | 幹・枝・葉の樹形と、選ぶと小枝が伸びる決定木の予約 | [糸満市のシンボル](https://www.city.itoman.lg.jp/site/kankou-navi/19766.html)、[糸満市について](https://www.city.itoman.lg.jp/site/kankou-navi/16480.html) |
+
+### Astra 6.3 制作の5案
+
+一覧の「Astra 6.3 ↓」から選び、各画面の「意匠を切り替える」で他の案に移動できます。実装は `astra63/`、独自の図版は `assets/astra63/` にあります。
+
+| 意匠 | 比較のポイント | 着想に使った糸満市の資料 |
+| --- | --- | --- |
+| 菊畑の灯り | 畝の灯りを模した表で相談内容と時間帯の交点を選択 | [とっておきスポット・電照菊畑](https://www.city.itoman.lg.jp/site/kankou-navi/15729.html) |
+| 朝せりの札 | 番号札で記事を探し、選択中の予約内容を伝票の控えで確認 | [とっておきスポット・糸満漁港北区セリ市場](https://www.city.itoman.lg.jp/site/kankou-navi/15729.html) |
+| まちの店先 | 店先に見立てた各記事から関連する相談内容を引き継ぐ | [海人のまちめぐりコース・糸満市場いとま〜る](https://www.city.itoman.lg.jp/site/kankou-navi/15728.html) |
+| 喜屋武の石積み | 野面積みを模した大小の面で全文を比較し、時間帯から選ぶ | [歴史散策めぐりコース・具志川城跡](https://www.city.itoman.lg.jp/site/kankou-navi/15698.html) |
+| 山巓毛の余韻 | 鉦の響きを表す円で記事を切り替え、短い文の中で予約条件を指定 | [海人のまちめぐりコース・山巓毛](https://www.city.itoman.lg.jp/site/kankou-navi/15728.html) |
 
 各案の着想・設計思想・適した用途・出典の全文は、それぞれの画面下部「意匠の背景」と一覧の研究ノートにあります。日日のこよみの曜日・旧暦は、架空のお知らせの日付を2026年とみなした参考表示です。
