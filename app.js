@@ -80,6 +80,7 @@ const groups = [
   { id: "astra", by: "Astra 6.2", note: "Issue #1 / PR #2 の初期試作", items: concepts },
   { id: "opus", by: "Opus", note: "Issue #3 の追加試作（独立した着想）", items: opus },
   { id: "astra63", by: "Astra 6.3", note: "Issue #5 の追加試作", items: window.ASTRA63?.concepts ?? [] },
+  { id: "gemini4neon", by: "Gemini 4 Neon", note: "Issue #7 の追加試作", items: window.GEMINI4NEON?.concepts ?? [] },
 ].filter((g) => g.items.length);
 const all = groups.flatMap((g) => g.items);
 const groupOf = (c) => groups.find((g) => g.items.includes(c));
@@ -96,9 +97,11 @@ const art = (c) => c.img ?? "./assets/" + c.id + ".webp";
 const card = (c, i, g) =>
   `<a class="card" data-by="${g.id}" href="${link(c)}"><div class="art"><img src="${art(c)}" alt=""><span>${g.by} ${num(i)}</span></div><div class="cardbody"><small>${c.en.toUpperCase()}</small><h4>${c.name}</h4><div class="cardend"><span>${c.type}</span><b aria-hidden="true">↗</b></div></div></a>`;
 const researchNote = (c) =>
-  c.sources
-    ? `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><ul>${c.sources.map((k) => `<li><a href="${window.OPUS.sources[k].url}">${window.OPUS.sources[k].label} ↗</a></li>`).join("")}</ul></details>`
-    : `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><a href="${source(c)}">糸満市「${c.doc}」 ↗</a></details>`;
+  c.refs
+    ? `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><ul>${c.refs.map((r) => `<li><a href="${r.url}">${r.label} ↗</a></li>`).join("")}</ul></details>`
+    : c.sources
+      ? `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><ul>${c.sources.map((k) => `<li><a href="${window.OPUS.sources[k].url}">${window.OPUS.sources[k].label} ↗</a></li>`).join("")}</ul></details>`
+      : `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><a href="${source(c)}">糸満市「${c.doc}」 ↗</a></details>`;
 const switcher = (c) =>
   `<div class="switcher"><a href="./#collection">← 一覧</a>${groups.map((g) => `<nav aria-label="${g.by} の意匠を切り替える">${badge(g)}${g.items.map((x) => `<a href="${link(x)}" ${x === c ? 'aria-current="page"' : ""}>${x.name}</a>`).join("")}</nav>`).join("")}</div>`;
 function gallery() {
@@ -134,7 +137,9 @@ function citizen(c) {
     form.querySelector("select").focus();
   });
 }
-if (active && groupOf(active).id === "astra63")
+if (active && groupOf(active).id === "gemini4neon")
+  window.GEMINI4NEON.render(active, { main, news, switcher: switcher(active) });
+else if (active && groupOf(active).id === "astra63")
   window.ASTRA63.render(active, { main, news, switcher: switcher(active), source: source(active) });
 else if (active && groupOf(active).by === "Opus")
   window.OPUS.render(active, { main, news, switcher: switcher(active) });

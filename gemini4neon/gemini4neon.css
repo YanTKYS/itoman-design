@@ -1,0 +1,635 @@
+/* Gemini 4 Neon badge for collection & switcher */
+.by-gemini4neon {
+  background: #0f766e;
+  color: #f0fdfa;
+}
+
+/* Common wrapper helpers strictly scoped to Gemini 4 Neon designs */
+.g4n-shell {
+  margin-top: 1.25rem;
+}
+
+.g4n-shell button,
+.g4n-shell select,
+.g4n-shell input {
+  font: inherit;
+}
+
+.g4n-shell :focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+
+.g4n-sr-note {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.g4n-backnote {
+  margin-top: 2.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.g4n-backnote h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.g4n-backnote ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+}
+
+/* =========================================================
+   1. 三村のハーレー (g4n-hare)
+   ========================================================= */
+body[data-design="g4n-hare"] {
+  background: #f2f5f8;
+  color: #102030;
+}
+
+.g4n-hare-head {
+  background: #13334c;
+  color: #f8fafc;
+  padding: 1.5rem;
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.g4n-hare-head small {
+  display: block;
+  letter-spacing: 0.12em;
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.g4n-hare-head h1 {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.g4n-hare-lanes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.g4n-hare-lane {
+  background: #ffffff;
+  border-radius: 12px;
+  border-top: 6px solid #13334c;
+  padding: 1.1rem;
+  box-shadow: 0 2px 8px rgba(16, 32, 48, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.g4n-hare-lane[data-lane="1"] { border-top-color: #9b2c2c; }
+.g4n-hare-lane[data-lane="2"] { border-top-color: #1d4ed8; }
+
+.g4n-hare-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.g4n-hare-lane h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.g4n-hare-lane p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.g4n-hare-reserve {
+  margin-top: 1.5rem;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  border: 1px solid #cbd5e1;
+}
+
+.g4n-hare-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.g4n-hare-track li {
+  text-align: center;
+  padding: 0.5rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.g4n-hare-track li.is-done {
+  background: #13334c;
+  color: #ffffff;
+}
+
+.g4n-hare-track li.is-active {
+  background: #9b2c2c;
+  color: #ffffff;
+}
+
+.g4n-hare-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.g4n-hare-btn {
+  border: 2px solid #13334c;
+  background: #ffffff;
+  color: #13334c;
+  padding: 0.65rem 1.1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.g4n-hare-btn[aria-pressed="true"],
+.g4n-hare-btn.primary {
+  background: #13334c;
+  color: #ffffff;
+}
+
+/* =========================================================
+   2. 白銀堂の間合い (g4n-hakugindo)
+   ========================================================= */
+body[data-design="g4n-hakugindo"] {
+  background: #f4f1ea;
+  color: #2d2924;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+
+.g4n-haku-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.g4n-haku-head {
+  padding: 2rem 0 1.5rem;
+  border-bottom: 1px solid #cfc8ba;
+}
+
+.g4n-haku-head p.kicker {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  color: #4f634c;
+  font-family: system-ui, sans-serif;
+}
+
+.g4n-haku-head h1 {
+  margin: 0.4rem 0 0.6rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  font-weight: 600;
+}
+
+.g4n-haku-maxim {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid #4f634c;
+  background: #ece7dc;
+  font-size: 0.94rem;
+}
+
+.g4n-haku-section {
+  margin-top: 2rem;
+}
+
+.g4n-haku-section h2 {
+  font-size: 1.2rem;
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+
+.g4n-haku-item {
+  border-top: 1px solid #d7d0c3;
+  padding: 1rem 0;
+}
+
+.g4n-haku-item:last-child {
+  border-bottom: 1px solid #d7d0c3;
+}
+
+.g4n-haku-item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+}
+
+.g4n-haku-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.g4n-haku-item small {
+  font-family: system-ui, sans-serif;
+  color: #6b6358;
+}
+
+.g4n-haku-item p {
+  margin: 0.75rem 0 0;
+  line-height: 1.85;
+  color: #3d3831;
+}
+
+.g4n-haku-card {
+  background: #fbf9f4;
+  border: 1px solid #d7d0c3;
+  padding: 1.5rem;
+  border-radius: 6px;
+}
+
+.g4n-haku-field {
+  display: block;
+  margin-bottom: 1.25rem;
+  font-family: system-ui, sans-serif;
+}
+
+.g4n-haku-field span {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.g4n-haku-field select {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #a89f91;
+  background: #ffffff;
+  color: #2d2924;
+  border-radius: 4px;
+}
+
+.g4n-haku-action {
+  padding: 0.75rem 1.4rem;
+  background: #3a4a38;
+  color: #fbf9f4;
+  border: none;
+  border-radius: 4px;
+  font-family: system-ui, sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.g4n-haku-action.ghost {
+  background: transparent;
+  color: #3a4a38;
+  border: 1px solid #3a4a38;
+}
+
+.g4n-haku-pause {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  background: #f0ece2;
+  border: 1px solid #4f634c;
+  border-radius: 6px;
+}
+
+/* =========================================================
+   3. 琉球ガラスの器 (g4n-ryukyuglass)
+   ========================================================= */
+body[data-design="g4n-ryukyuglass"] {
+  background: linear-gradient(155deg, #e0f2fe 0%, #ecfdf5 48%, #fef3c7 100%);
+  color: #0f172a;
+}
+
+.g4n-glass-hero {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.08);
+}
+
+.g4n-glass-hero h1 {
+  margin: 0.25rem 0 0.4rem;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  color: #0c4a6e;
+}
+
+.g4n-glass-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  align-items: start;
+}
+
+.g4n-glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  padding: 1.35rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.g4n-glass-newsbtn {
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(2, 132, 199, 0.22);
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.65rem;
+  cursor: pointer;
+  color: #0f172a;
+}
+
+.g4n-glass-newsbtn[aria-pressed="true"] {
+  background: #ffffff;
+  border-color: #0284c7;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.16);
+}
+
+.g4n-glass-focus {
+  margin-top: 0.75rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: #f0f9ff;
+  border-left: 4px solid #0284c7;
+}
+
+.g4n-glass-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.g4n-glass-pill {
+  border: 1px solid #0284c7;
+  background: rgba(255, 255, 255, 0.85);
+  color: #0c4a6e;
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.g4n-glass-pill[aria-pressed="true"] {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.g4n-glass-live {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgba(236, 253, 245, 0.9);
+  border: 1px solid #10b981;
+}
+
+/* =========================================================
+   4. 平和の礎の円弧 (g4n-ishiji)
+   ========================================================= */
+body[data-design="g4n-ishiji"] {
+  background: #1e242b;
+  color: #e2e8f0;
+}
+
+body[data-design="g4n-ishiji"] .mast,
+body[data-design="g4n-ishiji"] .foot {
+  color: #e2e8f0;
+}
+
+body[data-design="g4n-ishiji"] .mast a,
+body[data-design="g4n-ishiji"] .foot a,
+body[data-design="g4n-ishiji"] .switcher a {
+  color: #f8fafc;
+}
+
+.g4n-ishiji-axis {
+  max-width: 720px;
+  margin: 0 auto;
+  border-left: 2px solid rgba(245, 158, 11, 0.55);
+  padding-left: 1.5rem;
+}
+
+.g4n-ishiji-head {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.g4n-ishiji-head small {
+  color: #fbbf24;
+  letter-spacing: 0.14em;
+  display: block;
+}
+
+.g4n-ishiji-head h1 {
+  margin: 0.35rem 0;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  color: #f8fafc;
+}
+
+.g4n-ishiji-list {
+  margin: 1.5rem 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.g4n-ishiji-tablet {
+  background: #27303a;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-left: 4px solid #cbd5e1;
+  padding: 1rem 1.2rem;
+}
+
+.g4n-ishiji-tablet h3 {
+  margin: 0.25rem 0 0.4rem;
+  color: #f8fafc;
+  font-size: 1.05rem;
+}
+
+.g4n-ishiji-tablet p {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.g4n-ishiji-form {
+  background: #27303a;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  padding: 1.4rem;
+}
+
+.g4n-ishiji-form label {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+}
+
+.g4n-ishiji-form select {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.65rem;
+  background: #1e242b;
+  color: #f8fafc;
+  border: 1px solid #64748b;
+}
+
+.g4n-ishiji-btn {
+  background: #f59e0b;
+  color: #111827;
+  border: none;
+  padding: 0.7rem 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.g4n-ishiji-btn.sub {
+  background: transparent;
+  color: #f8fafc;
+  border: 1px solid #94a3b8;
+}
+
+body[data-design="g4n-ishiji"] .g4n-backnote {
+  background: #27303a;
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+}
+
+body[data-design="g4n-ishiji"] .g4n-backnote a {
+  color: #fbbf24;
+}
+
+/* =========================================================
+   5. 万次郎の羅針盤 (g4n-compass)
+   ========================================================= */
+body[data-design="g4n-compass"] {
+  background: #f6efe0;
+  color: #1b2a41;
+}
+
+.g4n-comp-chart {
+  background-image:
+    linear-gradient(to right, rgba(30, 58, 95, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 95, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border: 2px solid #1e3a5f;
+  padding: 1.5rem;
+}
+
+.g4n-comp-coord {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  color: #8c621d;
+  letter-spacing: 0.08em;
+}
+
+.g4n-comp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.g4n-comp-box {
+  background: rgba(252, 248, 238, 0.94);
+  border: 1px solid #1e3a5f;
+  padding: 1.2rem;
+}
+
+.g4n-comp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.g4n-comp-tab {
+  border: 1px solid #1e3a5f;
+  background: transparent;
+  color: #1e3a5f;
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.g4n-comp-tab[aria-selected="true"] {
+  background: #1e3a5f;
+  color: #f6efe0;
+}
+
+.g4n-comp-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+
+.g4n-comp-matrix th,
+.g4n-comp-matrix td {
+  border: 1px solid rgba(30, 58, 95, 0.35);
+  padding: 0.55rem;
+  text-align: center;
+}
+
+.g4n-comp-matrix th {
+  background: rgba(30, 58, 95, 0.08);
+  font-size: 0.86rem;
+}
+
+.g4n-comp-cellbtn {
+  width: 100%;
+  padding: 0.55rem 0.4rem;
+  border: 1px solid #8c621d;
+  background: #fffdf8;
+  color: #1e3a5f;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.g4n-comp-cellbtn[aria-pressed="true"] {
+  background: #8c621d;
+  color: #ffffff;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 780px) {
+  .g4n-hare-lanes,
+  .g4n-glass-grid,
+  .g4n-comp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .g4n-ishiji-axis {
+    padding-left: 1rem;
+  }
+
+  .g4n-comp-chart {
+    padding: 1rem;
+  }
+}
