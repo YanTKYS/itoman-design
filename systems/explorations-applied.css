@@ -1,0 +1,665 @@
+/* 新規5案の実用画面。初期試作の見出し・操作・配色を引き継ぐ。 */
+.exploration .practical .post-title time {
+  white-space: nowrap;
+}
+.exploration .practical .post-content {
+  padding-left: 0;
+}
+.exploration .practical .post-content a {
+  padding-block: 8px;
+}
+.exploration .practical select {
+  margin-top: 0;
+  font-weight: 400;
+}
+.exploration .practical label:has(select) {
+  margin-top: 0;
+}
+.exploration .form-guide:not(:empty) {
+  margin-bottom: 20px;
+}
+.exploration .practical .case-detail label {
+  margin-top: 14px;
+}
+.exploration .record-line .mode,
+.exploration .record-line .received {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.exploration .practical .record-line {
+  gap: 10px 18px;
+}
+.exploration .practical .record-line:has([aria-expanded="true"]) {
+  background: var(--wash);
+}
+.exploration .practical .triad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.exploration .triad > div {
+  padding: 14px 18px;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.exploration .triad strong {
+  display: block;
+  font-size: 25px;
+}
+.exploration .triad small {
+  font-size: 14px;
+}
+.exploration .report > .metrics {
+  margin-bottom: 22px;
+}
+
+/* 道の駅の彩り */
+.stand .practical {
+  --secondary: #a94c15;
+}
+.stand .practical .paths a,
+.stand .triad > div {
+  border-top: 5px solid var(--key);
+}
+.stand .practical .paths a:nth-child(2),
+.stand .triad > div:nth-child(2) {
+  border-top-color: #cb5c23;
+}
+.stand .practical .paths a:nth-child(3),
+.stand .triad > div:nth-child(3) {
+  border-top-color: #43795a;
+}
+.stand .paths small {
+  display: block;
+  font-size: 16px;
+  margin-top: 6px;
+  color: var(--key);
+  font-weight: bold;
+}
+.stand .posts {
+  background: white;
+  border-radius: var(--radius);
+  padding: 0 18px;
+}
+.stand .methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+.stand .methods button {
+  padding: 14px 18px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: left;
+}
+.stand .methods button:hover {
+  border-color: var(--key);
+}
+.stand .methods button[aria-pressed="true"] {
+  background: var(--wash);
+  box-shadow: inset 0 0 0 2px var(--key);
+}
+.stand .methods b {
+  font-size: 19px;
+  color: var(--key);
+  margin-right: 14px;
+}
+.stand .methods small {
+  display: block;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.stand .practical .sets {
+  align-items: start;
+}
+.stand .practical .sets h3 {
+  display: block;
+}
+.stand .practical .sets small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.stand .sets section > .secondary {
+  width: 100%;
+  margin-top: 8px;
+}
+.stand .practical .record-line {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 6px 10px;
+  padding: 12px;
+}
+.stand .practical .matter {
+  grid-area: 2/1/3/3;
+}
+.stand .practical .mode {
+  grid-area: 3/1/4/3;
+}
+.stand .practical .record-line .secondary {
+  grid-area: 2/3/4/4;
+}
+.stand .practical .case-detail label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-right: 0;
+}
+.stand .practical .case-detail button {
+  width: 100%;
+}
+.stand .compare-metrics .track {
+  margin: 6px 0;
+  height: 8px;
+}
+.stand .compare-metrics .track i {
+  background: var(--key);
+}
+
+/* うみふぞー */
+.casebook .practical {
+  --secondary: #a35715;
+}
+.casebook .shelf,
+.casebook .focus-set {
+  background: var(--text);
+  color: white;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  font-size: 15px;
+}
+.casebook .shelf {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+.casebook .shelf strong {
+  font-size: 17px;
+}
+.casebook .shelf small {
+  flex-basis: 100%;
+  font-size: 14px;
+}
+.casebook .shelf button,
+.casebook .focus-set button {
+  background: white;
+  color: var(--text);
+  border-radius: var(--control);
+  font-weight: bold;
+  padding: 8px 12px;
+  text-align: left;
+}
+.casebook .shelf button[aria-pressed="true"],
+.casebook .focus-set [aria-pressed="true"] {
+  background: #f5bd62;
+  color: var(--text);
+}
+.casebook .posts article {
+  background: white;
+  border-radius: var(--radius);
+  padding-inline: 16px;
+  margin-bottom: 8px;
+}
+.casebook .posts article:has([aria-expanded="true"]) {
+  border-left: 6px solid #f5bd62;
+}
+.casebook [data-bookmark],
+.casebook .keep {
+  padding: 6px 10px;
+  background: white;
+  border: 1px solid var(--key);
+  color: var(--key);
+  border-radius: var(--control);
+  font-size: 14px;
+  font-weight: 700;
+}
+.casebook [data-bookmark] {
+  margin: 10px 16px 0 0;
+}
+.casebook .practical :is([data-bookmark], .keep)[aria-pressed="true"] {
+  background: var(--key);
+  color: white;
+}
+.casebook .drafts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.casebook .drafts button {
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+  background: var(--key);
+  color: white;
+  border-radius: 12px 12px 0 0;
+  padding: 16px;
+  text-align: left;
+}
+.casebook .drafts [aria-pressed="true"] {
+  background: white;
+  box-shadow: inset 0 5px #f5bd62;
+  color: var(--text);
+}
+.casebook .drafts small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.casebook .drafts + p {
+  padding: 14px 16px;
+  background: white;
+  font-size: 15px;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.casebook
+  .practical
+  :is(.shelf button, .drafts button, [data-bookmark], .keep):hover {
+  text-decoration: underline;
+}
+.casebook .focus-set .axis-choice {
+  margin-bottom: 12px;
+}
+.casebook .focus-set p {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.casebook .focus-set small {
+  font-size: 14px;
+}
+
+/* シリーンカー */
+.traces .practical {
+  --secondary: #127478;
+}
+.traces .portal-layout {
+  grid-template-columns: 1fr 2fr;
+  gap: var(--gap);
+}
+.traces .portal .paths {
+  grid-template-columns: 1fr;
+}
+.traces .posts article {
+  padding: 0 16px;
+  border-radius: var(--radius);
+  background: white;
+  margin-bottom: 8px;
+}
+.traces .post-title {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.traces .post-title strong {
+  width: 100%;
+  order: 4;
+}
+.traces .post-title .revision {
+  font-size: 13px;
+  margin-right: 8px;
+}
+.traces .amendment p {
+  padding: 10px 14px;
+  border-left: 5px double var(--line);
+  background: var(--page);
+}
+.traces .amendment b {
+  display: block;
+  font-size: 14px;
+}
+.traces .amendment p + p,
+.traces .deltas .changed {
+  background: var(--wash);
+  border-left: 5px solid var(--key);
+}
+.traces #request {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 0 var(--gap);
+  align-items: start;
+}
+.traces .form-blocks {
+  grid-area: 1/1/3/2;
+  grid-template-columns: 1fr;
+}
+.traces .form-guide {
+  grid-column: 2;
+}
+.traces #request aside {
+  grid-column: 2;
+}
+.traces .form-row {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.traces .practical .changes .changed strong {
+  display: inline-block;
+}
+.traces .work-area .notice {
+  border-left: 5px double var(--key);
+}
+.traces .practical .revision {
+  font-size: 14px;
+}
+.traces .practical .revision + .badge {
+  margin-left: -10px;
+}
+.traces .deltas {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.traces .deltas strong {
+  color: var(--key);
+}
+
+/* 照屋の石獅子 */
+.watch .practical {
+  --secondary: #514533;
+}
+.watch .practical .urgent {
+  background: var(--text);
+  color: white;
+  border-left: 8px solid #f6c34e;
+  flex-wrap: wrap;
+}
+.watch .practical .urgent span {
+  flex: 1 1 22em;
+}
+.watch .urgent strong {
+  background: var(--key);
+}
+.watch .urgent button {
+  margin-left: auto;
+  background: #f6c34e;
+  color: var(--text);
+  font-weight: bold;
+  padding: 6px 14px;
+}
+.watch .practical .paths a {
+  border-left: 5px solid var(--text);
+}
+.watch .posts article {
+  background: white;
+  padding-inline: 16px;
+}
+.watch #request select[aria-invalid="false"] {
+  border-color: #767267;
+}
+.watch #request fieldset:has([aria-invalid="true"]) {
+  border-left: 5px solid var(--key);
+}
+.watch .work-area .priority + p {
+  font-size: 14px;
+  margin: 8px 0 16px;
+}
+.watch .practical .sets section:first-child:has(.status-0) {
+  border: 2px solid var(--key);
+}
+.watch .practical .sets section:first-child:has(.status-0) h3 {
+  background: var(--key);
+  color: white;
+  padding-left: 16px;
+}
+.watch .practical .sets h3 small {
+  font-size: 15px;
+}
+.watch .practical .sets h3 {
+  flex-wrap: wrap;
+}
+.watch .practical .sets section > .secondary {
+  margin: 8px;
+}
+.watch .metrics > div {
+  border-top: 5px solid var(--text);
+}
+.watch .comparison h2 {
+  scroll-margin-top: 20px;
+}
+
+/* 水揚げの先へ */
+.relay .practical {
+  --secondary: #af412e;
+}
+.relay .dispatch-note {
+  padding: 10px 16px;
+  background: var(--key);
+  color: white;
+  margin-bottom: 14px;
+}
+.relay .portal-layout {
+  grid-template-columns: 1fr 1.6fr;
+  gap: var(--gap);
+}
+.relay .portal .paths {
+  grid-template-columns: 1fr;
+}
+.relay .paths a,
+.relay .roles .triad > div {
+  border-left: 5px solid #e76e56;
+}
+.relay .routing {
+  background: var(--wash);
+  padding: 8px 12px;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.relay .posts article {
+  background: white;
+  padding-inline: 16px;
+  margin-bottom: 6px;
+  border-radius: var(--radius);
+}
+.relay .post-title {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.relay .post-title strong {
+  width: 100%;
+  order: 4;
+}
+.relay .work-area .handover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 0;
+}
+.relay .work-area .handover div + div {
+  margin: 0;
+}
+.relay .work-area .handover div + div::before {
+  content: "→";
+  left: -30px;
+  top: calc(50% - 13px);
+}
+.relay .practical .case-detail small {
+  display: block;
+  margin-bottom: 12px;
+}
+.relay .practical .duty {
+  width: 27%;
+  font-size: 14px;
+}
+.relay .roles > p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+@media (max-width: 1080px) {
+  .exploration .practical .record-line {
+    gap: 6px 10px;
+    padding-inline: 10px;
+  }
+  .stand .practical .sets {
+    grid-template-columns: 1fr;
+  }
+  .stand .practical .record-line {
+    display: flex;
+  }
+  .stand .practical .case-detail label {
+    display: inline-flex;
+  }
+  .stand .practical .case-detail button {
+    width: auto;
+  }
+  .traces .form-row {
+    display: block;
+  }
+  .traces .portal-layout,
+  .relay .portal-layout {
+    grid-template-columns: 1fr;
+  }
+  .traces .portal .paths,
+  .relay .portal .paths {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 930px) {
+  .exploration .practical .record-line {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    padding: 12px;
+    font-size: 15px;
+  }
+  .exploration .practical .record-line .badge {
+    grid-area: 1/3;
+    justify-self: end;
+  }
+  .exploration .practical .record-line .secondary {
+    grid-area: 2/3/4/4;
+    justify-self: end;
+  }
+  .exploration .practical .matter {
+    grid-area: 2/1/3/3;
+  }
+  .exploration .practical .mode {
+    grid-area: 3/1/4/3;
+  }
+  .exploration .practical .record-line :is(.duty, .keep, .revision) {
+    grid-area: 4/1/5/4;
+    width: auto;
+    justify-self: start;
+  }
+  .traces .practical .record-line .revision {
+    grid-area: 4/1/5/3;
+    justify-self: end;
+  }
+  .traces .practical .record-line .revision + .badge {
+    grid-area: 4/3;
+    margin: 0;
+  }
+  .traces #request {
+    display: block;
+  }
+  .traces .form-blocks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stand .practical .case-detail label {
+    display: flex;
+  }
+  .stand .practical .case-detail button {
+    width: 100%;
+  }
+  .exploration .practical .triad > div {
+    padding: 12px;
+  }
+  .exploration .practical .triad {
+    gap: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .exploration .practical .portal-layout .paths,
+  .traces .form-blocks {
+    grid-template-columns: 1fr;
+  }
+  .exploration .practical .triad {
+    grid-template-columns: 1fr;
+  }
+  .exploration .practical .triad > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 5px;
+  }
+  .exploration .triad :is(.track, p, small) {
+    grid-column: 1/-1;
+  }
+  .exploration .triad strong {
+    font-size: 21px;
+  }
+  .exploration .triad .badge {
+    justify-self: start;
+  }
+  .stand .methods {
+    gap: 8px;
+  }
+  .stand .methods button {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+  }
+  .stand .methods :is(b, span) {
+    display: block;
+    margin: 0;
+  }
+  .stand .methods :is(span, small) {
+    font-size: 14px;
+  }
+  .casebook .drafts {
+    gap: 4px;
+  }
+  .casebook .drafts button {
+    align-items: center;
+    font-size: 14px;
+    padding: 12px 6px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .casebook .drafts small {
+    font-size: 13px;
+  }
+  .casebook .focus-set .axis-choice strong {
+    width: 100%;
+  }
+  .relay .work-area .handover {
+    display: block;
+  }
+  .relay .work-area .handover div + div {
+    margin-top: 16px;
+  }
+  .relay .work-area .handover div + div::before {
+    content: "↓";
+    left: 16px;
+    top: -22px;
+  }
+}
+@media (max-width: 520px) {
+  .exploration .practical.office .work-area {
+    padding-inline: 10px;
+  }
+  .exploration .practical .record-line {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .exploration .practical .record-line .received {
+    font-size: 13px;
+  }
+  .exploration .practical .post-title small {
+    min-width: 0;
+  }
+  .exploration .axis-choice strong {
+    width: 100%;
+  }
+  .exploration .practical .axis-choice button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .watch .sets h3 {
+    gap: 4px;
+  }
+}

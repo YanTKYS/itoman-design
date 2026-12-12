@@ -1,13 +1,3 @@
-#stage span {
-  align-self: center;
-  font-size: 14px;
-}
-.prototype-label {
-  flex: 0 0 100%;
-  color: #455c51;
-  font-size: 13px;
-  font-weight: 700;
-}
 .exploration {
   --radius: 4px;
   --control: 4px;
