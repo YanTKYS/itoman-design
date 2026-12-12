@@ -1301,9 +1301,7 @@ const practical = (() => {
       } else if (data.save) {
         const c = cases.find((c) => c.id === data.save);
         const next = Number(list.querySelector("#status-" + c.id).value);
-        if (next !== c.status) c.previousStatus = c.status;
-        c.status = next;
-        delete c.pendingStatus;
+        applyStatus(c, next);
         const removed = filter.status !== -1 && filter.status !== c.status;
         if (removed) {
           filter.selected = null;
@@ -1388,8 +1386,64 @@ const practical = (() => {
       }
     };
   }
+  function applyStatus(c, next) {
+    if (next !== c.status) c.previousStatus = c.status;
+    c.status = next;
+    delete c.pendingStatus;
+  }
+
+  // 比較ペインごとに新しい文書の初回だけ設定。通常のテーマ切替では実行しない。
+  function startScenario(id) {
+    if (id === "article") {
+      filter.category = posts[0][1];
+      filter.openPost = 0;
+    } else if (id === "category") filter.category = 1;
+    else if (["error", "review", "revision"].includes(id)) {
+      startApplication("2", 0);
+      Object.assign(draft, { date: "0", time: "2", people: "2" });
+      if (id === "error") {
+        Object.assign(draft, { way: "1", people: "6" });
+        validated = true;
+        return;
+      }
+      Object.assign(draft, { way: "0", room: "0" });
+      confirmed = studies.snapshot(formGroups().flatMap(([, names]) => names));
+      checking = id === "review";
+      if (!checking)
+        Object.assign(draft, { field: "1", way: "1", device: "1" });
+    } else if (id === "search") filter.query = ways[1];
+    else if (id === "pending") {
+      filter.status = 0;
+      filter.selected = "S-6019";
+    } else if (id === "quarter" || id === "updated") {
+      filter.period = 3;
+      if (id === "updated")
+        applyStatus(
+          cases.find((c) => c.id === "S-6019"),
+          1,
+        );
+    }
+  }
+
   const initial = new URLSearchParams(location.search);
-  if (initial.get("view") === "apply" && /^[0-2]$/.test(initial.get("field")))
+  const scenario =
+    window !== window.top &&
+    scenarios.find(
+      (s) => s.id === initial.get("scene") && s.view === initial.get("view"),
+    );
+  if (scenario) startScenario(scenario.id);
+  else if (
+    initial.get("view") === "apply" &&
+    /^[0-2]$/.test(initial.get("field"))
+  )
     startApplication(initial.get("field"));
-  return { views, symbols, observations, render, startApplication, resume };
+  return {
+    views,
+    symbols,
+    observations,
+    render,
+    startApplication,
+    resume,
+    scenario,
+  };
 })();

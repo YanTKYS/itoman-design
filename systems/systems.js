@@ -114,6 +114,13 @@ function icon(name) {
   return `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
 }
 
+const themeToggle = document.querySelector("#theme-toggle");
+themeToggle.onclick = () => {
+  const open = themeToggle.getAttribute("aria-expanded") === "true";
+  themeToggle.setAttribute("aria-expanded", String(!open));
+};
+if (practical.scenario) document.body.classList.add("in-pane");
+
 function destination(id, section) {
   return `?theme=${id}&view=${section}`;
 }
@@ -132,10 +139,11 @@ function navigation() {
     <a href="${destination(theme.id, "resident")}" ${applied ? "" : 'aria-current="page"'}>初期試作 ${civicSystems.length}案</a>
     <a href="${destination(theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較 ${civicSystems.length}案</a>`;
   document.querySelector("#views").classList.toggle("applied", applied);
+  themeToggle.innerHTML = `<span>${theme.name}</span>デザインを切り替え（${civicSystems.length}案）`;
   document.querySelector("#themes").innerHTML = civicSystems
     .map(
       (item) =>
-        `<a href="${destination(item.id, view)}" ${item.secondWave || item.exploration ? 'class="second-wave"' : ""} ${item === theme ? 'aria-current="page"' : ""}>
+        `<a href="${destination(item.id, view)}" ${item === theme ? 'aria-current="page"' : ""}>
       <img src="./${item.image ?? item.id + ".webp"}" alt="">${item.name}</a>`,
     )
     .join("");
@@ -393,9 +401,13 @@ document.addEventListener("click", (event) => {
       theme.id,
     );
   const navId = link.parentElement.id;
-  history.pushState(null, "", link.href);
+  if (practical.scenario) history.replaceState(null, "", link.href);
+  else history.pushState(null, "", link.href);
   navigation();
-  if (link.hasAttribute("data-resume")) {
+  if (navId === "themes" && themeToggle.offsetWidth) {
+    themeToggle.setAttribute("aria-expanded", "false");
+    themeToggle.focus();
+  } else if (link.hasAttribute("data-resume")) {
     practical.resume(screenRoot);
   } else if (link.hasAttribute("data-view")) {
     window.scrollTo(0, 0);
@@ -468,3 +480,14 @@ screenRoot.addEventListener("click", (event) => {
 });
 window.addEventListener("popstate", navigation);
 navigation();
+
+// 開いた記事・受付が長い一覧の下に隠れないよう、初めて表示したときだけ位置を合わせる。
+if (practical.scenario?.target) {
+  const target = screenRoot.querySelector(practical.scenario.target);
+  const observer = new ResizeObserver(() => {
+    if (!target.offsetWidth) return;
+    observer.disconnect();
+    window.scrollBy(0, target.getBoundingClientRect().top - 64);
+  });
+  observer.observe(target);
+}
