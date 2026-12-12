@@ -8,7 +8,7 @@ const explorationNotes = {
     apply:
       "会場と機器のどちらが必要かを並べ、選んだ方法の欄だけを検証します。費用や所要日数は比較していません。",
     office:
-      "担当・処理状態・開始時刻で、今のページの12件以内を並べ替えます。見出しには絞り込み全体の件数も示します。",
+      "担当・処理状態・開始時刻で、今のページの12件以内を並べ替えます。見出しの太字は今のページの件数、右は検索条件に合う全ページの件数です。",
     dashboard:
       "受付件数、未処理、完了率を同じ尺度で分野別に比べます。完了率の分母は各分野の受付件数です。",
   },
@@ -18,7 +18,7 @@ const explorationNotes = {
     apply:
       "分野ごとに入力を仮置きし、他の案でも今の1件を編集できます。確認は1件ずつで、再読み込みですべて消えます。",
     office:
-      "作業中に加えた案件は、ページを移っても反映前の選択を含めて呼び出せます。対象外なら検索と絞り込みを解除します。",
+      "作業中の案件は受付番号で切り替えます。矢印の先は未反映の選択です。検索対象外に移ると条件を解除します。",
     dashboard:
       "期間ごとに注目する分野を覚えます。他の案と共有するのは期間で、上の合計と下のグラフは常に全分野です。",
   },
@@ -126,9 +126,28 @@ function createAppliedStudies({
     const now = snapshot(names);
     if (!baseline)
       return '<p class="notice">初回の確認後に修正すると、ここに変更点が表示されます。</p>';
-    const keys = [...new Set([...Object.keys(baseline), ...Object.keys(now)])];
+    // 分野に続けて担当係、相談方法に続けて会場・機器の入れ替わりを示す。
+    const keys = [
+      "field",
+      "team",
+      "way",
+      "room",
+      "device",
+      "date",
+      "time",
+      "people",
+    ];
     const changed = keys.filter((k) => baseline[k] !== now[k]);
-    return `<div class="changes"><h3>前回の確認 → 現在　${changed.length}項目の変更</h3>${changed.map((k) => `<div class="changed"><span>${labels[k] || "担当係"}</span><span>${baseline[k] ?? "対象外"} → </span><strong>${now[k] ?? "対象外"}</strong></div>`).join("")}</div>`;
+    if (!changed.length)
+      return '<p class="notice">直近の確認から変更はありません。</p>';
+    return `<div class="changes"><h3>直近の確認 → 現在　${changed.length}項目の変更</h3>${changed
+      .map((k) => {
+        const linked =
+          k === "team" ||
+          (["room", "device"].includes(k) && changed.includes("way"));
+        return `<div class="changed"><span>${labels[k] || "担当係"}${linked ? "<small>連動</small>" : ""}</span><span>${baseline[k] ?? "対象外"}</span><span>→</span><strong>${now[k] ?? "対象外"}</strong></div>`;
+      })
+      .join("")}</div>`;
   }
   function application(id, names, checking, baseline, saved) {
     if (id === "traces") return differences(names, baseline);
@@ -144,11 +163,16 @@ function createAppliedStudies({
       function card(i, entry, index) {
         const active = entry === draft;
         const summary = entry
-          ? [options.way[entry.way], options.time[entry.time]]
+          ? [
+              options.way[entry.way],
+              options.date[entry.date]?.split("（")[0],
+              options.time[entry.time],
+            ]
               .filter(Boolean)
+              .map((value) => `<span>${value}</span>`)
               .join(" ")
           : "";
-        return `<button type="button" data-draft="${i}" ${index === undefined ? "" : `data-saved="${index}"`} aria-pressed="${active}">${fields[i].name}<small>${active ? "編集中" : entry ? "仮置き" : "新規"}</small>${summary ? `<small>${summary}</small>` : ""}</button>`;
+        return `<button type="button" data-draft="${i}" ${index === undefined ? "" : `data-saved="${index}"`} aria-pressed="${active}"><b>${fields[i].name}</b><small class="draft-state">${active ? "編集中" : entry ? "仮置き" : "新規"}</small>${summary ? `<small>${summary}</small>` : ""}</button>`;
       }
       const cards = fields.map((f, i) => {
         const key = String(i);
@@ -160,7 +184,7 @@ function createAppliedStudies({
           .join("");
         return current + others || card(i);
       });
-      return `<h2>分野別の下書き（模擬）</h2><div class="drafts">${cards.join("")}</div><p>分野を替えると、その下書きに切り替わります。他の案には編集中の1件を引き継ぎます。再読み込みで消えます。</p>`;
+      return `<h2>分野別の下書き（模擬）</h2><div class="drafts">${cards.join("")}</div><p>他の案に引き継ぐのは「編集中」の1件です。仮置きはここで再開できます。再読み込みですべて消えます。</p>`;
     }
     if (id === "watch") {
       const issues = names.filter((n) => error(n));
@@ -175,8 +199,13 @@ function createAppliedStudies({
       fields[c.field].team + "で方法を確認",
     ][c.status];
   }
-  function handoff(c) {
-    return `<div class="handover"><div><b>総合受付</b><p>${fields[c.field].name}　${c.way} ・ ${c.time}開始</p></div><div><b>担当　${fields[c.field].team}</b><p>${["受付確認後に相談内容を共有", "対応済み ・ 追加作業なし", c.way === "窓口" ? "相談室と開始時刻を確認" : "接続方法と開始時刻を確認"][c.status]}</p></div></div><small>申し送りの架空例です。通知・割当は行いません。</small>`;
+  function handoff(c, place) {
+    const field = fields[c.field];
+    if (c.status === 1)
+      return `<p class="closed-case"><b>${field.team} ・ ${place}</b>　対応済みのため、次の確認はありません。</p>`;
+    const task =
+      c.way === "窓口" ? "相談室と開始時刻を確認" : "接続方法と開始時刻を確認";
+    return `<div class="handover"><div><b>総合受付</b><p>${c.status === 0 ? "用件を確認して担当係へ" : field.name + " ・ " + c.time + "開始"}</p></div><div><b>${field.team} ・ ${place}</b><p>${c.status === 0 ? "受付確認後に内容を受け取る" : task}</p></div></div><small>反映済みの状態に基づく架空例です。通知・割当は行いません。</small>`;
   }
   function row(c, id, toggle, detail) {
     let extra = "";
@@ -184,11 +213,25 @@ function createAppliedStudies({
       extra = `<button class="keep" data-keep="${c.id}" aria-pressed="${working.has(c)}">${working.has(c) ? "作業中から外す" : "作業中に追加"}</button>`;
     if (id === "traces" && c.previousStatus !== undefined)
       extra = `<span class="revision">反映前　${statuses[c.previousStatus]} →</span>`;
-    if (id === "relay") extra = `<span class="duty">${nextRole(c)}</span>`;
-    return `<article class="record"><div class="record-line"><span class="code">${c.id}</span><span class="received">受付 ${c.date}</span><span class="matter"><b>${fields[c.field].name}</b><small>${fields[c.field].team}</small></span><span class="mode">${c.way} ・ ${c.time}</span>${extra}${statusBadge(c.status)}${toggle}</div>${detail}</article>`;
+    if (id === "relay")
+      extra = `<span class="duty${c.status === 1 ? " finished" : ""}">${nextRole(c)}</span>`;
+    const team =
+      id === "stand" && axes.office === 0
+        ? ""
+        : `<small>${fields[c.field].team}</small>`;
+    return `<article class="record"><div class="record-line"><span class="code">${c.id}</span><span class="received">受付 ${c.date}</span><span class="matter"><b>${fields[c.field].name}</b>${team}</span><span class="mode">${c.way} ・ ${c.time}</span>${extra}${statusBadge(c.status)}${toggle}</div>${detail}</article>`;
   }
   function shelf() {
-    return `<div class="shelf"><strong>作業中　${working.size}件</strong>${[...working].map((c) => `<button data-work="${c.id}" aria-pressed="${filter.selected === c.id}">${c.id} ・ ${statuses[c.status]}${c.pendingStatus !== undefined && c.pendingStatus !== c.status ? " → " + statuses[c.pendingStatus] + "（未反映）" : ""}</button>`).join("") || "案件を追加すると、ここから戻れます。"}${working.size ? "<small>検索対象外に移ると条件を解除します。</small>" : ""}</div>`;
+    if (!working.size)
+      return '<div class="shelf"><strong>作業中　0件</strong>案件を追加すると、ここから戻れます。</div>';
+    const tasks = [...working];
+    const tabs = tasks.map((c) => {
+      const pending =
+        c.pendingStatus !== undefined && c.pendingStatus !== c.status;
+      return `<button data-work="${c.id}" aria-pressed="${filter.selected === c.id}"><span>${c.id}</span> ${statuses[c.status]}${pending ? `<small>→ ${statuses[c.pendingStatus]}（未反映）</small>` : ""}</button>`;
+    });
+    const active = tasks.find((c) => c.id === filter.selected);
+    return `<div class="shelf"><strong>作業中　${working.size}件</strong>${active ? `<b>表示中　${active.id}</b>` : ""}<div class="work-tabs">${tabs.join("")}</div><small>検索対象外に移ると条件を解除します。</small></div>`;
   }
   function office(id, visible, rows, entries) {
     if (id === "casebook") return entries(visible);
@@ -199,7 +242,7 @@ function createAppliedStudies({
       );
     if (id === "relay")
       return (
-        '<p class="dispatch-note">次の担当は架空例です。詳細で申し送りを確認できます。</p>' +
+        '<p class="dispatch-note">次の担当と申し送りは架空例です。詳細で確認できます。</p>' +
         entries(visible)
       );
     const watch = id === "watch";
@@ -218,7 +261,9 @@ function createAppliedStudies({
     );
     if (watch) {
       const first = rows.findLast((c) => c.status === 0);
-      intro = `<div class="priority"><strong>${first ? "初動を確認するため、検索結果で最も古い未処理を優先" : "この条件では未処理はありません"}</strong>${first ? `<button data-work="${first.id}">${first.date}　${first.id} を開く</button>` : ""}</div><p>研究用の順序です。緊急度を示すものではありません。</p>`;
+      intro = first
+        ? `<div class="priority"><strong>初動の確認　最も古い未処理へ</strong><button data-work="${first.id}">${first.date}　${first.id} を開く</button></div><p>検索結果内での研究用の順序です。実際の緊急度は示しません。</p>`
+        : '<p class="notice">この条件では未処理はありません。</p>';
     }
     return (
       intro +
@@ -228,7 +273,10 @@ function createAppliedStudies({
           const total = rows.filter(match).length;
           if (!total) return "";
           const target = rows.find(match);
-          return `<section><h3>${label}<small>このページ ${items.length}件 ／ 全該当 ${total}件</small></h3>${items.length ? entries(items) : `<button class="secondary" data-work="${target.id}">該当する受付へ →</button>`}</section>`;
+          const counts = watch
+            ? `このページ ${items.length}件 ／ 全該当 ${total}件`
+            : `<b>このページ ${items.length}件</b>全ページ ${total}件`;
+          return `<section><h3>${label}<small>${counts}</small></h3>${items.length ? entries(items) : `<button class="secondary" data-work="${target.id}">該当する受付へ →</button>`}</section>`;
         })
         .join("")}</div>`
     );

@@ -415,10 +415,10 @@
 .watch .sets h3 small {
   font-size: 20px;
 }
-.watch .sets section:has(.status-2) {
+.watch .worklist .sets section:has(.status-2) {
   border: 2px solid var(--key);
 }
-.watch .sets section:has(.status-2) h3 {
+.watch .worklist .sets section:has(.status-2) h3 {
   background: var(--key);
   color: white;
   border: 0;

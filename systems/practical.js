@@ -653,8 +653,9 @@ const practical = (() => {
   function updateFeedback(form) {
     const guide = form.querySelector(".form-guide");
     if (guide) guide.innerHTML = formGuide(theme.id);
-    // 器の「要確認」と同時に、値が入っている欄に理由を表示する。
-    const updateErrors = validated || theme.id === "glass";
+    // 入力中の案内と同時に、値が入っている欄にも理由を表示する。
+    const updateErrors =
+      validated || theme.id === "glass" || theme.id === "watch";
     let count = 0;
     for (const step of form.querySelectorAll("fieldset")) {
       // 日時のラジオボタンは、同じ名前の選択肢全体を1項目として扱う。
@@ -708,10 +709,14 @@ const practical = (() => {
     const field = fields[c.field];
     const active = filter.selected === c.id;
     const toggle = `<button class="secondary" data-case="${c.id}" aria-expanded="${active}" aria-controls="case-${c.id}" aria-label="${c.id} の詳細を${active ? "閉じる" : "開く"}">${active ? "閉じる −" : "詳細 ＋"}</button>`;
+    const place = c.way === "窓口" ? services[c.field].room : "ビデオ相談";
+    const summary =
+      id === "relay"
+        ? studies.handoff(c, place)
+        : `<p><strong>${field.name}の相談</strong>　<span class="method">${c.way}・${c.time}開始</span></p>
+      <p>${field.team} ／ ${place}</p>`;
     const detail = `<div id="case-${c.id}" class="case-detail" ${active ? "" : "hidden"}>
-      <p><strong>${field.name}の相談</strong>　<span class="method">${c.way}・${c.time}開始</span></p>
-      <p>${field.team} ／ ${c.way === "窓口" ? services[c.field].room : "ビデオ相談"}</p>
-      ${id === "relay" ? studies.handoff(c) : ""}
+      ${summary}
       <label>状態を変更<select id="status-${c.id}">${statuses.map((label, i) => `<option value="${i}" ${i === (c.pendingStatus ?? c.status) ? "selected" : ""}>${label}</option>`).join("")}</select></label>
       <button class="primary" data-save="${c.id}">状態を反映</button>
     </div>`;
