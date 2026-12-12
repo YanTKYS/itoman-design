@@ -1,0 +1,1100 @@
+/* 個別研究から発展した5案の実用画面 */
+.study .form-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.study .form-blocks fieldset {
+  padding: var(--gap);
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.study #request legend {
+  padding-inline: 8px;
+  margin: 0;
+}
+.study .practical .filters {
+  margin-bottom: 16px;
+}
+.study .practical .filters button {
+  gap: 5px;
+}
+.study .paths a {
+  padding: 16px;
+}
+.study .paths a:hover {
+  background: var(--wash);
+}
+.study .paths {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 26px;
+}
+.study .portal-layout {
+  display: grid;
+  gap: 12px;
+}
+.study .post-title small {
+  padding-inline: 4px;
+}
+.study .results .case-detail {
+  border-radius: var(--radius);
+}
+.study .results .case-detail select {
+  width: auto;
+}
+.study .docket + .docket {
+  border-top: 1px solid var(--line);
+}
+.docket-line {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 0;
+}
+.docket-line .assignment {
+  flex: 1;
+}
+.docket-line .assignment strong {
+  margin-right: 16px;
+}
+.docket-line .secondary {
+  padding: 6px 12px;
+}
+.docket:has([aria-expanded="true"]) .docket-line {
+  background: var(--wash);
+}
+.date-stamp {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.key-note {
+  margin: 14px 0;
+  font-size: 15px;
+}
+
+/* ミーカガン。拡大しても入力や一覧が横に流れないようにする */
+.lens .practical {
+  --secondary: #984511;
+}
+.lens .portal-layout {
+  grid-template-columns: 1fr 1.85fr;
+  gap: var(--gap);
+}
+.lens .portal .paths {
+  grid-template-columns: 1fr;
+}
+.lens .paths a {
+  border-width: 2px;
+}
+.lens .practical :is(input, select) {
+  border: 2px solid var(--line);
+  font-size: 1em;
+  border-radius: 9px;
+}
+.lens .practical .post-title strong {
+  font-size: 1.12em;
+}
+.lens .post-content {
+  line-height: 1.9;
+}
+.lens #request fieldset {
+  border: 2px solid var(--line);
+}
+.lens #request legend {
+  background: var(--page);
+  border: 2px solid var(--line);
+  border-radius: 80px;
+  padding: 6px 20px;
+}
+.lens .metrics dd {
+  color: var(--key);
+}
+.lens .practical .metrics > div {
+  border: 2px solid var(--line);
+}
+.lens .practical .results table {
+  border: 2px solid var(--line);
+}
+.lens .practical .results table .secondary {
+  padding-inline: 8px;
+}
+.lens.large .practical.office {
+  font-size: inherit;
+}
+.lens.large :is(.portal-layout, .form-blocks, .graphs) {
+  grid-template-columns: 1fr;
+}
+.lens.large
+  .practical
+  :is(
+    .urgent,
+    .urgent strong,
+    .paths strong,
+    .paths small,
+    .post-title time,
+    .post-title small,
+    .invalid,
+    .pager,
+    .metrics dt,
+    .metrics small,
+    .legend,
+    .part strong,
+    .pair span,
+    .plot,
+    .comparison tbody th,
+    .comparison td::before,
+    .results .case-detail,
+    .results .code,
+    .categories button,
+    .filters button,
+    .case-detail select,
+    .search-case button
+  ) {
+  font-size: 1em;
+}
+.lens.large .practical .paths a {
+  padding: 12px;
+}
+.lens.large .post-title {
+  flex-wrap: wrap;
+}
+.lens.large .post-title strong {
+  order: 4;
+  width: 100%;
+}
+.lens.large .practical .results tbody tr:first-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr auto;
+  gap: 4px 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 14px;
+}
+.lens.large .results :is(table, tbody, .extra, .extra td) {
+  display: block;
+}
+.lens.large .results thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lens.large .results tbody :is(td, th) {
+  padding: 0;
+  border: 0;
+  font-size: 1em;
+}
+.lens.large .results .office {
+  grid-area: 2/3;
+}
+.lens.large .results .subject {
+  font-weight: 700;
+}
+.lens.large .results tbody td:nth-child(5) {
+  grid-area: 2/1/3/3;
+}
+.lens.large .results tbody td:last-child {
+  grid-area: 1/4/3/5;
+}
+.lens.large .report .legend {
+  flex-wrap: wrap;
+}
+.lens.contrast .practical {
+  --secondary: repeating-linear-gradient(135deg, #111 0 4px, #fff 4px 7px);
+}
+.lens.contrast .practical .track i {
+  background: #000;
+}
+.lens.contrast .practical .pair > div + div,
+.lens.contrast .legend span + span::before {
+  background: var(--secondary);
+  box-shadow: inset 0 0 0 1px #000;
+}
+.lens.contrast .practical :is(.urgent, .urgent strong) {
+  background: #000;
+  color: white;
+}
+.lens.contrast .practical .urgent strong {
+  border: 2px solid white;
+}
+
+/* ガジュマル。分野の下に担当・条件・内訳を置く */
+.tree .practical {
+  --secondary: #aa541d;
+}
+.tree .bough {
+  margin-top: 20px;
+}
+.tree .bough > :is(h2, h3),
+.tree #request legend {
+  background: var(--key);
+  color: white;
+  padding: 8px 16px;
+  width: fit-content;
+  border-radius: 16px 16px 16px 0;
+  margin-bottom: 0;
+}
+.tree .twigs {
+  position: relative;
+  border-left: 3px solid #85694d;
+  padding: 14px 0 0 24px;
+}
+.tree .twigs > * {
+  position: relative;
+}
+.tree .twigs > *::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  left: -24px;
+  border-top: 2px solid #85694d;
+}
+.tree .portal .twigs {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--gap);
+  align-items: center;
+}
+.tree .portal .paths {
+  display: block;
+  margin: 0;
+}
+.tree .portal .posts {
+  margin: 0;
+}
+.tree .portal .posts::before {
+  width: var(--gap);
+  left: calc(-1 * var(--gap));
+}
+.tree .portal article {
+  background: var(--surface);
+  padding-inline: 14px;
+}
+.tree .portal .post-title {
+  padding-block: 10px;
+}
+.tree .portal .post-title small {
+  display: none;
+}
+.tree #assigned {
+  color: var(--key);
+  background: var(--wash);
+  padding: 10px 15px;
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.tree .twigs > .twigs {
+  margin-left: 8px;
+}
+.tree .twigs > .twigs::before {
+  display: none;
+}
+.tree .office .docket,
+.tree .share {
+  background: white;
+  border-radius: 4px 16px 16px 4px;
+  padding: 0 14px;
+  margin-bottom: 6px;
+}
+.tree .office .docket + .docket {
+  border-top: 0;
+}
+.tree .office .docket-line {
+  padding-block: 5px;
+}
+.tree .share {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px;
+}
+.tree .share strong {
+  min-width: 15em;
+}
+.tree .share i {
+  background: var(--key);
+}
+.tree .pair > div {
+  border-radius: 8px 8px 0 0;
+}
+
+/* 菊畑の灯り。絞り込んでも分野・時間の見出しを残す */
+.light .practical {
+  --secondary: #aca8ff;
+  color-scheme: dark;
+}
+.light .practical .categories [aria-pressed="true"] {
+  color: #171931;
+}
+.light .practical .invalid {
+  color: #ffb6c0;
+}
+.light #request [aria-invalid="true"] {
+  background: #481d38;
+  border-color: #ffafbe;
+}
+.light .practical .lights:has([aria-invalid="true"]) label {
+  border-color: #ffafbe;
+}
+.light .practical :is(select, input) {
+  border-color: #a3a6c1;
+}
+.light .practical input::placeholder {
+  color: #bdc0d8;
+}
+.light .practical :is(select, input):focus-visible {
+  outline-color: var(--key);
+}
+.light .practical .filters button:focus-visible {
+  outline-color: var(--key);
+}
+.light .practical .paths svg {
+  color: var(--key);
+}
+.light .news-grid,
+.case-matrix > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.light .news-grid {
+  margin-top: 16px;
+  row-gap: 0;
+}
+@media (min-width: 761px) {
+  .light .news-grid section {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+.light .news-grid h3 {
+  font-size: 17px;
+  text-align: center;
+}
+.news-cell {
+  background: var(--surface);
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin-top: 10px;
+  min-height: 121px;
+}
+.news-cell > small {
+  display: block;
+  color: #c8c6fa;
+}
+.news-cell .post-title {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  padding: 6px 0;
+}
+.news-cell .post-title strong {
+  grid-column: 1/-1;
+  grid-row: 2;
+}
+.news-cell .post-title :is(time, b) {
+  color: var(--key);
+}
+.news-cell .post-title small {
+  display: none;
+}
+.news-cell .post-content {
+  padding: 8px 0;
+  line-height: 1.8;
+}
+.light .practical .form-blocks {
+  grid-template-columns: 1fr 1.4fr;
+}
+.light #request legend {
+  background: var(--page);
+  color: var(--key);
+}
+.light #request .lights label {
+  margin: 0;
+  min-height: 54px;
+  background-color: var(--page);
+}
+.light #request .lights label:has(:checked) {
+  background: #423857;
+}
+.light #request .lit-choice {
+  margin: 12px 0;
+}
+.light .case-matrix {
+  margin-top: 18px;
+}
+.case-matrix h3 {
+  font-size: 17px;
+  padding-bottom: 8px;
+}
+.case-cell {
+  border-radius: 10px;
+  background: #101226;
+  padding: 8px;
+}
+.case-cell h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--key);
+  font-size: 17px;
+  margin: 0 6px 6px;
+}
+.case-cell h4 small {
+  color: #deddf5;
+  font-weight: 500;
+}
+.case-ticket {
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 10px;
+}
+.case-ticket + .case-ticket {
+  margin-top: 8px;
+}
+.case-ticket:has([aria-expanded="true"]) {
+  border-color: var(--key);
+}
+.ticket-head,
+.ticket-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.ticket-foot {
+  font-size: 14px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.ticket-foot .secondary {
+  padding: 5px 10px;
+}
+.light .case-ticket .case-detail {
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 15px;
+}
+.light .case-ticket .case-detail label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-right: 0;
+}
+.light .case-ticket .case-detail button {
+  width: 100%;
+}
+.light .metrics dd {
+  color: var(--key);
+}
+.light .heat {
+  margin-top: 26px;
+}
+.light .heat h2 {
+  margin-bottom: 4px;
+}
+.light .heat p {
+  font-size: 14px;
+}
+.light .heat > div {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(var(--months), 1fr);
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+}
+.light .heat strong {
+  text-align: center;
+}
+.light .heat span {
+  padding: 10px 0;
+  text-align: center;
+  color: #14142c;
+  font-weight: bold;
+  border-radius: 6px;
+  background: color-mix(in srgb, #ffdf79 calc(var(--heat) * 100%), #9995cc);
+}
+.light .track i {
+  background: #87bfff;
+}
+.light .status-1 + .track i {
+  background: #6cdeb1;
+}
+.light .status-2 + .track i {
+  background: #ffaf74;
+}
+
+/* 祈りの丘。読んでから判断する箇所は行長を抑える */
+.peace .practical {
+  --secondary: #b2602c;
+}
+#screen.peace .practical.office .banner img {
+  height: 100%;
+}
+.peace .practical.office .banner > div {
+  margin-block: 16px;
+}
+.peace .portal-layout,
+.peace #request {
+  max-width: 760px;
+  margin: auto;
+}
+.peace .portal-layout {
+  gap: 32px;
+}
+.peace .practical .paths {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.peace .paths a {
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+}
+.peace .post-title {
+  padding-block: 21px;
+}
+.peace .post-title strong,
+.peace .post-content p,
+.peace .explain {
+  font: 18px/2 var(--serif);
+  text-wrap: pretty;
+}
+.peace .post-title strong {
+  font-weight: 700;
+}
+.peace .post-content {
+  padding: 0 6% 22px;
+  max-width: 44em;
+}
+.peace .form-blocks {
+  grid-template-columns: 1fr;
+  gap: 38px;
+}
+.peace .form-blocks fieldset {
+  background: none;
+  padding: 0;
+  border: 0;
+}
+.peace #request legend {
+  padding: 0 0 8px;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+}
+.peace .explain {
+  padding: 14px 0;
+}
+.peace .policy h3 {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 22px;
+  background: var(--wash);
+  padding: 12px;
+  font-size: 17px;
+}
+.peace .policy .docket-line {
+  padding: 6px 12px;
+}
+.peace .report .explain {
+  max-width: 38em;
+  margin: 14px auto;
+}
+.peace .metrics {
+  gap: 0;
+  border-block: 2px solid;
+}
+.peace .metrics > div {
+  background: none;
+  border: 0;
+}
+.peace .graphs > section {
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+}
+.peace .practical .case-detail {
+  line-height: 1.9;
+}
+
+/* 潮の輪郭。受付日と集計月は同じ方向に線を引く */
+.tide .practical {
+  --secondary: #a14a29;
+}
+.tide .portal-layout {
+  grid-template-columns: 1.85fr 1fr;
+  gap: var(--space);
+}
+.tide .portal .paths {
+  grid-template-columns: 1fr;
+}
+.tide .posts,
+.tide .month-log,
+.tide .form-blocks {
+  border-left: 3px solid var(--key);
+  padding-left: 24px;
+  margin-left: 9px;
+}
+.tide .posts article,
+.tide .docket,
+.tide .form-blocks fieldset,
+.tide .month-log h3 {
+  position: relative;
+}
+.tide .posts article::before,
+.tide .docket::before,
+.tide .form-blocks fieldset::before,
+.tide .month-log h3::before {
+  position: absolute;
+  content: "";
+  top: 24px;
+  left: -35px;
+  width: 15px;
+  height: 15px;
+  background: #edb87d;
+  border-radius: 50%;
+  border: 2px solid var(--key);
+}
+.tide .post-title time {
+  font-weight: bold;
+  color: var(--key);
+}
+.tide .form-blocks {
+  max-width: 900px;
+  margin: auto;
+  grid-template-columns: 1fr;
+}
+.tide .form-blocks fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 22px;
+}
+.tide .form-blocks .form-row {
+  margin: 0;
+}
+.tide #request legend {
+  background: var(--key);
+  color: white;
+  border-radius: 24px;
+  font-size: 18px;
+  padding: 6px 18px;
+}
+.tide .month-log {
+  padding-bottom: 20px;
+}
+.tide .month-log h3 {
+  padding-block: 8px;
+  color: var(--key);
+  font-size: 22px;
+}
+.tide .month-log h3::before {
+  top: 14px;
+}
+.tide .docket {
+  background: white;
+}
+.tide .docket::before {
+  background: var(--page);
+  height: 8px;
+  width: 8px;
+  left: -31px;
+  top: 28px;
+}
+.tide .docket-line {
+  padding: 8px 14px;
+}
+.tide .date-stamp {
+  font:
+    700 19px ui-monospace,
+    monospace;
+}
+.tide .date-stamp small {
+  display: block;
+  font: 13px system-ui;
+}
+.tide .metrics > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+}
+.tide .metrics dd {
+  font-size: 27px;
+}
+.tide .trend .plot,
+.lens .trend .plot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 16px;
+  gap: 8px;
+}
+.tide .plot .column,
+.lens .plot .column {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 14px;
+}
+.tide .plot .column {
+  border-left: 2px solid var(--key);
+  padding-left: 16px;
+  position: relative;
+}
+.tide .plot .column::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  position: absolute;
+  left: -9px;
+  border: 2px solid var(--key);
+  background: #edb87d;
+  border-radius: 50%;
+}
+.tide .trend .plot {
+  gap: 0;
+  margin-left: 9px;
+}
+:is(.tide, .lens) .plot .pair {
+  display: block;
+  height: auto;
+  flex: 1;
+  border: 0;
+  text-align: left;
+  padding-right: 2.5em;
+  margin: 0;
+}
+:is(.tide, .lens) .pair > div {
+  width: var(--measure);
+  max-width: none;
+  height: 12px;
+  margin: 7px 0;
+}
+:is(.tide, .lens) .pair span {
+  left: calc(100% + 6px);
+  bottom: 50%;
+  transform: translateY(50%);
+}
+.lens.large .pair > div {
+  height: 17px;
+  margin: 10px 0;
+}
+.tide .pair > div {
+  border-radius: 0 8px 8px 0;
+}
+
+@media (max-width: 1000px) {
+  .lens .portal-layout,
+  .tide .portal-layout,
+  .light .practical .form-blocks,
+  .tree .portal .twigs {
+    grid-template-columns: 1fr;
+  }
+  .lens .portal .paths,
+  .tide .portal .paths {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lens.large .portal .paths {
+    grid-template-columns: 1fr;
+  }
+  .tree .portal .posts::before {
+    width: 24px;
+    left: -24px;
+  }
+  .study .paths a {
+    padding: 12px 10px;
+    gap: 7px;
+  }
+  .docket-line {
+    gap: 10px;
+  }
+  .docket-line .assignment strong {
+    display: block;
+  }
+  .ticket-head {
+    flex-wrap: wrap;
+  }
+  .ticket-foot .secondary {
+    width: 100%;
+  }
+  .light .case-ticket .case-detail {
+    padding: 8px;
+    border-left: none;
+  }
+}
+@media (max-width: 760px) {
+  .study .form-blocks,
+  .study .portal .paths {
+    grid-template-columns: 1fr;
+  }
+  .study .practical .results .case-detail select {
+    width: 100%;
+  }
+  .study .practical .post-title small {
+    min-width: auto;
+  }
+  .study .practical .post-title {
+    gap: 6px 10px;
+  }
+  .study .practical .filters button {
+    gap: 3px;
+  }
+  .study .practical .paths a {
+    padding: 12px 14px;
+  }
+  .study .practical .form-blocks fieldset {
+    padding: 14px;
+  }
+  .study .form-blocks {
+    gap: 18px;
+  }
+  .docket-line {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 6px;
+  }
+  .docket-line .assignment {
+    grid-area: 2/1/3/3;
+    font-size: 14px;
+  }
+  .docket-line .secondary {
+    grid-area: 2/3;
+    padding-inline: 6px;
+  }
+  .docket-line .code {
+    font-size: 14px;
+  }
+  .docket-line .badge {
+    justify-self: end;
+    font-size: 13px;
+  }
+  .peace .docket-line .secondary {
+    grid-area: 1/3/3/4;
+  }
+  .peace .policy .docket-line {
+    padding-inline: 0;
+  }
+  .peace .policy h3 {
+    font-size: 16px;
+  }
+  .peace .post-title strong,
+  .peace .post-content p,
+  .peace .explain {
+    font-size: 16px;
+  }
+  .peace .practical .form-blocks fieldset {
+    padding: 0;
+  }
+  .tree .share {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .tree .share strong {
+    width: 100%;
+    min-width: 0;
+  }
+  .tree .twigs {
+    padding-left: 14px;
+  }
+  .tree .twigs > *::before,
+  .tree .portal .posts::before {
+    width: 14px;
+    left: -14px;
+  }
+  .tree .office .docket {
+    padding-inline: 6px;
+  }
+  .tree .office .assignment {
+    grid-column: 1/3;
+  }
+  .tree .bough h3 {
+    font-size: 16px;
+  }
+  .tree .bough h3 small {
+    display: block;
+  }
+  .tide .month-log,
+  .tide .form-blocks,
+  .tide .posts {
+    padding-left: 16px;
+  }
+  .tide .posts article::before,
+  .tide .form-blocks fieldset::before,
+  .tide .month-log h3::before {
+    left: -27px;
+  }
+  .tide .docket::before {
+    left: -23px;
+  }
+  .tide .docket-line {
+    padding: 10px 6px;
+  }
+  .tide .date-stamp {
+    font-size: 16px;
+  }
+  .tide .date-stamp small {
+    font-size: 12px;
+  }
+  .tide .form-blocks fieldset {
+    grid-template-columns: 1fr;
+  }
+  .tide .form-blocks {
+    margin-left: 9px;
+  }
+  .tide .practical .metrics > div {
+    display: block;
+  }
+  .light .news-grid {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+  .light .news-grid h3 {
+    text-align: left;
+  }
+  .light .news-cell {
+    min-height: auto;
+  }
+  .light .heat > div {
+    font-size: 13px;
+    gap: 3px;
+    grid-template-columns: 4.2em repeat(var(--months), 1fr);
+  }
+  .light .case-matrix > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .light .case-cell {
+    display: grid;
+    grid-template-columns: 6em 1fr;
+    align-items: start;
+    gap: 6px;
+  }
+  .case-cell h4 {
+    display: block;
+    margin: 6px 0;
+  }
+  .case-cell h4 small {
+    display: block;
+  }
+  .case-cell .unlit {
+    min-height: 40px;
+  }
+  .case-ticket {
+    grid-column: 2;
+    padding: 8px;
+  }
+  .case-ticket + .case-ticket {
+    margin: 0;
+  }
+  .ticket-foot .secondary {
+    width: auto;
+  }
+  .light .case-cell:has([aria-expanded="true"]) {
+    grid-template-columns: 1fr;
+  }
+  .light .case-cell:has([aria-expanded="true"]) h4 small {
+    display: inline;
+    margin-left: 10px;
+  }
+  .light .case-cell:has([aria-expanded="true"]) .case-ticket {
+    grid-column: 1;
+  }
+  .lens.large .practical .results tbody tr:first-child {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding: 12px 4px;
+  }
+  .lens.large .practical .results tbody tr:first-child > * {
+    grid-area: auto;
+    font-size: 1em;
+  }
+  .lens.large .practical .results tbody tr:first-child :is(.subject, .office) {
+    grid-column: 1/-1;
+  }
+  .lens.large .results tbody tr:first-child td:nth-child(5) {
+    justify-self: start;
+  }
+  .lens.large .practical .results .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lens.large .practical .results .filters button {
+    flex-direction: column;
+    padding: 6px;
+  }
+  .lens.large .comparison tbody tr,
+  .lens.large .comparison tbody tr:first-child {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .lens.large .comparison td::before {
+    font-size: 16px;
+  }
+  .lens.large .practical .metrics > div {
+    padding: 10px;
+  }
+  .lens.large .practical .categories button {
+    padding: 8px;
+    font-size: 17px;
+  }
+  .lens.large .practical .pager {
+    gap: 6px;
+    font-size: 17px;
+  }
+  .lens.large .practical .pager button {
+    padding: 8px;
+  }
+  .lens.large .practical .urgent {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .light .case-cell {
+    grid-template-columns: 4.2em minmax(0, 1fr);
+    font-size: 14px;
+  }
+  .light .case-cell h4 {
+    font-size: 15px;
+  }
+  .light .case-cell h4 small {
+    font-size: 12px;
+  }
+  .light .ticket-foot .secondary {
+    width: 100%;
+  }
+  .light .ticket-head .badge {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .light .ticket-head .code {
+    font-size: 13px;
+  }
+  .tree .twigs > .twigs {
+    margin-left: 0;
+  }
+  .tree .practical .form-blocks fieldset {
+    padding-inline: 10px;
+  }
+  .light #request .lights {
+    grid-template-columns: 6em repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    font-size: 14px;
+  }
+  .light #request .axis {
+    font-size: 13px;
+  }
+  .lens.large .practical .part {
+    gap: 6px;
+  }
+  .lens.large .practical .part .badge {
+    width: auto;
+  }
+}

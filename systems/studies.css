@@ -1,50 +1,38 @@
-/* 実用画面の比較は既存3案、初期試作は8案。 */
-#stage small {
-  align-self: center;
-  color: #465e54;
-}
 #notes .original {
   display: block;
   width: fit-content;
   margin-bottom: 12px;
   font-weight: bold;
 }
-#themes:has(a:nth-child(4)) {
+#themes {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   width: 100%;
 }
-#themes:has(a:nth-child(4)) a {
+#themes a {
   justify-content: center;
   padding: 5px;
   gap: 6px;
 }
-.compare:has(#themes a:nth-child(4)) {
+.compare {
   justify-content: center;
   gap: 12px;
 }
-.compare:has(#themes a:nth-child(4)) #views a {
+.compare #views a {
   justify-content: center;
 }
 @media (max-width: 1150px) {
-  #themes:has(a:nth-child(4)) {
+  #themes {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 @media (max-width: 610px) {
-  #themes:has(a:nth-child(4)) a {
+  #themes a {
     padding: 3px;
     font-size: clamp(12px, 3.4vw, 14px);
   }
-  #themes:has(a:nth-child(4)) img {
+  #themes img {
     display: none;
-  }
-  #stage:has(small) {
-    gap: 10px;
-    justify-content: space-between;
-  }
-  #stage small {
-    font-size: 12px;
   }
 }
 
