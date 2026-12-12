@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="./second-applied.css" />
     <link rel="stylesheet" href="./explorations.css" />
     <link rel="stylesheet" href="./explorations-applied.css" />
+    <link rel="stylesheet" href="./navigation.css" />
+    <script src="./scenarios.js" defer></script>
     <script src="./explorations-applied.js" defer></script>
     <script src="./practical.js" defer></script>
     <script src="./catalog.js" defer></script>
@@ -33,6 +35,12 @@
     <main class="wrap">
       <nav id="stage" aria-label="比較する研究"></nav>
       <div class="compare">
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-expanded="false"
+          aria-controls="themes"
+        ></button>
         <nav id="themes" aria-label="デザインシステムの切り替え"></nav>
         <nav id="views" aria-label="表示する画面"></nav>
       </div>
