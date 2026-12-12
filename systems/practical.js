@@ -523,12 +523,12 @@ const practical = (() => {
     const names = formGroups(id).flatMap(([, items]) => items);
     if (id === "alley") {
       const next = names.find((name) => error(name));
-      return `<h2>申請の道しるべ</h2><p>同じページ内で再開できます（模擬）。再読み込みで消えます。</p>
+      return `<h2>申請の道しるべ</h2><p>項目を押すと入力欄に移動します。再読み込みで入力は消えます。</p>
         <nav aria-label="入力欄に移動">${names
           .map(
             (name, i) => `<button type="button" data-return-field="${name}">
         <span class="marker" ${name === next ? 'aria-current="step"' : ""}>${i + 1}</span>
-        <span>${labels[name]}<small>${displayValue(name)}${name === next ? " ・ 次の項目" : ""}</small></span></button>`,
+        <span>${labels[name]}<small>${name === next ? (draft[name] ? "ここを修正" : "ここから入力") : displayValue(name)}</small></span></button>`,
           )
           .join("")}</nav>`;
     }
@@ -543,11 +543,11 @@ const practical = (() => {
     if (id === "market") {
       return `<div class="reference">${
         sourcePost
-          ? `<h2>参照した案内　<small>${fields[sourcePost[1]].name}</small></h2>
+          ? `<h2>参照した案内 <small>${fields[sourcePost[1]].name}</small></h2>
       <strong>${sourcePost[0]}　${sourcePost[2]}</strong><p>${sourcePost[3]}</p>`
           : "参照した案内はありません。"
       }
-      <p class="current-field">申請分野　<strong>${displayValue("field")}</strong>${sourcePost && draft.field && Number(draft.field) !== sourcePost[1] ? "（参照元とは別の分野）" : ""}</p></div>`;
+      <p class="current-field">現在の申請分野 <strong>${displayValue("field")}</strong>${sourcePost && draft.field && Number(draft.field) !== sourcePost[1] ? "<small>案内とは別の分野を選択中</small>" : ""}</p></div>`;
     }
     if (id === "glass") {
       const missing = names.filter((n) => !draft[n]).length;
@@ -556,8 +556,8 @@ const practical = (() => {
         secondStudies.meter(
           names.length - missing - invalid,
           names.length,
-          "入力済み / 必須",
-          `未入力 ${missing}件　要確認 ${invalid}件`,
+          "入力済み / 表示中の必須項目",
+          `未入力 ${missing}件　<span class="${invalid ? "needs-check" : ""}">要確認 ${invalid}件</span>`,
         ) + (checking ? "" : recap(id))
       );
     }
@@ -601,19 +601,26 @@ const practical = (() => {
   function updateFeedback(form) {
     const guide = form.querySelector(".form-guide");
     if (guide) guide.innerHTML = formGuide(theme.id);
+    // 器の「要確認」と同時に、値が入っている欄に理由を表示する。
+    const updateErrors = validated || theme.id === "glass";
     let count = 0;
     for (const step of form.querySelectorAll("fieldset")) {
       // 日時のラジオボタンは、同じ名前の選択肢全体を1項目として扱う。
       const issues = new Map();
       for (const item of step.elements) {
         if (!issues.has(item.name)) issues.set(item.name, error(item.name));
-        if (validated)
-          item.setAttribute("aria-invalid", Boolean(issues.get(item.name)));
+        if (updateErrors)
+          item.setAttribute(
+            "aria-invalid",
+            Boolean((validated || draft[item.name]) && issues.get(item.name)),
+          );
       }
       let remaining = 0;
       for (const [name, issue] of issues) {
         if (issue) remaining++;
-        if (validated) form.querySelector("#err-" + name).textContent = issue;
+        if (updateErrors)
+          form.querySelector("#err-" + name).textContent =
+            validated || draft[name] ? issue : "";
       }
       count += remaining;
       const status = step.querySelector(".step-status");
@@ -656,16 +663,21 @@ const practical = (() => {
       <button class="primary" data-save="${c.id}">状態を反映</button>
     </div>`;
     if (secondStudy) {
-      const label = `<strong class="code">${c.id}</strong><span class="received">受付 ${c.date}</span>`;
+      const number = `<strong class="code">${c.id}</strong>`;
+      const label = `${id === "auction" ? `<span class="case-id">受付番号 ${number}</span>` : number}<span class="received">受付 ${c.date}</span>`;
       const topic = `<strong>${field.name}</strong><small>${field.team}</small>`;
       const method = `<span class="method">${c.way}</span>`;
       const when = `<span class="slot-time">相談 ${c.time}</span>`;
       const actions = statusBadge(c.status) + toggle;
       let body;
-      if (id === "knot")
-        body = `${label}<button class="match" data-pair="field" data-value="${c.field}" aria-pressed="${relation?.key === "field" && relation.value === String(c.field)}">${topic}</button>
-         <span class="joint" aria-hidden="true"></span><button class="match" data-pair="time" data-value="${c.time}" aria-pressed="${relation?.key === "time" && relation.value === c.time}">${when}</button>${method}${actions}`;
-      else if (id === "market") body = `${label}${method}${when}${actions}`;
+      if (id === "knot") {
+        const match = (key, content) => {
+          const active =
+            relation?.key === key && relation.value === String(c[key]);
+          return `<button class="match" data-pair="${key}" data-value="${c[key]}" aria-pressed="${active}"><span>${content}</span>${active ? '<span class="unpair">解除</span>' : ""}</button>`;
+        };
+        body = `${label}${match("field", topic)}<span class="joint" aria-hidden="true"></span>${match("time", when)}${method}${actions}`;
+      } else if (id === "market") body = `${label}${method}${when}${actions}`;
       else if (id === "glass")
         body = `<div class="case-head">${label}${statusBadge(c.status)}</div><div class="case-topic">${topic}</div><div class="case-foot">${method}${when}${toggle}</div>`;
       else
@@ -722,8 +734,8 @@ const practical = (() => {
         .map((f, i) => {
           const group = visible.filter((c) => c.field === i);
           return group.length
-            ? `<section class="market-group stall-${i}"><aside><h3>${f.name}　${group.length}件</h3><p>${f.team} ・ このページ</p>
-        <strong>分野の関連案内</strong>${relatedPosts(i, true)}</aside><div>${entries(group)}</div></section>`
+            ? `<section class="market-group stall-${i}"><aside><h3>${f.name} <small>このページ ${group.length}件</small></h3>
+        <p>${f.team} ｜ 関連案内</p>${relatedPosts(i, true)}</aside><div>${entries(group)}</div></section>`
             : "";
         })
         .join("");
@@ -790,8 +802,14 @@ const practical = (() => {
   }
 
   function officeSummary(id, rows) {
-    if (id === "alley")
-      return `<div class="recent"><strong>最近開いた案件</strong>${recentCases.map((c) => `<button data-revisit="${c.id}">↶ ${c.id}</button>`).join("") || "直近3件の検索条件と案件に戻れます（模擬）。"}</div>`;
+    if (id === "alley") {
+      const links = recentCases.map((c) => {
+        const conditions = document.createElement("span");
+        conditions.textContent = `${c.query.trim() || "検索なし"} ・ ${statuses[c.status] || "すべて"}`;
+        return `<button data-revisit="${c.id}"><b>↶ ${c.id}</b>${conditions.outerHTML}</button>`;
+      });
+      return `<div class="recent"><strong>最近開いた案件</strong>${links.join("") || "直近3件の検索条件と案件に戻れます（模擬）。"}</div>`;
+    }
     if (id === "glass")
       return secondStudies.meter(
         rows.length,
@@ -809,8 +827,9 @@ const practical = (() => {
         .map((time, j) => {
           const code = secondStudies.code(i, j);
           const group = rows.filter((c) => caseCode(c) === code);
+          if (!report)
+            return `<button data-code="${code}"><b>${code}</b> <span>${time}</span> ${group.length}件</button>`;
           const key = `<b>${code}</b>　${time}　${group.length}件`;
-          if (!report) return `<button data-code="${code}">${key}</button>`;
           return `<details><summary>${key}（完了 ${group.filter((c) => c.status === 1).length}件）</summary>
           ${group.map((c) => `<p><strong>${c.id}</strong>　${c.date}${statusBadge(c.status)}</p>`).join("")}</details>`;
         })
