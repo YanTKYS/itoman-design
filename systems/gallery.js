@@ -12,6 +12,7 @@ function mountGallery(root) {
     role: "役割・引き継ぎ",
   };
   const chosen = new Set();
+  const initialOnly = civicSystems.filter((s) => s.practical === false).length;
   const designs = () =>
     [...chosen].map((id) => civicSystems.find((s) => s.id === id));
   const normalize = (text) =>
@@ -35,6 +36,11 @@ function mountGallery(root) {
   );
   function card(s, i) {
     const url = `./systems/?theme=${s.id}`;
+    // 実用画面のない初期試作は、比較・適性・実用画面への導線を出さない。
+    const initial = s.practical === false;
+    const pending = [initial && "実用画面は未実装", s.skill === false && "Skill 未配布"]
+      .filter(Boolean)
+      .join("・");
     return `<article class="study-card">
       <a class="system-link" href="${url}">
         <div class="plate"><img alt="" src="./systems/${s.image ?? s.id + ".webp"}"><span>${String(i + 1).padStart(2, "0")}</span></div>
@@ -44,17 +50,22 @@ function mountGallery(root) {
         </div>
       </a>
       <dl><div><dt>用途</dt><dd>${s.use}</dd></div><div><dt>制約</dt><dd>${s.limit}</dd></div></dl>
-      <button type="button" class="fit-link" data-fit="${s.id}" aria-label="${s.name}の4画面の適性を見る">4画面の適性を見る ↑</button>
+      ${
+        initial
+          ? `<p class="initial-tag"><b>初期試作のみ</b>${pending}</p>
+      <div class="card-tools"><a href="${url}&view=guide" aria-label="${s.name}の設計と部品">設計と部品 →</a></div>`
+          : `<button type="button" class="fit-link" data-fit="${s.id}" aria-label="${s.name}の4画面の適性を見る">4画面の適性を見る ↑</button>
       <div class="card-tools">
         <button type="button" data-pick="${s.id}" aria-label="${s.name}を比較に追加" aria-pressed="false">比較に追加</button>
         <a href="${url}&view=portal" aria-label="${s.name}の実用画面">実用画面 →</a>
-      </div>
+      </div>`
+      }
     </article>`;
   }
   root.innerHTML = `
     <div class="sectionhead"><div><p class="eyebrow">CIVIC DESIGN SYSTEMS</p>
     <h2 id="systems-title">統一デザインシステム</h2></div><span>全 ${civicSystems.length} 案</span></div>
-    <p>図版から初期試作へ。2案を選ぶと、同じ場面で実用画面を操作できます。</p>
+    <p>図版から初期試作へ。2案を選ぶと、同じ場面で実用画面を操作できます。${initialOnly ? `「初期試作のみ」の${initialOnly}案は実用画面と Skill がなく、比較の対象外です。` : ""}</p>
     <p class="research-note">用途と制約は個人研究での設計上の見立てです。利用者調査は行っていません。</p>
     <div class="finder" role="search" aria-label="統一デザインシステムを探す">
       <div class="search-line">

@@ -29,17 +29,26 @@ class FrontmatterLoader(yaml.SafeLoader):
 
 
 def catalog_names():
+    """配布済みの案（id → 名称）と、skill: false で未配布と明示した案の id を返す。"""
     # 静的な配列だけを読み、検証対象の JavaScript を実行しない。
     source = (ROOT / "systems/catalog.js").read_text(encoding="utf-8")
     array = source.partition("const civicSystems =")[2].strip().removesuffix(";")
     designs = json5.loads(array, allow_duplicate_keys=False)
     names = {}
+    pending = set()
     for design in designs:
         key = design["id"]
-        if key in names:
+        if key in names or key in pending:
             raise ValueError(f"catalog.js の id が重複: {key}")
-        names[key] = design["name"]
-    return names
+        # 既定は配布済み。未配布は明示した場合だけ認め、値の誤記は通さない。
+        released = design.get("skill", True)
+        if not isinstance(released, bool):
+            raise ValueError(f"catalog.js の skill は true か false で指定してください: {key}")
+        if released:
+            names[key] = design["name"]
+        else:
+            pending.add(key)
+    return names, pending
 
 
 def readme_skills():
@@ -118,7 +127,7 @@ def check_skill(folder, license_bytes):
 
 
 def validate():
-    catalog = catalog_names()
+    catalog, pending = catalog_names()
     listed = readme_skills()
     license_bytes = (ROOT / "LICENSE").read_bytes()
     folders = sorted((ROOT / "skills").iterdir())
@@ -140,6 +149,8 @@ def validate():
                 key, version = check_skill(folder, license_bytes)
             except (yaml.YAMLError, ValueError) as error:
                 raise ValueError(f"{src.name}: {error}") from error
+        if key in pending:
+            raise ValueError(f"{src.name}: design-id {key} はカタログで未配布（skill: false）です")
         if key in owners:
             raise ValueError(f"design-id {key} が重複: {owners[key]}, {src.name}")
         if key not in catalog or listed[src.name] != (key, catalog[key]):
@@ -151,7 +162,8 @@ def validate():
         raise ValueError(f"対応する Skill がありません: {sorted(catalog.keys() - owners.keys())}")
     if len(versions) != 1:
         raise ValueError(f"metadata.version が統一されていません: {versions}")
-    print(f"OK: {len(owners)} Skills / version {next(iter(versions))} / LICENSE / README / catalog")
+    note = f"（未配布 {len(pending)}案）" if pending else ""
+    print(f"OK: {len(owners)} Skills / version {next(iter(versions))} / LICENSE / README / catalog{note}")
 
 
 if __name__ == "__main__":
