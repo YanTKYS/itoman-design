@@ -13,6 +13,9 @@ function mountGallery(root) {
   };
   const chosen = new Set();
   const initialOnly = civicSystems.filter((s) => s.practical === false).length;
+  const noSkill = civicSystems.filter(
+    (s) => s.practical !== false && s.skill === false,
+  ).length;
   const designs = () =>
     [...chosen].map((id) => civicSystems.find((s) => s.id === id));
   const normalize = (text) =>
@@ -54,7 +57,7 @@ function mountGallery(root) {
         initial
           ? `<p class="initial-tag"><b>初期試作のみ</b>${pending}</p>
       <div class="card-tools"><a href="${url}&view=guide" aria-label="${s.name}の設計と部品">設計と部品 →</a></div>`
-          : `<button type="button" class="fit-link" data-fit="${s.id}" aria-label="${s.name}の4画面の適性を見る">4画面の適性を見る ↑</button>
+          : `${s.skill === false ? `<p class="initial-tag"><b>Skill 未配布</b>実用画面あり</p>` : ""}<button type="button" class="fit-link" data-fit="${s.id}" aria-label="${s.name}の4画面の適性を見る">4画面の適性を見る ↑</button>
       <div class="card-tools">
         <button type="button" data-pick="${s.id}" aria-label="${s.name}を比較に追加" aria-pressed="false">比較に追加</button>
         <a href="${url}&view=portal" aria-label="${s.name}の実用画面">実用画面 →</a>
@@ -65,7 +68,7 @@ function mountGallery(root) {
   root.innerHTML = `
     <div class="sectionhead"><div><p class="eyebrow">CIVIC DESIGN SYSTEMS</p>
     <h2 id="systems-title">統一デザインシステム</h2></div><span>全 ${civicSystems.length} 案</span></div>
-    <p>図版から初期試作へ。2案を選ぶと、同じ場面で実用画面を操作できます。${initialOnly ? `「初期試作のみ」の${initialOnly}案は実用画面と Skill がなく、比較の対象外です。` : ""}</p>
+    <p>図版から初期試作へ。2案を選ぶと、同じ場面で実用画面を操作できます。${initialOnly ? `「初期試作のみ」の${initialOnly}案は実用画面と Skill がなく、比較の対象外です。` : ""}${noSkill ? `「Skill 未配布」の${noSkill}案は実用画面で比較できますが、Skill はまだ配布していません。` : ""}</p>
     <p class="research-note">用途と制約は個人研究での設計上の見立てです。利用者調査は行っていません。</p>
     <div class="finder" role="search" aria-label="統一デザインシステムを探す">
       <div class="search-line">
