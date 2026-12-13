@@ -132,7 +132,7 @@ function navigation() {
     civicSystems.find((item) => item.id === params.get("theme")) ||
     civicSystems[0];
   secondStudy = theme.secondWave;
-  // 初期試作のみで追加した案は、それぞれのモジュールに描画を任せる。
+  // 後から追加した案（Issue #53・#57）は、初期3画面の描画をそれぞれのモジュールに任せる。
   addon = theme.kimiOpus ? kimiOpus : theme.revisit ? revisit : null;
   const requested = params.get("view");
   // 実用画面のない初期試作は、実用画面の一覧・切替に含めない。
@@ -168,7 +168,7 @@ function navigation() {
     <div><h2>${theme.name}の考え方</h2>
     <p>${theme.overview}</p>
     ${theme.original ? `<a class="original" href="../?design=${theme.original}">個別案「${theme.name}」を見る →</a>` : ""}
-    ${theme.practical === false ? '<p class="initial-only">初期試作のみ。実用画面は未実装で、Skill は配布していません。</p>' : ""}
+    ${theme.practical === false ? '<p class="initial-only">初期試作のみ。実用画面は未実装で、Skill は配布していません。</p>' : theme.skill === false ? '<p class="initial-only">実用画面あり・Skill 未配布。架空データで操作できる研究用の試作です。</p>' : ""}
     <a href="${guide.url ?? `https://www.city.itoman.lg.jp/site/kankou-navi/${guide.source[0]}.html`}">${guide.url ? "" : "糸満市"}「${guide.source[1]}」 ↗</a></div>
     <div><h2>${applied ? choices[view] + "の見どころ" : "市民と職員での使い分け"}</h2>
     <p>${applied ? theme.observations[view] : guide.roles}</p>
@@ -380,8 +380,8 @@ function guidePage() {
         ${table(bookings.slice(0, 3))}
       </section>
       ${
-        theme.practical === false
-          ? addon.manual(guide.uses)
+        addon
+          ? addon.manual()
           : `<section><h2>4つの画面への展開</h2><dl class="uses">
         ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt><a data-view href="${destination(theme.id, Object.keys(practical.views)[i])}">${name} →</a></dt><dd>${guide.uses[i]}</dd></div>`).join("")}
       </dl></section>`

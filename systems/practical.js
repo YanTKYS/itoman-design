@@ -152,6 +152,29 @@ const practical = (() => {
     displayValue,
     statusBadge,
   });
+  // 追加7案（Issue #59）の実用画面。共通の状態・検証・集計は渡すだけで、値の意味は変えない。
+  const added = createAddedApplied({
+    fields,
+    posts,
+    cases,
+    filter,
+    draft,
+    options,
+    labels,
+    statuses,
+    months,
+    pageSize,
+    stats,
+    error,
+    input,
+    formGroups,
+    displayValue,
+    statusBadge,
+    searchResults,
+    isChecking: () => checking,
+  });
+  const isAdded = () => Boolean(theme.kimiOpus || theme.revisit);
+  const ext = () => (isAdded() ? added : studies);
   const emptyDraft = { ...draft };
   const savedDrafts = [];
   let confirmed, previous;
@@ -214,7 +237,7 @@ const practical = (() => {
     const links = fields.map(
       (f, i) => `
       <a data-view data-field="${i}" href="${destination(id, "apply")}&field=${i}">
-        ${id === "auction" ? fieldStamp(i) : icon(f.icon)}<span><strong>${f.name}${id === "tree" ? "の相談を申し込む" : ""}</strong><small>${studies.pathHint(id, i)}</small></span><b aria-hidden="true">→</b>
+        ${id === "auction" ? fieldStamp(i) : icon(f.icon)}<span><strong>${f.name}${id === "tree" ? "の相談を申し込む" : ""}</strong><small>${ext().pathHint(id, i)}</small></span><b aria-hidden="true">→</b>
       </a>`,
     );
     const articles = posts.map(([date, category, title, body], i) => {
@@ -227,9 +250,9 @@ const practical = (() => {
       return `<article>
         <button class="post-title" data-post="${i}" aria-expanded="${open}" aria-controls="post-${i}">
           <time datetime="2026-${date.replace(".", "-")}">${date}</time>
-          <small>${id === "auction" ? fieldStamp(category) : ""}${fields[category].name}</small><strong>${id === "traces" && studies.isRevision(i) ? '<span class="revision">改訂例</span> ' : ""}${title}</strong><b aria-hidden="true">${open ? "−" : "＋"}</b>
+          <small>${id === "auction" ? fieldStamp(category) : ""}${fields[category].name}</small><strong>${id === "traces" && studies.isRevision(i) ? '<span class="revision">改訂例</span> ' : ""}${title}</strong>${isAdded() ? added.lead(id, i) : ""}<b aria-hidden="true">${open ? "−" : "＋"}</b>
         </button>
-        <div id="post-${i}" class="post-content" ${open ? "" : "hidden"}>${studies.article(id, i, body)}
+        <div id="post-${i}" class="post-content" ${open ? "" : "hidden"}>${ext().article(id, i, body)}
           <a data-view data-article="${i}" data-field="${category}" href="${destination(id, "apply")}&field=${category}">${fields[category].name}の相談を申し込む →</a>
           ${related < 0 ? "" : `<button class="related" data-related="${related}">同じ分野の記事へ　${posts[related][2]} →</button>`}
         </div></article>`;
@@ -237,7 +260,7 @@ const practical = (() => {
     const categories = `<div class="categories" role="group" aria-label="分野で絞り込む">
         ${["すべて", ...fields.map((f) => f.name)].map((name, i) => `<button data-category="${i - 1}" aria-pressed="${filter.category === i - 1}">${name}</button>`).join("")}
       </div>`;
-    const paths = `<section><h2>分野から相談を申し込む</h2>${studies.portalTools(id)}<div class="paths">${links.join("")}</div></section>`;
+    const paths = `<section><h2>分野から相談を申し込む</h2>${ext().portalTools(id)}<div class="paths">${links.join("")}</div></section>`;
     let news = `<div class="posts">${articles.join("")}</div>`;
     if (id === "tree") {
       news = fields
@@ -302,14 +325,15 @@ const practical = (() => {
          <button data-paths>相談の申請先へ <span aria-hidden="true">↓</span></button></div>`
       : `<h2>${id === "tree" ? "分野別の相談と新着情報" : "新着情報"}</h2>`;
     const updates = `<section>${heading}${categories}${id === "glass" ? intro : ""}${news}</section>`;
+    let layout = `${id === "alley" ? intro : ""}
+          ${id === "tree" || id === "market" ? updates : newsFirst ? updates + paths : paths + updates}`;
+    if (isAdded())
+      layout = added.portal(id, { links, articles, categories, news, paths, updates, layout });
     return (
       banner("暮らしの案内", "分野別の相談申請と、地域の新着情報") +
       `<div class="work-area">
         <aside class="urgent"><strong>重要</strong><span>7月1日（水）は設備点検のため、本館の相談窓口は午後から開きます。</span>${id === "watch" ? "<button data-paths>相談先を確認 ↓</button>" : ""}</aside>
-        <div class="portal-layout">
-          ${id === "alley" ? intro : ""}
-          ${id === "tree" || id === "market" ? updates : newsFirst ? updates + paths : paths + updates}
-        </div>
+        <div class="portal-layout">${layout}</div>
       </div>`
     );
   }
@@ -321,7 +345,12 @@ const practical = (() => {
     return null;
   }
   function formGroups(id) {
-    if (id === "tide")
+    if (id === "suisha")
+      return [
+        ["相談内容と時間", ["field", "time"]],
+        ["方法・日付・人数", ["way", extraField(), "date", "people"].filter(Boolean)],
+      ];
+    if (id === "tide" || id === "koyomi")
       return [
         ["相談の予定", ["date", "time"]],
         [
@@ -398,6 +427,8 @@ const practical = (() => {
     ].join("　");
   }
   function formContent(id, names) {
+    const custom = isAdded() && added.formContent(id, names);
+    if (custom) return custom;
     if (id === "light" && names.includes("date"))
       return appointmentGrid() + input("people");
     if (id === "tree" && names.includes("field"))
@@ -432,6 +463,7 @@ const practical = (() => {
   }
   function formGuide(id) {
     const names = formGroups(id).flatMap(([, items]) => items);
+    if (isAdded()) return added.application(id, names, checking);
     if (theme.exploration)
       return studies.application(
         id,
@@ -509,7 +541,7 @@ const practical = (() => {
         "すべての項目が必須です。架空の内容でお試しください。",
       ) +
       `<form id="request" class="work-area" novalidate>
-        ${secondStudy || theme.exploration ? '<div class="form-guide" aria-live="polite"></div>' : ""}
+        ${secondStudy || theme.exploration || isAdded() ? '<div class="form-guide" aria-live="polite"></div>' : ""}
         <div class="form-blocks">${blocks}</div>
         <aside>${id === "horizon" ? '<h2>入力中の控え</h2><div id="draft-summary">' + recap() + "</div>" : ""}
           <p role="alert" class="invalid" id="error-count"></p>
@@ -551,6 +583,7 @@ const practical = (() => {
     }
     form.querySelector("#error-count").textContent =
       validated && count ? `${count}項目を確認してください。` : "";
+    if (isAdded()) added.feedback(form);
     return count === 0;
   }
 
@@ -587,7 +620,10 @@ const practical = (() => {
       <label>状態を変更<select id="status-${c.id}">${statuses.map((label, i) => `<option value="${i}" ${i === (c.pendingStatus ?? c.status) ? "selected" : ""}>${label}</option>`).join("")}</select></label>
       <button class="primary" data-save="${c.id}">状態を反映</button>
     </div>`;
-    if (theme.exploration) return studies.row(c, id, toggle, detail);
+    if (isAdded()) {
+      const own = added.row(c, id, toggle, detail);
+      if (own) return own;
+    } else if (theme.exploration) return studies.row(c, id, toggle, detail);
     if (secondStudy) {
       const number = `<strong class="code">${c.id}</strong>`;
       const label = `${id === "auction" ? `<span class="case-id">受付番号 ${number}</span>` : number}<span class="received">受付 ${c.date}</span>`;
@@ -645,6 +681,7 @@ const practical = (() => {
   }
   function caseList(id, visible, rows) {
     const entries = (items) => items.map((c) => officeRow(c, id)).join("");
+    if (isAdded()) return added.office(id, visible, rows, entries);
     if (theme.exploration) return studies.office(id, visible, rows, entries);
     if (id === "alley") return `<div class="trail">${entries(visible)}</div>`;
     if (id === "glass") return `<div class="vessels">${entries(visible)}</div>`;
@@ -729,6 +766,7 @@ const practical = (() => {
   }
 
   function officeSummary(id, rows) {
+    if (isAdded()) return added.summary(id, rows, searchResults());
     if (id === "casebook") return studies.shelf();
     if (id === "alley") {
       const links = recentCases.map((c) => {
@@ -800,6 +838,7 @@ const practical = (() => {
     return (
       banner("相談申請の受付", "2026年1〜6月　詳細で状態を変更できます。") +
       `<div class="work-area">
+        ${isAdded() ? added.officeTools(id) : ""}
         ${id === "auction" ? `<details class="lookup-index"><summary>符号で検索　分野 × 相談開始時刻</summary><p>全96件の内訳です。符号を選ぶと検索条件を置き換え、全状態を表示します。</p>${codeIndex(cases)}</details>` : ""}
         <div class="search-case">
         <label for="case-search">案件検索</label>
@@ -872,6 +911,7 @@ const practical = (() => {
       </div></section>`;
   }
   function reportNotes(id, rows, total) {
+    if (isAdded()) return added.report(id, rows, total);
     if (theme.exploration) return studies.report(id, rows, total);
     if (id === "alley")
       return `<nav class="route-bar" aria-label="集計の道しるべ">
@@ -926,13 +966,17 @@ const practical = (() => {
         `2026年${7 - filter.period}〜6月の受付分　／　庁内業務での変更を反映`,
       ) +
       `
-      <div class="work-area report">
-        <div class="period"><h2>処理状況</h2><div class="categories" role="group" aria-label="集計期間">
-          ${[3, 6].map((n) => `<button data-period="${n}" aria-pressed="${filter.period === n}">${7 - n}〜6月</button>`).join("")}</div></div>
-        <dl class="metrics">${metrics.map(([name, n, unit]) => `<div><dt>${name}</dt><dd>${n}<small>${unit}</small></dd></div>`).join("")}</dl>
-        ${reportNotes(id, rows, total)}
-        <div class="graphs">${trend(rows)}${breakdown(total, id)}</div>
-        <section class="comparison"><h2>分野別の比較</h2>
+      <div class="work-area report">${dashboardBody(id, rows, total, metrics)}</div>`
+    );
+  }
+  function dashboardBody(id, rows, total, metrics) {
+    const parts = {
+      period: `<div class="period"><h2>処理状況</h2><div class="categories" role="group" aria-label="集計期間">
+          ${[3, 6].map((n) => `<button data-period="${n}" aria-pressed="${filter.period === n}">${7 - n}〜6月</button>`).join("")}</div></div>`,
+      metrics: `<dl class="metrics">${metrics.map(([name, n, unit]) => `<div><dt>${name}</dt><dd>${n}<small>${unit}</small></dd></div>`).join("")}</dl>`,
+      notes: reportNotes(id, rows, total),
+      graphs: `<div class="graphs">${trend(rows)}${breakdown(total, id)}</div>`,
+      comparison: `<section class="comparison"><h2>分野別の比較</h2>
           <table><caption>分野別の受付件数と完了率</caption>
           <thead><tr>${["分野", "受付", "未処理", "対応中", "完了", "完了率"].map((name) => `<th scope="col">${name}</th>`).join("")}</tr></thead>
           <tbody>${fields
@@ -941,9 +985,11 @@ const practical = (() => {
               return `<tr><th scope="row">${f.name}</th><td data-title="受付">${s.total}</td><td data-title="未処理">${s.counts[0]}</td><td data-title="対応中">${s.counts[2]}</td><td data-title="完了">${s.counts[1]}</td><td data-title="完了率">${s.rate}%</td></tr>`;
             })
             .join("")}</tbody></table>
-        </section>
-      </div>`
-    );
+        </section>`,
+    };
+    return isAdded()
+      ? added.dashboard(id, parts)
+      : Object.values(parts).join("");
   }
 
   function resume(root) {
@@ -982,7 +1028,9 @@ const practical = (() => {
     if (!form) {
       root.querySelector("[data-edit]").onclick = () => {
         checking = false;
-        refresh(id === "tide" ? "#request-date" : "#request-field");
+        refresh(
+          id === "tide" || id === "koyomi" ? "#request-date" : "#request-field",
+        );
       };
       return;
     }
@@ -1191,7 +1239,7 @@ const practical = (() => {
   const screens = { portal, apply: application, office, dashboard };
   function render(screen, view, id) {
     rememberNotices(screen);
-    screen.innerHTML = `<div class="practical ${view}">${screens[view](id)}</div>`;
+    screen.innerHTML = `<div class="practical ${view}" ${isAdded() ? added.attrs(id) : ""}>${screens[view](id)}</div>`;
     const root = screen.firstElementChild;
     if (id === "lens") mountLenses();
     function refresh(selector) {
@@ -1218,6 +1266,7 @@ const practical = (() => {
       if (!button) return;
       const data = button.dataset;
       if (theme.exploration && studies.handle(data, refresh, view)) return;
+      if (isAdded() && added.handle(data, refresh, view, id)) return;
       if (button.hasAttribute("data-paths")) {
         const paths = root.querySelector(".paths");
         paths.querySelector("a").focus({ preventScroll: true });

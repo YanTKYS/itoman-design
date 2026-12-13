@@ -154,19 +154,12 @@ function mountSelection(root, purposes, compare) {
     )
     .join("");
 
-  function show(index) {
-    select.value = index;
-    const example = selectionExamples[index];
-    const scene = scenarios.find((item) => item.id === example.scene);
-    const pair = example.candidates.map(([id]) =>
-      civicSystems.find((s) => s.id === id),
-    );
-    result.innerHTML = `<div class="choices">${pair
-      .map(
-        (s, i) => `
+  // 候補の1案。判断例の候補でない案は、理由の代わりに用途を見出しにする。
+  function article(s, reason) {
+    return `
       <article>
         <header><img alt="" src="./systems/${s.image ?? s.id + ".webp"}"><h3>${s.name}</h3></header>
-        <p><b>${example.candidates[i][1]}</b></p>
+        <p><b>${reason}</b></p>
         <p>注意　${s.limit}</p>
         <details><summary>4画面の適性と実画面</summary>
           <h4>4画面を統一するなら</h4><p>${s.suite}</p>
@@ -178,8 +171,25 @@ function mountSelection(root, purposes, compare) {
             )
             .join("")}
         </details>
-      </article>`,
-      )
+      </article>`;
+  }
+  // 判断例の候補に含まれない案（Issue #59 で実用画面を追加した7案など）は、1案だけの適性を示す。
+  function showDesign(id) {
+    const s = civicSystems.find((item) => item.id === id);
+    select.value = "";
+    result.innerHTML = `<p class="selection-solo">${s.name}は、上の判断例の候補には含めていません。4画面の適性と実画面を単独で示します。既存案と並べるには、一覧で「比較に追加」を使ってください。</p>
+      <div class="choices">${article(s, s.principle)}</div>`;
+  }
+
+  function show(index) {
+    select.value = index;
+    const example = selectionExamples[index];
+    const scene = scenarios.find((item) => item.id === example.scene);
+    const pair = example.candidates.map(([id]) =>
+      civicSystems.find((s) => s.id === id),
+    );
+    result.innerHTML = `<div class="choices">${pair
+      .map((s, i) => article(s, example.candidates[i][1]))
       .join("")}</div>
       <div class="try-pair"><div><strong>${comparisonViews[scene.view]}　／　${scene.name}</strong><p>${example.tryIt}</p></div>
       <button type="button">この2案を比較 →</button></div>`;
@@ -191,13 +201,16 @@ function mountSelection(root, purposes, compare) {
     const index = selectionExamples.findIndex((e) =>
       id ? e.candidates.some(([key]) => key === id) : e.purpose === purpose,
     );
-    if (index < 0) return;
-    show(index);
+    if (index < 0 && !id) return;
+    if (index < 0) showDesign(id);
+    else show(index);
     if (id) {
       guide.open = true;
       const detail =
         result.querySelectorAll("details")[
-          selectionExamples[index].candidates.findIndex(([key]) => key === id)
+          index < 0
+            ? 0
+            : selectionExamples[index].candidates.findIndex(([key]) => key === id)
         ];
       detail.open = true;
       detail.querySelector("summary").focus();

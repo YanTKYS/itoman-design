@@ -11,12 +11,6 @@ const revisit = (() => {
         "日日草の紅を今日の頁と選択に、葉の緑を旧暦と補足に使います。上段に週の帯、中央に一日の頁、頁の中に時刻表の帯を置き、「いつ」から用件へ読み進めます。",
       roles:
         "市民は日の頁で日付を確かめ、時刻表の帯から時間を選びます。職員は週の帯で日ごとの件数を読み、日の頁で時刻の段ごとに受付を確かめます。",
-      uses: [
-        "記事を日付の頁に置き、行事の暦と並べる",
-        "希望日を週の帯から選び、時刻表の帯で時間を選ぶ",
-        "日・週の単位で予約台帳を切り替える",
-        "月の暦に受付件数を配置する",
-      ],
       origin:
         "日付を最大の文字にした日めくり、新暦に曜日と旧暦を添える表示、時刻表の帯で選ぶ予約",
       growth:
@@ -31,12 +25,6 @@ const revisit = (() => {
         "サバニの紅を主操作と選択に、海の紺を目盛りと見出しに使います。レーンは横に並べ、段階の目盛りを全レーンで共有します。狭い画面ではレーンを縦に積み、目盛りは各レーンに残します。",
       roles:
         "市民は三つの相談内容を同じ項目の並びで見比べて選びます。職員は窓口ごとのレーンで受付の段階を同じ目盛りで比べ、どの窓口に確認待ちが残るかを読みます。",
-      uses: [
-        "分野ごとのレーンで新着を横並びに比べる",
-        "複数の相談先を同じ項目の並びで比べて選ぶ",
-        "窓口・係ごとのレーンで処理段階を比べる",
-        "部署別の進み具合を同じ目盛りで並べる",
-      ],
       origin: "3件のお知らせを3本のレーンで並べる並列比較と、航跡の3ステップで進む予約",
       growth:
         "お知らせの並列比較を、窓口ごとのレーンと共通の段階の目盛りに改め、職員が複数窓口の進み具合を比べる画面に広げました。航跡の3ステップは荒崎の先端と重なるため引き継いでいません。",
@@ -190,7 +178,12 @@ const revisit = (() => {
     if (theme.id === "koyomi") return weekBand(false) + band();
     return lanes();
   }
-  function manual(uses) {
+  // 設計と部品の「部品の例」で、操作できる部分と表示のみの部分を分けて示す。
+  const sampleNotes = {
+    koyomi: "週の帯は表示のみ（旧暦は参考表示）、時刻表の帯は操作できます。",
+    hare: "三つのレーンの選択は操作できます。",
+  };
+  function manual() {
     const g = guides[theme.id];
     return `<section class="ko-origin"><h2>原案と既存23案との違い</h2><dl>
       <div><dt>個別原案</dt><dd><a href="../?design=${theme.original}">「${theme.name}」（個別研究）→</a><br>原案の制作：${credits[theme.id]}。統一案への展開：Claude Opus 5.5（Issue #57）。</dd></div>
@@ -200,9 +193,10 @@ const revisit = (() => {
       <div><dt>既存案との違い</dt><dd>${g.contrast}</dd></div>
       <div><dt>向く用途と制約</dt><dd>${theme.use}。${theme.limit}</dd></div>
       </dl></section>
-      <section><h2>実用4画面への展開方針</h2>
-      <p class="ko-pending">初期試作のみ。実用画面は未実装で、Skill も配布していません。以下は今後の展開方針です。</p>
-      <dl class="uses">${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt>${name}</dt><dd>${uses[i]}</dd></div>`).join("")}</dl></section>`;
+      <section><h2>4つの画面への展開</h2>
+      <p class="ko-pending">実用画面あり・Skill 未配布。架空データで操作できる研究用の試作です（Issue #59）。この案の Skill はまだ配布していません。</p>
+      <dl class="uses">${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => { const key = Object.keys(practical.views)[i]; return `<div><dt><a data-view href="${destination(theme.id, key)}">${name} →</a></dt><dd>${theme.observations[key]}</dd></div>`; }).join("")}</dl>
+      <p class="ko-sample-note"><b>部品の例：</b>${sampleNotes[theme.id]}「状態表示とテーブル」は表示のみです。</p></section>`;
   }
   return {
     scope: "revisit",
