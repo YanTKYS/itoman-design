@@ -136,9 +136,10 @@ function createAddedApplied({
         const items = posts
           .map((post, j) => (post[1] === i ? p.articles[j] : ""))
           .join("");
-        const total = posts.filter((post) => post[1] === i).length;
+        const articles = posts.filter((post) => post[1] === i);
         return `<section class="bd-bunch${open ? " is-picked" : ""}"><h3><button type="button" data-bunch-field="${i}" aria-expanded="${open}" aria-controls="bd-field-${i}">
-          <span class="bd-knot" aria-hidden="true"></span>${f.name}<small>記事 ${total}件 ・ ${f.team}</small></button></h3>
+          <span class="bd-knot" aria-hidden="true"></span>${f.name}<small>記事 ${articles.length}件 ・ ${f.team}</small>
+          ${!open && articles.length ? `<span class="bd-latest">新着　${articles[0][2]}</span>` : ""}</button></h3>
           <div class="bd-grapes" id="bd-field-${i}" ${open ? "" : "hidden"}><div class="paths">${p.links[i]}</div><div class="posts">${items}</div></div></section>`;
       })
       .join("");
@@ -185,6 +186,7 @@ function createAddedApplied({
     const checking = isChecking();
     const at = checking ? 2 : started ? 1 : 0;
     const apply = destination(id, "apply");
+    const resumeInput = started && !checking;
     const stops = [
       [
         "案内を読む",
@@ -201,20 +203,20 @@ function createAddedApplied({
             ? `残り ${missing.length}項目`
             : "入力済み"
           : "記事内のリンクか申込先から入ります",
-        started ? `<a class="ap-point" data-view data-resume href="${apply}">` : '<span class="ap-point">',
-        started ? "</a>" : "</span>",
+        resumeInput ? `<a class="ap-point" data-view data-resume href="${apply}">` : '<span class="ap-point">',
+        resumeInput ? "</a>" : "</span>",
       ],
       [
         "確認（先端）",
         checking
           ? "到着。送信はありません"
           : started && !missing.length
-            ? "到着できます"
+            ? "入力画面から確認へ"
             : "まだ進めません",
-        checking || (started && !missing.length)
+        checking
           ? `<a class="ap-point" data-view data-resume href="${apply}">`
           : '<span class="ap-point">',
-        checking || (started && !missing.length) ? "</a>" : "</span>",
+        checking ? "</a>" : "</span>",
       ],
     ];
     const why = checking
@@ -310,9 +312,8 @@ function createAddedApplied({
   }
   const hubText = () =>
     `<span>${fields[draft.field]?.name ?? "相談分野"}</span><b>${options.time[draft.time] ?? "--:--"}</b>`;
-  function wheelStyle() {
-    return `--ta:${outer[draft.time] ?? 0}deg;--pa:${inner[draft.field] ?? 0}deg`;
-  }
+  const wheelSummary = () =>
+    `内輪　${displayValue("field")}　／　外輪　${displayValue("time")}`;
   function formContent(id, names) {
     if (id === "crystal" && local.grain === "l")
       return names
@@ -331,11 +332,11 @@ function createAddedApplied({
               `<label class="${cls}" style="--a:${angles[i]}deg">${radio(name, i)}<span>${text}</span></label>`,
           )
           .join("");
-      return `<div class="sw-form-wheel" data-t="${draft.time}" data-p="${draft.field}" style="${wheelStyle()}">
+      return `<div class="sw-form-wheel">
         <div class="sw-in-ring" role="radiogroup" aria-label="相談分野（内輪）">${ring("field", fields.map((f) => f.name), inner, "sw-in")}</div>
         <div class="sw-out-ring" role="radiogroup" aria-label="希望時間（外輪）">${ring("time", options.time, outer, "sw-out")}</div>
         <p class="sw-hub" aria-hidden="true">${hubText()}</p></div>
-        <p class="sw-chosen" aria-live="polite">${displayValue("field")} ・ ${displayValue("time")}</p>
+        <p class="sw-chosen" aria-live="polite">${wheelSummary()}</p>
         <span class="invalid" id="err-field"></span><span class="invalid" id="err-time"></span>`;
     }
     if (id === "koyomi" && names.includes("date")) {
@@ -389,7 +390,7 @@ function createAddedApplied({
       return `${grainControl()}<p class="cr-note">${
         {
           l: "大粒：各欄に用途の説明を添えます。",
-          m: "中粒：標準の2段組です。",
+          m: "中粒：相談内容と日時・人数を分けて入力します。",
           s: "小粒：全項目を詰めて並べ、見渡しやすくします。",
         }[local.grain]
       }粒を変えても入力と確認の状態は保ちます。</p>`;
@@ -431,7 +432,7 @@ function createAddedApplied({
   function formRoute(names, checking) {
     const groups = formGroups("arasaki");
     const firstOpen = groups.findIndex(([, items]) => items.some((n) => error(n)));
-    const at = checking || firstOpen === -1 ? groups.length : firstOpen;
+    const at = checking ? groups.length : firstOpen;
     const missing = names.filter((n) => error(n));
     const stops = groups.map(([title, items], i) => {
       const left = items.filter((n) => error(n));
@@ -447,15 +448,15 @@ function createAddedApplied({
     const end = checking
       ? '<span class="ap-point"><span class="ap-mark" aria-hidden="true"></span><b>確認（先端）</b><small>到着。送信はありません</small></span>'
       : reachable
-        ? '<button type="button" class="ap-point" data-arrive><span class="ap-mark" aria-hidden="true"></span><b>確認（先端）</b><small>到着できます</small></button>'
+        ? '<button type="submit" class="ap-point"><span class="ap-mark" aria-hidden="true"></span><b>確認（先端）</b><small>確認へ進む →</small></button>'
         : `<span class="ap-point"><span class="ap-mark" aria-hidden="true"></span><b>確認（先端）</b><small>まだ進めません</small></span>`;
     stops.push(
-      `<li class="is-end ${at === groups.length ? "is-here" : "is-ahead"}" ${at === groups.length ? 'aria-current="step"' : ""}>${end}</li>`,
+      `<li class="is-end ${checking ? "is-here" : reachable ? "is-ready" : "is-ahead"}" ${checking ? 'aria-current="step"' : ""}>${end}</li>`,
     );
     const why = checking
       ? "先端（確認）に着きました。地点を押すと、その欄に戻って修正できます。"
       : reachable
-        ? "先端まで進めます。「入力内容を確認する」で到着します。"
+        ? "入力がそろいました。先端の「確認へ進む」か、下の「入力内容を確認する」を押してください。"
         : `「${labels[missing[0]]}」が${draft[missing[0]] ? "要確認" : "未入力"}のため、先端（確認）へはまだ進めません。`;
     return `<nav class="ap-route" aria-label="申請の道のり"><ol>${stops.join("")}</ol><p class="ap-why">${why}</p></nav>`;
   }
@@ -463,11 +464,8 @@ function createAddedApplied({
     if (theme.id !== "suisha") return;
     const box = form.querySelector(".sw-form-wheel");
     if (!box) return;
-    box.style.cssText = wheelStyle();
-    Object.assign(box.dataset, { t: draft.time, p: draft.field });
     box.querySelector(".sw-hub").innerHTML = hubText();
-    form.querySelector(".sw-chosen").textContent =
-      `${displayValue("field")} ・ ${displayValue("time")}`;
+    form.querySelector(".sw-chosen").textContent = wheelSummary();
   }
 
   // ---- 庁内業務 ----
@@ -477,6 +475,15 @@ function createAddedApplied({
     return "";
   }
   function summary(id, rows, found) {
+    if (id === "crystal") {
+      const layout = {
+        l: "担当・方法・時刻を添えたカード",
+        m: "項目をそろえて照合する標準の一覧",
+        s: "番号・日付・分野・状態の格子。方法と時刻は詳細へ",
+      };
+      return `<div class="cr-context">${layout[local.grain]}
+        ${filter.selected ? `<button class="secondary" data-jump-case="${filter.selected}">開いている ${filter.selected} へ ↓</button>` : ""}</div>`;
+    }
     const count = (s) => found.filter((c) => c.status === s).length;
     if (id === "bibi")
       return `<section class="hz-sky hz-office-read">${zone("読む")}
@@ -516,10 +523,10 @@ function createAddedApplied({
     if (id === "hare") {
       const lanes = fields.map((_, i) => found.filter((c) => c.field === i));
       const max = Math.max(
-        1,
         ...lanes.flatMap((l) => order.map((s) => l.filter((c) => c.status === s).length)),
       );
       return `<section class="hr-board-p"><h2>分野のレーン<small>検索語の条件に合う ${found.length}件（2026年1〜6月受付）・状態の絞り込み前</small></h2>
+        <p class="hr-note">${max ? `全レーン共通で最長の棒は ${max}件。セルを押すと、現在の検索語と状態をその分野名と状態に置き換えます。` : "検索語を変更するか、条件をクリアしてください。"}</p>
         <div class="hr-scale" aria-hidden="true"><span></span>${order.map((s) => `<span>${statuses[s]}</span>`).join("")}<span>計</span></div>
         ${fields
           .map((f, i) => {
@@ -529,12 +536,11 @@ function createAddedApplied({
               .map((s) => {
                 const n = lane.filter((c) => c.status === s).length;
                 const active = filter.status === s && filter.query.trim() === f.name;
-                return `<button type="button" class="hr-cell${active ? " is-active" : ""}" data-lane="${i}-${s}" ${n ? "" : "disabled"} aria-label="${f.name}の${statuses[s]} ${n}件${active ? "（表示中）" : "で絞り込む"}"><b>${n}</b><span class="hr-bar"><i style="width:${(n * 100) / max}%"></i></span><small class="hr-stage">${statuses[s]}</small></button>`;
+                return `<button type="button" class="hr-cell" aria-pressed="${active}" data-lane="${i}-${s}" ${n ? "" : "disabled"} aria-label="${f.name}の${statuses[s]} ${n}件${active ? "（表示中）" : "で絞り込む"}"><b>${n}</b><span class="hr-bar"><i style="width:${max ? (n * 100) / max : 0}%"></i></span><small class="hr-stage">${statuses[s]}</small></button>`;
               })
-              .join("")}<span class="hr-total"><b>${lane.length}件</b><small>完了 ${done} / ${lane.length}</small></span></div>`;
+              .join("")}<span class="hr-total"><b>${lane.length}件</b>${lane.length ? `<small>完了 ${done} / ${lane.length}</small>` : ""}</span></div>`;
           })
-          .join("")}
-        <p class="hr-note">棒の長さは全レーン共通の尺度（1セルの最大 ${max}件）です。セルを押すと、検索語を分野名に、状態をその状態に置き換えます。担当者別の実績は扱いません。</p></section>`;
+          .join("")}</section>`;
     }
     return "";
   }
@@ -543,7 +549,7 @@ function createAddedApplied({
     if (id === "crystal") {
       if (local.grain === "l") return `<div class="cr-pcards">${entries(visible)}</div>`;
       if (local.grain === "s")
-        return `<div class="cr-tiles">${entries(visible)}</div><p class="cr-note">小粒：受付番号・受付日・分野・状態を格子に並べます。相談方法と開始時刻は詳細に表示します。</p>`;
+        return `<div class="cr-tiles">${entries(visible)}</div>`;
       return ledger(entries(visible));
     }
     if (id === "budo")
@@ -589,10 +595,10 @@ function createAddedApplied({
             const hits = rows.filter((c) => c.month === month && dayOf(c) === d);
             weekHits += hits.length;
             const label = `${month}月${d}日（${weekday(month, d)}）`;
-            if (!base) return `<td class="is-none"><span class="ky-num">${d}</span><small>受付0件</small></td>`;
+            if (!base) return `<td class="is-none"><span class="ky-num">${d}</span><small>受付<span>0件</span></small></td>`;
             if (!hits.length)
-              return `<td class="is-out"><span class="ky-num">${d}</span><small>該当0 / ${base}件</small></td>`;
-            return `<td class="has-post"><button type="button" data-kday="${month}-${d}" aria-label="${label} 該当${hits.length}件の先頭を開く"><b>${d}</b><small>該当 ${hits.length}件</small></button></td>`;
+              return `<td class="is-out"><span class="ky-num">${d}</span><small>該当<span>0/${base}件</span></small></td>`;
+            return `<td class="has-post"><button type="button" data-kday="${month}-${d}" aria-pressed="${hits.some((c) => c.id === filter.selected)}" aria-label="${label} 該当${hits.length}件の先頭を開く"><b>${d}</b><small>該当<span>${hits.length}件</span></small></button></td>`;
           })
           .join("");
         return `<tr>${cells}<td class="ky-week-sum">${weekHits}件</td></tr>`;
@@ -606,7 +612,10 @@ function createAddedApplied({
         return `<section class="ky-day"><h3><b>${d}</b>${m}月${d}日（${weekday(m, d)}）<small>このページ ${visible.filter((c) => c.date === date).length}件</small></h3>${entries(visible.filter((c) => c.date === date))}</section>`;
       })
       .join("");
-    return `<section class="ky-office-cal"><div class="ky-months" role="group" aria-label="暦の月">${tabs}</div>
+    return `<section class="ky-office-cal">
+      <div class="ky-list-link"><span>月を替えると暦だけが切り替わります。日を押すとその日の最初の該当案件を開きます。</span>
+        <button type="button" class="secondary" data-jump-case="${visible[0].id}">${filter.page + 1}ページ目の一覧へ ↓</button></div>
+      <div class="ky-months" role="group" aria-label="暦の月">${tabs}</div>
       <table class="ky-cal"><caption>2026年${month}月の受付日（検索・状態の条件に該当する件数）</caption><thead><tr>${["月", "火", "水", "木", "金", "土", "日"].map((w) => `<th scope="col">${w}</th>`).join("")}<th scope="col">週計</th></tr></thead><tbody>${weeks}</tbody></table>
       <p class="ky-note">「受付0件」はその日に受付がない日、「該当0」は受付はあるが条件に合わない日です。架空データの受付日は各月1〜28日です。</p></section>
       <div class="ky-days">${groups}</div>`;
@@ -634,7 +643,7 @@ function createAddedApplied({
           : `次の地点は「${statuses[order[at + 1]]}」。下で選んで「状態を反映」を押すと進みます。`;
       return `<article class="ap-record${c.status === 1 ? " is-end" : ""}"><div class="ap-line"><span class="code">${c.id}</span><span class="received">受付 ${c.date}</span>
         <span class="ap-what"><b>${f.name}</b><small>${c.way} ・ ${c.time}</small></span>
-        <ol class="ap-mini" aria-label="${c.id} の現在地　${statuses[c.status]}">${order.map((s, k) => `<li class="${k < at ? "is-done" : ""} ${k === at ? "is-here" : ""}">${statuses[s]}</li>`).join("")}</ol>${toggle}</div>
+        <ol class="ap-mini" aria-label="${c.id} の現在地　${statuses[c.status]}">${order.map((s) => `<li${s === c.status ? ' aria-current="step"' : ""}>${statuses[s]}</li>`).join("")}</ol>${toggle}</div>
         ${detail.replace("<label>", `<p class="ap-next">${next}</p><label>`)}</article>`;
     }
     if (id === "koyomi")
@@ -825,8 +834,10 @@ function createAddedApplied({
     } else if (data.dropField) {
       draft[data.dropField] = "";
       refresh("#request-" + data.dropField);
-    } else if ("arrive" in data) {
-      screenRoot.querySelector("#request .primary").focus();
+    } else if (data.jumpCase) {
+      const target = screenRoot.querySelector(`[data-case="${data.jumpCase}"]`);
+      target.focus();
+      target.scrollIntoView({ block: "center" });
     } else if (data.dropCond) {
       const key = data.dropCond;
       if (key === "query" || key === "all") filter.query = "";
@@ -840,11 +851,11 @@ function createAddedApplied({
       refresh(left ? ".bd-tray [data-drop-cond]" : "#case-search");
     } else if (data.shelf) {
       const i = Number(data.shelf);
-      if (local.shelves.has(i)) local.shelves.delete(i);
+      const holding = cases.find((c) => c.id === filter.selected)?.field === i;
+      if (local.shelves.has(i) && !holding) local.shelves.delete(i);
       else {
         local.shelves.add(i);
-        if (cases.find((c) => c.id === filter.selected)?.field === i)
-          filter.selected = null;
+        if (holding) filter.selected = null;
       }
       refresh(`[data-shelf="${i}"]`);
     } else if (data.lane) {
@@ -863,7 +874,7 @@ function createAddedApplied({
       const first = rows.find((c) => c.month === m && dayOf(c) === d);
       local.month = m;
       filter.page = Math.floor(rows.indexOf(first) / pageSize);
-      filter.selected = null;
+      filter.selected = first.id;
       refresh(`[data-case="${first.id}"]`);
     } else if (data.dashBunch) {
       const i = Number(data.dashBunch);
