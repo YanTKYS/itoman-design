@@ -225,13 +225,14 @@ const kimiOpus = (() => {
         <span class="bd-knot" aria-hidden="true"></span>${title}<small>${chosen || "未選択"}</small></button></h2>
       <div class="bd-grapes" id="bd-${name}" ${open ? "" : "hidden"}>${content}</div></section>`;
   }
-  function beads() {
+  // removable が false のとき（確認画面・設計と部品の見本）は、粒を表示するだけで「外す」を付けない。
+  function beads(removable = true) {
     const items = [
       ["topic", "相談内容", current()?.name],
       ["time", "希望時間", time() && `${day}　${time()}`],
     ].filter(([, , value]) => value);
     return items.length
-      ? `<ul>${items.map(([name, label, value]) => `<li><span><small>${label}</small>${value}</span><button type="button" class="secondary" data-unpick="${name}" aria-label="${label}「${value}」を外す">外す</button></li>`).join("")}</ul>`
+      ? `<ul>${items.map(([name, label, value]) => `<li><span><small>${label}</small>${value}</span>${removable ? `<button type="button" class="secondary" data-unpick="${name}" aria-label="${label}「${value}」を外す">外す</button>` : ""}</li>`).join("")}</ul>`
       : "<p>房から選ぶと、ここに粒が入ります。</p>";
   }
   function budoBooking(action) {
@@ -412,7 +413,7 @@ const kimiOpus = (() => {
       case "crystal":
         return `<p class="cr-note">粒の大きさを変えても、選んだ内容は保ちます。</p>`;
       case "budo":
-        return `<div class="bd-tray">${beads().replaceAll(/<button[^>]*>外す<\/button>/g, "")}</div>`;
+        return `<div class="bd-tray">${beads(false)}</div>`;
       case "suisha":
         return `<p class="sw-hub sw-hub-static">${hub()}</p>`;
       case "arasaki":
@@ -437,7 +438,7 @@ const kimiOpus = (() => {
       case "crystal":
         return `<div class="cr-form" data-grain="${grain}">${grainControl()}${timeChoice()}</div>`;
       case "budo":
-        return `<div class="bd-stem">${bunch("time", "希望時間", timeChoice(), time())}</div><div class="bd-tray">${note(beads())}</div>`;
+        return `<div class="bd-stem">${bunch("time", "希望時間", timeChoice(), time())}</div><div class="bd-tray">${note(beads(false))}</div>`;
       case "suisha":
         return `${modeSwitch()}<p class="sw-plain">輪は3件程度の選択肢に限り、一覧表示への切替を必ず添えます。</p>${wheel ? `<div class="sw-wheel sw-small" ${wheelAttrs()}>${ring("time", "希望時間（外輪）", slots.map((t) => `<strong>${t}</strong>`), outer)}${note(hub(), "p", "sw-hub")}</div>` : timeChoice()}`;
       case "arasaki":
@@ -498,13 +499,15 @@ const kimiOpus = (() => {
         if (target) target.textContent = picked();
         break;
       case "budo":
-        if (view !== "resident") return;
-        if (name === "topic" && !ripe.time) {
+        // 市民向けの予約と、設計と部品の見本（器は表示のみ）で、房と器を選択に追従させる。
+        if (view !== "resident" && view !== "guide") return;
+        if (view === "resident" && name === "topic" && !ripe.time) {
           ripe.time = true;
           openBunch("time");
         }
-        target.innerHTML = beads();
-        screenRoot.querySelector("#bd-why").textContent = "";
+        if (target) target.innerHTML = beads(view === "resident");
+        const why = screenRoot.querySelector("#bd-why");
+        if (why) why.textContent = "";
         for (const key of ["topic", "time"]) {
           const value = key === "topic" ? current()?.name : time();
           const section = screenRoot.querySelector(`[data-bunch="${key}"]`)?.closest("section");
