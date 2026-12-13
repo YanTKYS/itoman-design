@@ -1,6 +1,7 @@
 ---
 name: itoman-shiriinka-ui
 description: "糸満意匠室の「シリーンカー」をWeb UIに適用する。前の内容を残し、変化を読む。ユーザーが「シリーンカー」または itoman-shiriinka-ui の適用を指定した場合、または明示的なデザイン選定依頼でこの案を選び、適用まで依頼されている場合だけ使う。一般的なUI改善や選定のみの依頼では起動しない。"
+license: MIT
 metadata:
   design-id: "traces"
 ---

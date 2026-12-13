@@ -1,6 +1,7 @@
 ---
 name: itoman-ryukyu-glass-ui
 description: "糸満意匠室の「琉球ガラスの器」をWeb UIに適用する。操作の結果と、残りを映す。ユーザーが「琉球ガラスの器」または itoman-ryukyu-glass-ui の適用を指定した場合、または明示的なデザイン選定依頼でこの案を選び、適用まで依頼されている場合だけ使う。一般的なUI改善や選定のみの依頼では起動しない。"
+license: MIT
 metadata:
   design-id: "glass"
 ---

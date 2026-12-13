@@ -1,6 +1,7 @@
 ---
 name: itoman-mabuni-ui
 description: "糸満意匠室の「祈りの丘」をWeb UIに適用する。説明を読んでから、判断する。ユーザーが「祈りの丘」または itoman-mabuni-ui の適用を指定した場合、または明示的なデザイン選定依頼でこの案を選び、適用まで依頼されている場合だけ使う。一般的なUI改善や選定のみの依頼では起動しない。"
+license: MIT
 metadata:
   design-id: "peace"
 ---
