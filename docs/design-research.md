@@ -60,3 +60,14 @@ Issue #55 で、5案を統一デザインシステムの初期試作（市民向
 | [海ぶどうの房](https://yantkys.github.io/itoman-design/systems/?theme=budo&view=guide) | 房で開き、粒を集め、一粒ずつ戻す | 枝分かれ（ガジュマル）や進捗（琉球ガラスの器）ではなく、段階的な開示と条件の集約・個別解除 |
 | [与座の水車](https://yantkys.github.io/itoman-design/systems/?theme=suisha&view=guide) | 少ない選択肢を、輪の上で組み合わせる | 二条件の選択（大綱・菊畑の灯り）を放射状に配置。一覧表示に切り替えられ、台帳には適用しない |
 | [荒崎の先端](https://yantkys.github.io/itoman-design/systems/?theme=arasaki&view=guide) | 今いる地点、進める範囲、終わる場所を一緒に示す | 次の一手（青紋）や再開（スージグヮー）ではなく、進めない理由・終点・戻り道を一本の道のりで示す |
+
+## 未昇格の個別案の再評価（Issue #57）
+
+最初の個別20案のうち統一案へ直接昇格していなかった10案を、統一23案と比べ直しました。既存案で役割を果たせない設計思想を持つ2案を、初期試作のみ（`practical: false`・`skill: false`）で統一案に加えています。展開は Claude Opus 5.5 が担当しました。
+
+| 統一案 | 個別原案（制作） | 設計原則 | 原案から発展させた点 |
+| --- | --- | --- | --- |
+| [日日のこよみ](https://yantkys.github.io/itoman-design/systems/?theme=koyomi&view=guide) | [日日のこよみ](https://yantkys.github.io/itoman-design/?design=o-koyomi)（Opus） | 「いつ」を入口に、日と週の暦で読む | 日めくりを週の帯と日の頁の二段にし、時刻表の帯で選ぶ予約と、職員向けの日別件数・時刻の段に広げた |
+| [三村のハーレー](https://yantkys.github.io/itoman-design/systems/?theme=hare&view=guide) | [三村のハーレー](https://yantkys.github.io/itoman-design/?design=g4n-hare)（Gemini 4 Neon） | 並んだレーンで、同じ目盛りの進み具合を比べる | お知らせの3レーン比較を、窓口ごとのレーンと共通の段階の目盛りに改めた。航跡の3ステップは荒崎の先端と重なるため引き継がない |
+
+日日のこよみの旧暦は、共通データの6月18日（木）を2026年とみなし、旧暦五月朔日を6月15日として数えた参考表示です。三村のハーレーの段階の並びは、受付の状態を並べた試作用の見立てです。
