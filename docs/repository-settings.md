@@ -6,7 +6,7 @@
 
 [リポジトリのトップ](https://github.com/YanTKYS/itoman-design)で About の歯車を開き、次の内容を確認して「Save changes」で保存します。
 
-- **Description** の案は「糸満意匠室｜糸満の風土を題材にした個人の非公式な行政UIデザイン研究。画面を比較でき、Webアプリに使える18種類のAgent Skillsを提供します。」
+- **Description** の案は「糸満意匠室｜糸満の風土を題材にした個人の非公式な行政UIデザイン研究。画面を比較でき、Webアプリ向けのAgent Skillsは公開版18案、開発版25案です。」
 - **Topics** は `agent-skills`、`ui-design`、`design-system`、`claude-code`、`codex`、`web-ui` を一つずつ入力します。
 - **Website（Homepage）** は既存の `https://yantkys.github.io/itoman-design/` を維持します。Pages の公開元やドメインを変更する必要はありません。
 
@@ -16,7 +16,7 @@
 
 ![糸満意匠室。糸満の風土から考える行政UI、デザイン比較と18 Agent Skills。個人による非公式のデザイン研究。](./images/social-preview.png)
 
-この画像は共有カード用に文字と幾何図形で作成しました。既存の図版や自治体の標章は使用していません。画像は MIT の対象外で、Skill 専用 ZIP にも含めません。
+画像の「18 Agent Skills」は公開版 v0.1.0 の案数です。この画像は共有カード用に文字と幾何図形で作成しました。既存の図版や自治体の標章は使用していません。画像は MIT の対象外で、Skill 専用 ZIP にも含めません。
 
 ## 正式リリース
 

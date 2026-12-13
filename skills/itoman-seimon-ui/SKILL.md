@@ -3,7 +3,7 @@ name: itoman-seimon-ui
 description: "糸満意匠室の「青紋」をWeb UIに適用する。次の一手を、青で示す。ユーザーが「青紋」または itoman-seimon-ui の適用を指定した場合、または明示的なデザイン選定依頼でこの案を選び、適用まで依頼されている場合だけ使う。一般的なUI改善や選定のみの依頼では起動しない。"
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   design-id: "blue"
 ---
 
