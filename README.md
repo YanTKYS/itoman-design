@@ -2,6 +2,8 @@
 
 糸満市の海・暮らし・文化を行政向け画面の設計に生かす、個人の非公式なデザイン研究です。お知らせと相談予約は架空の共通データを使い、個人情報の収集や申請の送信は行いません。各案の図版はこの試作のために制作しました。
 
+[比較サイトを開く](https://yantkys.github.io/itoman-design/) · [目的別の選び方](#目的別の選び方issue-35) · [18案と使い方](#統一案を別のwebアプリで使うagent-skills) · [検証結果](./docs/skill-validation.md) · [ライセンス](#ライセンス) · [変更履歴](./CHANGELOG.md)
+
 ## ディレクトリ構成
 
 共通の入口はルートの `index.html` です。`app.js`・`style.css` は共通処理・スタイルと初期の Astra 6.2 の5案を兼ねます。ほかの個別15案は `individual/`、統一18案は `systems/`、単独で使える Agent Skill は `skills/` にあります。`assets/` の図版は個別案と統一案で共有します。
@@ -27,7 +29,7 @@
 
 [糸満意匠室の比較サイト](https://yantkys.github.io/itoman-design/#systems)で「目的別の選び方」を開くと、8目的・13判断例から9場面で比較できます。選定には `systems/selection.js` の候補と `systems/catalog.js` の用途・制約・見どころ、`systems/scenarios.js` の開始条件を参照します。以下は対応の早見表です。案名から設計と出典、右端から単独で使う適用手順を開けます。
 
-[全18案の独立適用検証](./docs/skill-validation.md)では、既存アプリで再現できた点と未検証の範囲を案ごとに確認できます。検証ではフォルダーをコピーせず、固定コミットの指定した `SKILL.md` を直接参照しました。インストールや自動起動、改訂後の再適用は未検証です。
+[独立適用検証](./docs/skill-validation.md)では、改訂前の固定版を17リポジトリ・18件で直接参照し、結果をもとに11案を改訂しました。部分適用や実環境で未確認の例があります。改訂後の再適用・正式インストール・自動起動は未検証です。
 
 | 案 | 用途の例 | 主な制約 | Skill |
 | --- | --- | --- | --- |
@@ -50,7 +52,15 @@
 | [照屋の石獅子](https://yantkys.github.io/itoman-design/systems/?theme=watch&view=guide) | 入力不備や未処理案件の優先確認 | 優先順は研究用。実際の緊急度は示さない。 | [`itoman-teruya-ui`](./skills/itoman-teruya-ui/SKILL.md) |
 | [水揚げの先へ](https://yantkys.github.io/itoman-design/systems/?theme=relay&view=guide) | 受付から担当係への申し送りの確認 | 役割は架空例。実際の割当は行わない。 | [`itoman-mizuage-ui`](./skills/itoman-mizuage-ui/SKILL.md) |
 
-導入する案を一つ選び、ダウンロードしたリポジトリの `skills/` から該当フォルダーを同梱の `LICENSE` ごとコピーします。例えば青紋なら、対象プロジェクトのルートを基準に次のどちらかに置き、新しいセッションで認識を確認します。
+#### 固定版を直接参照する
+
+フォルダーのコピーは不要です。上表で選んだ `SKILL.md` を GitHub で開き、`y` キーでコミットを固定した URL にして、適用範囲と一緒に指定します。初回リリース後は公開されたタグでも版を固定できます。
+
+依頼例「[この版の青紋](https://github.com/YanTKYS/itoman-design/blob/aaf08ae6d5ce9d96a59f204ab8a2a2f9efe4528e/skills/itoman-seimon-ui/SKILL.md)を設計指示として直接参照し、登録フォームに工程ごとの残数を示してください。保存や検証は維持してください」
+
+#### フォルダーをコピーする
+
+リポジトリまたは展開した Skill 専用 ZIP の `skills/` から、使う案のフォルダーだけを `LICENSE` ごとコピーします。例えば青紋なら、対象プロジェクトのルートを基準に次のどちらかに置き、新しいセッションで認識を確認します。
 
 - Claude Code では `.claude/skills/itoman-seimon-ui/SKILL.md`。依頼例「/itoman-seimon-ui 登録フォームに青紋を適用し、工程ごとに入力の残りを示してください」
 - Codex では `.agents/skills/itoman-seimon-ui/SKILL.md`。依頼例「$itoman-seimon-ui 既存の注文編集に青紋を適用してください。保存や検証は維持してください」
@@ -134,6 +144,18 @@ Opus の5案は `individual/opus/`（`opus.js`・`opus.css`）と `assets/opus/`
 | 万次郎の羅針盤 | 海図の座標付き航海日誌タブと、相談内容×時間帯の方位マトリクス予約 | [ジョン万次郎 上陸の地](https://www.city.itoman.lg.jp/site/kankou-navi/1873.html)、[大度浜海岸（ジョン万ビーチ）](https://www.city.itoman.lg.jp/site/kankou-navi/1810.html) |
 
 各案の着想・設計思想・適した用途・出典の全文は、それぞれの画面下部「意匠の背景」と一覧の研究ノートにあります。日日のこよみの曜日・旧暦は、架空のお知らせの日付を2026年とみなした参考表示です。
+
+## Skill 専用 ZIP の作成
+
+初回版の添付候補を手元で作る場合は、配布対象のコミットをチェックアウトし、リポジトリ直下で次を実行します。出力先はリポジトリの外です。一覧ではディレクトリを除きます。
+
+```sh
+git archive --format=zip --output=../itoman-design-skills-v0.1.0.zip HEAD \
+  'skills/itoman-*-ui/SKILL.md' 'skills/itoman-*-ui/LICENSE'
+unzip -Z1 ../itoman-design-skills-v0.1.0.zip | grep -v '/$'
+```
+
+18フォルダーに `SKILL.md` と `LICENSE` が各1件、計36ファイルあることを確認します。各フォルダーは単独で取り出せます。GitHub が自動生成する **Source code** はリポジトリ全体のアーカイブで、[MIT の対象外](#mit-の対象外)の図版も含みます。
 
 ## ライセンス
 
