@@ -610,5 +610,17 @@ const kimiOpus = (() => {
     if (theme.id === "budo" && tray) tray.innerHTML = trayChips();
   }
 
-  return { guides, booking, review, desk, components, manual, blocked, update, handle, expansion };
+  return {
+    scope: "kimi-opus",
+    guides,
+    booking,
+    review,
+    desk,
+    components,
+    manual,
+    blocked,
+    update,
+    handle,
+    expansion,
+  };
 })();

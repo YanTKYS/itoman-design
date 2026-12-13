@@ -1,0 +1,637 @@
+/* 未昇格の個別案を再評価して追加した統一案（初期試作のみ） */
+.revisit {
+  --surface: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.revisit .banner img {
+  width: 34%;
+  object-fit: cover;
+}
+.revisit .manual > .ko-origin {
+  grid-column: 1/-1;
+}
+.revisit .uses dt {
+  color: var(--key);
+}
+.revisit .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.revisit .filters button {
+  border: 1px solid var(--line);
+  border-radius: var(--control);
+  background: var(--surface);
+}
+.revisit .filters [aria-pressed="true"] {
+  border-color: var(--key);
+  background: var(--key);
+  color: white;
+}
+
+/* 日日のこよみ：日付を入口に、週の帯と日の頁で読む */
+.koyomi {
+  --key: #b0245e;
+  --text: #2a2326;
+  --wash: #f8e6ee;
+  --page: #fbf8f3;
+  --line: #e2d4d8;
+  --radius: 4px;
+  --control: 4px;
+  --leaf: #4f7a3a;
+}
+.koyomi h1,
+.koyomi h2,
+.koyomi h3,
+.koyomi legend {
+  font-family: var(--serif);
+}
+.koyomi .banner {
+  background:
+    radial-gradient(circle, var(--text) 3px, transparent 3.5px) 0 6px / 18px
+      18px repeat-x,
+    white;
+  padding-top: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ky-form,
+.ky-desk {
+  padding: var(--space);
+}
+.ky-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  background: white;
+}
+.ky-week li {
+  display: grid;
+  justify-items: center;
+  padding: 8px 2px;
+  line-height: 1.3;
+}
+.ky-week li + li {
+  border-left: 1px solid var(--line);
+}
+.ky-week b {
+  font: 700 22px/1.2 var(--serif);
+}
+.ky-week .ky-w,
+.ky-week small {
+  font-size: 12px;
+}
+.ky-week .ky-kyu {
+  color: var(--leaf);
+}
+.ky-week .is-today .ky-kyu {
+  color: white;
+}
+.ky-week .is-rest {
+  color: #6b5c62;
+}
+.ky-week .is-today {
+  background: var(--key);
+  color: white;
+}
+.ky-week-note {
+  margin: 6px 0 20px;
+  font-size: 13px;
+}
+.ky-leaf {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  background:
+    radial-gradient(circle, var(--page) 4px, transparent 4.5px) 4px 5px / 20px
+      20px repeat-x,
+    white;
+  border: 1px solid var(--line);
+  border-top: 22px solid var(--text);
+}
+.ky-date {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: 24px 12px;
+  border-right: 1px dashed var(--line);
+  text-align: center;
+}
+.ky-m {
+  font-size: 18px;
+  font-weight: 700;
+}
+.ky-date b {
+  font: 700 112px/1 var(--serif);
+  color: var(--key);
+}
+.ky-date .ky-w {
+  font-weight: 700;
+  font-size: 18px;
+}
+.ky-date small {
+  margin-top: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--leaf);
+  color: var(--leaf);
+  font-size: 13px;
+}
+.ky-page {
+  padding: var(--gap) var(--space) var(--space);
+  min-width: 0;
+}
+.koyomi .topic {
+  margin: 0;
+}
+.koyomi .topic .options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.koyomi .options label:has(:checked) {
+  box-shadow: inset 0 -4px 0 var(--key);
+}
+.ky-band {
+  margin: 28px 0 0;
+}
+.ky-band legend small {
+  display: block;
+  font: 500 13px system-ui, sans-serif;
+}
+.ky-scale {
+  position: relative;
+  height: 18px;
+  margin: 12px 0 2px;
+  font-size: 12px;
+  color: #6b5c62;
+}
+.ky-scale span {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.ky-scale span:first-child {
+  transform: none;
+}
+.ky-scale span:last-child {
+  transform: translateX(-100%);
+}
+.ky-track {
+  container-type: inline-size;
+  position: relative;
+  height: 76px;
+  border-top: 4px solid var(--text);
+  background: repeating-linear-gradient(
+      90deg,
+      var(--line) 0 1px,
+      transparent 1px calc(100% / 7)
+    )
+    top / 100% 12px no-repeat;
+}
+.ky-track label {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 62px;
+  min-height: 64px;
+  cursor: pointer;
+}
+.ky-track input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.ky-slot {
+  display: block;
+  width: calc(100cqw / 14);
+  min-width: 18px;
+  height: 28px;
+  border: 2px solid var(--key);
+  border-top: 0;
+  background: var(--wash);
+}
+.ky-track strong {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.ky-track label:has(:checked) .ky-slot {
+  background: var(--key);
+}
+.ky-track label:has(:checked) strong {
+  color: var(--key);
+  text-decoration: underline 3px;
+  text-underline-offset: 5px;
+}
+.ky-track label:has(:focus-visible) {
+  outline: 3px solid #175cca;
+  outline-offset: 3px;
+}
+.ky-act {
+  margin-top: 12px;
+}
+.ky-review {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+.ky-review b {
+  font: 700 64px/1 var(--serif);
+  color: var(--key);
+}
+.ky-review span {
+  font-weight: 700;
+}
+.ky-review small {
+  display: block;
+  font-weight: 500;
+  color: var(--leaf);
+}
+.ky-desk h2 {
+  margin-bottom: 8px;
+}
+.ky-tier {
+  margin-top: 18px;
+}
+.ky-tier h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--key);
+}
+.ky-tier h3 span {
+  font: 700 22px system-ui, sans-serif;
+}
+.ky-tier h3 small {
+  font: 500 14px system-ui, sans-serif;
+}
+.ky-tier ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ky-record {
+  border-bottom: 1px dashed var(--line);
+}
+.ky-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 0;
+}
+.ky-what {
+  flex: 1;
+  min-width: 10em;
+}
+.ky-what small {
+  display: block;
+  font-size: 14px;
+}
+.ky-line .secondary {
+  padding: 6px 12px;
+}
+.ky-none {
+  padding: 10px 0;
+  font-size: 14px;
+  color: #6b5c62;
+}
+
+/* 三村のハーレー：窓口ごとのレーンを同じ目盛りで比べる */
+.hare {
+  --key: #a3282c;
+  --text: #1d2a3a;
+  --wash: #fde9e7;
+  --page: #eef3f8;
+  --line: #c9d5e2;
+  --radius: 6px;
+  --control: 6px;
+  --sea: #1f4e8c;
+  --lane0: #a3282c;
+  --lane1: #1f4e8c;
+  --lane2: #8a6a12;
+}
+.hare .banner {
+  background: var(--sea);
+  color: white;
+}
+.hr-form,
+.hr-desk {
+  padding: var(--space);
+}
+.hr-form {
+  display: grid;
+  gap: var(--space);
+}
+.hr-lanes {
+  margin: 0;
+}
+.hr-lanes legend small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.hr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  gap: 0 12px;
+  margin-top: 14px;
+}
+.hr-lane {
+  position: relative;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  gap: 6px;
+  padding: 14px 14px 12px;
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--lane);
+  border-radius: 0 0 var(--radius) var(--radius);
+  cursor: pointer;
+}
+.hr-lane input {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--lane);
+}
+.hr-no {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--lane);
+}
+.hr-lane strong {
+  font-size: 19px;
+}
+.hr-row {
+  font-size: 15px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.hr-row small {
+  display: block;
+  font-size: 12px;
+  color: #55657a;
+}
+.hr-boat {
+  height: 18px;
+  margin-top: 6px;
+  border-top: 2px dashed var(--line);
+}
+.hr-lane:has(:checked) {
+  box-shadow: inset 0 0 0 2px var(--lane);
+}
+.hr-lane:has(:checked) .hr-boat {
+  border-top: 2px solid var(--lane);
+}
+.hr-lane:has(:checked) .hr-boat::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 12px;
+  margin: -7px 0 0 auto;
+  background: var(--lane);
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 8% 100%);
+}
+.hr-lane:hover {
+  border-color: var(--lane);
+}
+.hr-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--gap);
+  padding-top: var(--gap);
+  border-top: 3px double var(--sea);
+}
+.hr-start fieldset {
+  margin: 0;
+}
+.hr-start .date {
+  grid-column: 1/-1;
+}
+.hare .time .options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hr-review {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-left: 6px solid var(--lane);
+  font-weight: 700;
+}
+.hr-review .hr-no {
+  display: block;
+}
+.hr-note {
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.hr-board {
+  display: grid;
+  gap: 10px;
+}
+.hr-head,
+.hr-race {
+  display: grid;
+  grid-template-columns: 200px repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.hr-head {
+  padding: 0 10px 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sea);
+}
+.hr-head small {
+  display: block;
+  font-weight: 500;
+}
+.hr-race {
+  padding: 10px;
+  background: white;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--lane);
+}
+.hr-race h3 {
+  font-size: 17px;
+}
+.hr-race h3 .hr-no {
+  display: block;
+}
+.hr-race h3 small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+.hr-gauge {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin-top: 8px;
+}
+.hr-gauge i {
+  flex: var(--n) 0 0;
+}
+.hr-gauge i:nth-child(1) {
+  background: #9fb3cc;
+}
+.hr-gauge i:nth-child(2) {
+  background: var(--key);
+}
+.hr-gauge i:nth-child(3) {
+  background: var(--sea);
+}
+.hr-cell {
+  padding: 8px;
+  border-radius: var(--radius);
+  background: var(--page);
+  min-width: 0;
+}
+.hr-stage {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.hr-cell ul {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.hr-boat-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--lane);
+  border-radius: 4px;
+}
+.hr-boat-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 6px 8px;
+}
+.hr-boat-line .start {
+  font-size: 17px;
+}
+.hr-boat-line .secondary {
+  margin-left: auto;
+  padding: 4px 10px;
+}
+.hr-empty {
+  padding: 6px;
+  text-align: center;
+  color: #6d7a8a;
+}
+
+@media (max-width: 850px) {
+  .ky-leaf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ky-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 14px var(--gap);
+    border-right: 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ky-date b {
+    font-size: 64px;
+  }
+  .ky-date small {
+    margin: 0;
+  }
+  .koyomi .topic .options,
+  .hr-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hr-grid {
+    gap: 10px;
+  }
+  .hr-lane {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+  .hr-start {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .hr-start .primary {
+    justify-self: start;
+  }
+  .hr-head {
+    display: none;
+  }
+  .hr-race {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+  }
+  .hr-race h3 {
+    grid-column: 1/-1;
+  }
+  .hr-stage {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sea);
+  }
+  .hr-cell {
+    padding: 6px;
+  }
+  .hr-boat-line {
+    padding: 4px 6px;
+  }
+  .hr-boat-line .secondary {
+    width: 100%;
+    margin: 0;
+    padding: 4px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 600px) {
+  .ky-week b {
+    font-size: 18px;
+  }
+  .ky-week small {
+    font-size: 10px;
+  }
+  .ky-week .ky-kyu {
+    display: none;
+  }
+  .ky-track label {
+    min-width: 56px;
+  }
+  .ky-track strong {
+    font-size: 15px;
+  }
+  .hr-boat-line .start {
+    font-size: 15px;
+  }
+  .hr-boat-line .code {
+    font-size: 12px;
+  }
+}
