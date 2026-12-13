@@ -1122,7 +1122,7 @@
   border-top-style: solid;
   border-color: var(--key);
 }
-.ar-route button {
+.ar-route .ar-point {
   position: relative;
   z-index: 1;
   display: grid;
@@ -1132,7 +1132,8 @@
   padding: 0 6px 6px;
   text-align: center;
 }
-.ar-route button:disabled {
+.ar-route .ar-point:disabled,
+.ar-sample .is-ahead .ar-point {
   cursor: default;
   color: #5d6b66;
 }
@@ -1180,6 +1181,14 @@
 }
 .ar-route li.is-here:last-child b {
   color: var(--cape);
+}
+.ar-sample {
+  margin: 0 0 8px;
+}
+.ar-sample figcaption {
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.7;
 }
 .ar-why {
   margin-top: 12px;

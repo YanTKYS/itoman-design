@@ -371,19 +371,30 @@ const kimiOpus = (() => {
     if (!time()) return { at: 1, why: "希望時間を選ぶと、先端（確認）まで進めます。" };
     return { at: 2, why: "先端まで進めます。「予約内容を確認する」で確認して終わります。" };
   }
-  function route() {
+  // sample は設計と部品の見本。地点は押せない表示にし、市民向けへの案内を添える。
+  function route(sample = false) {
     const { at, why } = reach();
     const done = (i) => (i === 0 ? current() : i === 1 ? time() : state.reviewing);
-    return `<nav class="ar-route" aria-label="手続きの道のり"><ol style="--at:${at}">${stops
+    const open = sample
+      ? `<figure class="ar-route ar-sample"><figcaption>見本（表示のみ）：現在の選択に応じた道のりです。地点を押して欄へ移る操作は<a data-view href="${destination(theme.id, "resident")}">市民向けの予約</a>で試せます。</figcaption>`
+      : '<nav class="ar-route" aria-label="手続きの道のり">';
+    return `${open}<ol style="--at:${at}">${stops
       .map(([key, label], i) => {
         const status =
           i === 2 && state.reviewing ? "到着" : done(i) ? "通過" : i === at ? "現在地" : "まだ進めません";
         const value = i === 0 ? current()?.name : i === 1 ? time() : "";
-        return `<li class="${done(i) ? "is-done" : ""} ${i === at ? "is-here" : ""} ${i > at ? "is-ahead" : ""}">
-          <button type="button" data-stop="${key}" ${i === at ? 'aria-current="step"' : ""} ${i > at ? "disabled" : ""}>
-            <span class="ar-mark" aria-hidden="true"></span><b>${label}</b><small>${value || status}</small></button></li>`;
+        const inner = `<span class="ar-mark" aria-hidden="true"></span><b>${label}</b><small>${value || status}</small>`;
+        return `<li class="${done(i) ? "is-done" : ""} ${i === at ? "is-here" : ""} ${i > at ? "is-ahead" : ""}" ${sample && i === at ? 'aria-current="step"' : ""}>${
+          sample
+            ? `<span class="ar-point">${inner}</span>`
+            : `<button type="button" class="ar-point" data-stop="${key}" ${i === at ? 'aria-current="step"' : ""} ${i > at ? "disabled" : ""}>${inner}</button>`
+        }</li>`;
       })
-      .join("")}</ol>${note(why, "p", "ar-why")}</nav>`;
+      .join("")}</ol>${
+      sample
+        ? `<p class="ar-why">${why}</p></figure>`
+        : `${note(why, "p", "ar-why")}</nav>`
+    }`;
   }
   function arasakiBooking(action) {
     return `<form class="booking ar-form" novalidate>${route()}
@@ -460,7 +471,7 @@ const kimiOpus = (() => {
       case "suisha":
         return `${modeSwitch()}<p class="sw-plain">輪は3件程度の選択肢に限り、一覧表示への切替を必ず添えます。</p>${wheel ? `<div class="sw-wheel sw-small" ${wheelAttrs()}>${ring("time", "希望時間（外輪）", slots.map((t) => `<strong>${t}</strong>`), outer)}${note(hub(), "p", "sw-hub")}</div>` : timeChoice()}`;
       case "arasaki":
-        return `<form class="ar-form" novalidate>${route()}</form>`;
+        return route(true);
     }
   }
 
