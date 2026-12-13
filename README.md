@@ -49,13 +49,13 @@
 
 ### 版の選び方
 
-全案で共通の配布版を使い、公開時はタグ `vX.Y.Z` と各 `SKILL.md` の `metadata.version`（`X.Y.Z`）をそろえます。現在の `0.1.0` は初回配布候補です。コピー後も取得版を確認できますが、版番号だけでは独自変更や更新の有無は分かりません。タグ以外から取得した場合はコミット SHA も控えてください。
+全案で共通の配布版を使い、公開時はタグ `vX.Y.Z` と各 `SKILL.md` の `metadata.version`（`X.Y.Z`）をそろえます。初回配布版の版番号は `v0.1.0` です。配布版は [Releases](https://github.com/YanTKYS/itoman-design/releases) から入手します。コピー後も取得版を確認できますが、版番号だけでは独自変更や更新の有無は分かりません。タグ以外から取得した場合はコミット SHA も控えてください。
 
 ### 固定版を直接参照する
 
-フォルダーのコピーは不要です。上表で選んだ `SKILL.md` を GitHub で開き、`y` キーでコミットを固定した URL にして、適用範囲と一緒に指定します。公開後はブランチ選択メニューの「Tags」で版を選んでから、対象の `SKILL.md` を開く方法もあります。
+フォルダーのコピーは不要です。上表で選んだ `SKILL.md` を GitHub で開き、`y` キーでコミットを固定した URL にして、適用範囲と一緒に指定します。ブランチ選択メニューの「Tags」で配布版を選んでから、対象の `SKILL.md` を開く方法もあります。
 
-依頼例「[この版の青紋](https://github.com/YanTKYS/itoman-design/blob/aaf08ae6d5ce9d96a59f204ab8a2a2f9efe4528e/skills/itoman-seimon-ui/SKILL.md)を設計指示として直接参照し、登録フォームに工程ごとの残数を示してください。保存や検証は維持してください」
+依頼例「[この版の青紋](https://github.com/YanTKYS/itoman-design/blob/c4338aab133f082ce2019e865e6f0c2c30a84d07/skills/itoman-seimon-ui/SKILL.md)を設計指示として直接参照し、登録フォームに工程ごとの残数を示してください。保存や検証は維持してください」
 
 ### フォルダーをコピーする
 
@@ -63,11 +63,11 @@
 
 ```sh
 src=$(mktemp -d)
-git clone --depth 1 https://github.com/YanTKYS/itoman-design.git "$src"
+git clone --depth 1 --branch v0.1.0 https://github.com/YanTKYS/itoman-design.git "$src"
 git -C "$src" rev-parse HEAD
 ```
 
-タグ公開後に版を指定する場合は、上の `git clone` に `--branch v0.1.0` など公開済みのタグを指定します。ZIP を使う場合は `src` に展開先の `skills/` があるディレクトリを指定します。
+別の配布版を取得する場合は、`--branch v0.1.0` のタグを読み替えます。[Releases](https://github.com/YanTKYS/itoman-design/releases) の Skill 専用 ZIP を使う場合は、上の clone の代わりに ZIP を展開し、`src` に展開先の `skills/` があるディレクトリを指定します。
 
 青紋のコピー例です。利用するツールの方だけ実行します。
 
@@ -93,7 +93,7 @@ cp -R "$src/skills/itoman-seimon-ui" .agents/skills/
 
 ### Skill 専用 ZIP の作成
 
-初回版の添付候補を手元で作る場合は、配布対象のコミットをチェックアウトし、リポジトリ直下で次を実行します。出力先はリポジトリの外です。一覧ではディレクトリを除きます。
+配布版の ZIP を手元で作る場合は、対象タグをチェックアウトし、リポジトリ直下で次を実行します（v0.1.0 の例）。出力先はリポジトリの外です。一覧ではディレクトリを除きます。
 
 ```sh
 git archive --format=zip --output=../itoman-design-skills-v0.1.0.zip HEAD \
