@@ -116,7 +116,7 @@ python3 scripts/validate-skills.py
 
 ## リポジトリ構成・研究資料
 
-[個別20案の研究資料](./docs/design-research.md)に着想、設計の特徴、制作担当、出典をまとめています。[GitHub の表示設定](./docs/repository-settings.md)は管理者向けの案内です。
+[個別20案の研究資料](./docs/design-research.md)に着想、設計の特徴、制作担当、出典をまとめています。[GitHub の表示設定とリリース](./docs/repository-settings.md)は管理者向けの案内です。
 
 共通の入口は `index.html` です。`app.js`・`style.css` は共通部分と個別5案を含み、残る15案は `individual/` にあります。統一案は `systems/`、共有図版は `assets/`、各 Skill は `skills/` にあります。
 
