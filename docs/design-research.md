@@ -48,3 +48,15 @@ Kimi K3 が示した5つの仮案（着想とUIの方向性）を出発点に、
 
 - 糸満市の公式サイトは作業環境から閲覧できず、県の資料（PDF とページ）は本文で、報道と文化遺産オンラインは検索結果の抜粋で内容を確かめました。各案の画面下部「意匠の背景」に、仮案・確認と修正・設計思想・用途・出典を載せています。
 - 図版5点（SVG）は、写真・市章・既存の図版を使わず、この試作のために SVG のコードで作図しました。
+
+### 統一デザインシステムへの展開（初期試作）
+
+Issue #55 で、5案を統一デザインシステムの初期試作（市民向け・職員向け・設計と部品の3画面）に発展させました。個別原案の名称と出典を引き継ぎ、展開も Claude Opus 5.5 が担当しています。実用4画面と Skill は未配布で、`systems/catalog.js` では `practical: false`・`skill: false` で区別しています。
+
+| 統一案 | 設計原則 | 既存18案との違い |
+| --- | --- | --- |
+| [美々の水平線](https://yantkys.github.io/itoman-design/systems/?theme=bibi&view=guide) | 読む面と決める面を、一本の線で分ける | 順路（青紋）や列の照合（真壁の地平）ではなく、情報と操作の境界を全画面で固定 |
+| [西崎の結晶](https://yantkys.github.io/itoman-design/systems/?theme=crystal&view=guide) | 同じ情報を、粒の大きさで読み替える | 文字の調整（ミーカガン）ではなく、密度ごとにカード・表・格子へ配置を変え、選択と絞り込みは保つ |
+| [海ぶどうの房](https://yantkys.github.io/itoman-design/systems/?theme=budo&view=guide) | 房で開き、粒を集め、一粒ずつ戻す | 枝分かれ（ガジュマル）や進捗（琉球ガラスの器）ではなく、段階的な開示と条件の集約・個別解除 |
+| [与座の水車](https://yantkys.github.io/itoman-design/systems/?theme=suisha&view=guide) | 少ない選択肢を、輪の上で組み合わせる | 二条件の選択（大綱・菊畑の灯り）を放射状に配置。一覧表示に切り替えられ、台帳には適用しない |
+| [荒崎の先端](https://yantkys.github.io/itoman-design/systems/?theme=arasaki&view=guide) | 今いる地点、進める範囲、終わる場所を一緒に示す | 次の一手（青紋）や再開（スージグヮー）ではなく、進めない理由・終点・戻り道を一本の道のりで示す |

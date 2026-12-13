@@ -3,6 +3,7 @@ const guidelines = {
   ...studyGuides,
   ...explorations.guides,
   ...secondStudies.guides,
+  ...kimiOpus.guides,
   blue: {
     source: ["19766", "糸満市のシンボル・市の魚 タマン"],
     type: "ゴシック体。見出しは太く、入口と選択肢を左端でそろえます。8pxを単位に、選択肢は12px、別の工程は32px離します。",
@@ -131,16 +132,20 @@ function navigation() {
     civicSystems[0];
   secondStudy = theme.secondWave;
   const requested = params.get("view");
-  const applied = Object.hasOwn(practical.views, requested);
+  // 実用画面のない初期試作は、実用画面の一覧・切替に含めない。
+  const withPractical = civicSystems.filter((item) => item.practical !== false);
+  const applied =
+    Object.hasOwn(practical.views, requested) && theme.practical !== false;
+  const listed = applied ? withPractical : civicSystems;
   const choices = applied ? practical.views : views;
   view = Object.hasOwn(choices, requested) ? requested : "resident";
   document.title = `${theme.name}・${choices[view]}｜糸満意匠室`;
   document.querySelector("#stage").innerHTML = `
     <a href="${destination(theme.id, "resident")}" ${applied ? "" : 'aria-current="page"'}>初期試作 ${civicSystems.length}案</a>
-    <a href="${destination(theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較 ${civicSystems.length}案</a>`;
+    <a href="${destination(theme.practical === false ? withPractical[0].id : theme.id, "portal")}" ${applied ? 'aria-current="page"' : ""}>実用画面の比較 ${withPractical.length}案</a>`;
   document.querySelector("#views").classList.toggle("applied", applied);
-  themeToggle.innerHTML = `<span>${theme.name}</span>デザインを切り替え（${civicSystems.length}案）`;
-  document.querySelector("#themes").innerHTML = civicSystems
+  themeToggle.innerHTML = `<span>${theme.name}</span>デザインを切り替え（${listed.length}案）`;
+  document.querySelector("#themes").innerHTML = listed
     .map(
       (item) =>
         `<a href="${destination(item.id, view)}" ${item === theme ? 'aria-current="page"' : ""}>
@@ -160,11 +165,14 @@ function navigation() {
     <div><h2>${theme.name}の考え方</h2>
     <p>${theme.overview}</p>
     ${theme.original ? `<a class="original" href="../?design=${theme.original}">個別案「${theme.name}」を見る →</a>` : ""}
+    ${theme.practical === false ? '<p class="initial-only">初期試作のみ。実用画面は未実装で、Skill は配布していません。</p>' : ""}
     <a href="${guide.url ?? `https://www.city.itoman.lg.jp/site/kankou-navi/${guide.source[0]}.html`}">${guide.url ? "" : "糸満市"}「${guide.source[1]}」 ↗</a></div>
     <div><h2>${applied ? choices[view] + "の見どころ" : "市民と職員での使い分け"}</h2>
     <p>${applied ? theme.observations[view] : guide.roles}</p>
     <a data-view href="${destination(theme.id, view === "guide" ? "resident" : "guide")}">${view === "guide" ? "市民向けを試す" : "設計と部品を見る"} →</a></div>`;
-  screenRoot.className = theme.exploration
+  screenRoot.className = theme.kimiOpus
+    ? "kimi-opus " + theme.id
+    : theme.exploration
     ? "study exploration " + theme.id
     : secondStudy
       ? "study second " + theme.id
@@ -228,13 +236,14 @@ function resident() {
         "模擬予約はここまでです。実際の予約や送信は行いません。",
       ) +
       `<section class="review panel"><h2 tabindex="-1">選んだ相談枠</h2>
-      ${theme.exploration ? explorations.review() : secondStudy ? secondStudies.review() : ""}
+      ${theme.kimiOpus ? kimiOpus.review() : theme.exploration ? explorations.review() : secondStudy ? secondStudies.review() : ""}
       ${receipt(services[state.topic], slots[state.time])}
       <button class="primary" id="edit">選び直す</button></section>`
     );
   }
   const action =
     '<button class="primary" type="submit">予約内容を確認する <span aria-hidden="true">→</span></button>';
+  if (theme.kimiOpus) return kimiOpus.booking(action);
   if (theme.exploration) return explorations.booking(action);
   if (secondStudy) return secondStudies.booking(action);
   if (theme.original) return studyBooking(action);
@@ -319,6 +328,7 @@ function visibleBookings() {
 }
 function staff() {
   const rows = visibleBookings();
+  if (theme.kimiOpus) return kimiOpus.desk(rows);
   if (theme.exploration) return explorations.desk(rows);
   if (secondStudy) return secondStudies.desk(rows);
   if (theme.original) return studyDesk(rows);
@@ -359,16 +369,20 @@ function guidePage() {
         <div class="panel">
           <h3>窓口相談</h3>
           <p class="notice"><b aria-hidden="true">ⓘ</b> 相談は1枠30分です。</p>
-          ${theme.exploration ? explorations.components() : secondStudy ? secondStudies.components() : theme.id === "light" ? lightPicker() : theme.id === "horizon" ? selectBox("time", "希望時間", slots) : timeChoice()}
+          ${theme.kimiOpus ? kimiOpus.components() : theme.exploration ? explorations.components() : secondStudy ? secondStudies.components() : theme.id === "light" ? lightPicker() : theme.id === "horizon" ? selectBox("time", "希望時間", slots) : timeChoice()}
           <div class="sample-links"><a data-view class="primary" href="${destination(theme.id, "resident")}">予約フォームへ →</a>
           <a data-view class="secondary" href="${destination(theme.id, "staff")}">受付一覧へ</a></div>
         </div>
         <h3>状態表示とテーブル</h3>
         ${table(bookings.slice(0, 3))}
       </section>
-      <section><h2>4つの画面への展開</h2><dl class="uses">
+      ${
+        theme.practical === false
+          ? kimiOpus.manual(guide.uses)
+          : `<section><h2>4つの画面への展開</h2><dl class="uses">
         ${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => `<div><dt><a data-view href="${destination(theme.id, Object.keys(practical.views)[i])}">${name} →</a></dt><dd>${guide.uses[i]}</dd></div>`).join("")}
-      </dl></section>
+      </dl></section>`
+      }
     </div>`
   );
 }
@@ -428,6 +442,7 @@ screenRoot.addEventListener("change", (event) => {
   else state[name] = value;
   state.reviewing = false;
   if (theme.exploration) explorations.update();
+  if (theme.kimiOpus) kimiOpus.update(name);
   if (secondStudy) secondStudies.update();
   if (theme.id === "tree" && name === "topic") updateBranch();
   if (name === "pair")
@@ -439,6 +454,7 @@ screenRoot.addEventListener("change", (event) => {
 screenRoot.addEventListener("submit", (event) => {
   if (Object.hasOwn(practical.views, view)) return;
   event.preventDefault();
+  if (theme.kimiOpus && kimiOpus.blocked()) return;
   explorations.rememberConfirmation();
   state.reviewing = true;
   renderScreen();
@@ -448,6 +464,7 @@ screenRoot.addEventListener("click", (event) => {
   if (Object.hasOwn(practical.views, view)) return;
   const button = event.target.closest("button");
   if (!button) return;
+  if (theme.kimiOpus && kimiOpus.handle(button)) return;
   if (theme.exploration && explorations.handle(button)) return;
   if (secondStudy && secondStudies.handle(button)) return;
   if (button.id === "edit") {
@@ -473,6 +490,7 @@ screenRoot.addEventListener("click", (event) => {
     );
     if (theme.id === "casebook" && view === "staff") explorations.update();
     if (secondStudy && view === "staff") secondStudies.expansion(id, open);
+    if (theme.kimiOpus && view === "staff") kimiOpus.expansion();
     button.innerHTML = open
       ? '閉じる <span aria-hidden="true">−</span>'
       : '詳細 <span aria-hidden="true">＋</span>';
