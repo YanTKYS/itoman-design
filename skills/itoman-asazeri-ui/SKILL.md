@@ -3,6 +3,7 @@ name: itoman-asazeri-ui
 description: "糸満意匠室の「朝せりの札」をWeb UIに適用する。札と控えを、符号で照らし合わせる。ユーザーが「朝せりの札」または itoman-asazeri-ui の適用を指定した場合、または明示的なデザイン選定依頼でこの案を選び、適用まで依頼されている場合だけ使う。一般的なUI改善や選定のみの依頼では起動しない。"
 license: MIT
 metadata:
+  version: "0.1.0"
   design-id: "auction"
 ---
 
