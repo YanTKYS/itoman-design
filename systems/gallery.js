@@ -32,6 +32,7 @@ function mountGallery(root) {
         s.motif,
         s.overview.split("。")[0],
         s.use,
+        s.suite,
         s.limit,
         ...s.purposes.map((key) => purposes[key]),
       ].join(" "),
@@ -69,11 +70,11 @@ function mountGallery(root) {
     <div class="sectionhead"><div><p class="eyebrow">CIVIC DESIGN SYSTEMS</p>
     <h2 id="systems-title">統一デザインシステム</h2></div><span>全 ${civicSystems.length} 案</span></div>
     <p>図版から初期試作へ。2案を選ぶと、同じ場面で実用画面を操作できます。${initialOnly ? `「初期試作のみ」の${initialOnly}案は実用画面と Skill がなく、比較の対象外です。` : ""}${noSkill ? `「Skill 未配布」の${noSkill}案は実用画面で比較できますが、Skill はまだ配布していません。` : ""}</p>
-    <p class="research-note">用途と制約は個人研究での設計上の見立てです。利用者調査は行っていません。</p>
+    <p class="research-note">用途・制約と比較の判断例は個人研究での設計上の見立てです。利用者調査は行っていません。</p>
     <div class="finder" role="search" aria-label="統一デザインシステムを探す">
       <div class="search-line">
         <label for="study-search">キーワード</label>
-        <input type="search" id="study-search" autocomplete="off" placeholder="名称、地域のモチーフ、設計思想、用途">
+        <input type="search" id="study-search" autocomplete="off" placeholder="例　日付、表示密度、条件の集約">
         <button type="button" id="clear-search">条件をクリア</button>
       </div>
       <div class="purposes" role="group" aria-label="目的で絞り込む">
@@ -86,8 +87,8 @@ function mountGallery(root) {
       </div>
     </div>
     <details id="selection">
-      <summary>目的別の選び方　<span>候補と比較のポイント</span></summary>
-      <p>用途によって強みは変わります。候補は比較の一例で、順位や公式の推奨ではありません。</p>
+      <summary>目的別の選び方　<span>${selectionExamples.length}の判断例から2案を比較</span></summary>
+      <p>候補は比較の一例です。順位や公式の推奨ではありません。</p>
       <label for="goal">重視すること</label>
       <select id="goal"></select>
       <div class="selection-result"></div>
@@ -95,11 +96,13 @@ function mountGallery(root) {
       <button type="button" id="end-guide">ガイドを閉じて一覧へ ↓</button>
     </details>
     <div class="result-line"><strong role="status" id="study-count"></strong><span>比較候補は絞り込み後も残ります</span></div>
-    <div class="system-grid">${civicSystems.map(card).join("")}</div>
-    <p id="no-designs" hidden>該当する案がありません。キーワードや目的を変更してください。</p>
-    <div class="shortlist" hidden>
-      <div id="candidates" aria-live="polite"></div>
-      <button type="button" id="start-pair">2案を比較 →</button>
+    <div class="study-results">
+      <div class="system-grid">${civicSystems.map(card).join("")}</div>
+      <p id="no-designs" hidden>該当する案がありません。キーワードや目的を変更してください。</p>
+      <div class="shortlist" hidden>
+        <div id="candidates" aria-live="polite"></div>
+        <button type="button" id="start-pair">2案を比較 →</button>
+      </div>
     </div>
     <dialog id="pair" aria-labelledby="pair-title"></dialog>`;
   const search = root.querySelector("#study-search");
@@ -159,7 +162,7 @@ function mountGallery(root) {
     const { purpose: key, pick, remove } = button.dataset;
     if (button.dataset.fit) {
       returnTo = button;
-      choose(null, button.dataset.fit);
+      choose(purpose, button.dataset.fit);
     } else if (key || button.id === "clear-search") {
       returnTo = null;
       choose(key);
@@ -267,9 +270,16 @@ function openComparison(dialog, pair, initial = scenarios[0]) {
       .map((s) => `<option value="${s.id}">${s.name}</option>`)
       .join("");
     select.value = scene.id;
+    // 手動で同じ組み合わせを選んだときも、該当する場面だけ判断例の操作を案内する。
+    const example = selectionExamples.find(
+      (e) =>
+        e.scene === scene.id &&
+        e.candidates.every(([id]) => pair.some((s) => s.id === id)),
+    );
     dialog.querySelector("#scene-description").textContent =
       scene.condition +
-      scene.point +
+      "　" +
+      (example?.tryIt ?? scene.point) +
       (pair.some((s) => s.id === "traces") && scene.note ? scene.note : "");
     // 新しい文書で共通の開始条件を再現。片方を広げるときは両方の文書を保持する。
     panels.forEach((panel, i) => {

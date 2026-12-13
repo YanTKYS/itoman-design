@@ -4,57 +4,80 @@
 const selectionExamples = [
   {
     purpose: "read",
-    title: "説明を読んで手続きへ進む",
+    title: "申請中に説明を読み返す",
     scene: "article",
     candidates: [
       ["peace", "説明を順に読み、条件を理解してから申請するなら。"],
       ["market", "申請に移った後も、元の記事と相談先を照合するなら。"],
     ],
     tryIt:
-      "両案で記事内の申請リンクを開き、説明を読み返すのに必要な操作を比べます。",
+      "記事から申請へ進み、相談方法の説明と元記事のどちらを手元で読めるか確かめます。",
   },
   {
     purpose: "read",
-    title: "読む人が表示を調整する",
+    title: "案内から次の操作を見つける",
+    scene: "article",
+    candidates: [
+      ["bibi", "説明を読む場所と申し込みを決める場所を、線で分けたいなら。"],
+      ["blue", "青い見出しで入口を示し、申請では工程番号で順路を示すなら。"],
+    ],
+    tryIt:
+      "記事末の申込先を開き、入力の始まりを示す水平線と、青い工程番号を見比べます。",
+  },
+  {
+    purpose: "read",
+    title: "文字の見やすさと一覧性を調整",
     scene: "search",
     candidates: [
-      ["lens", "文字の大きさや明暗差を自分で選ぶ必要があるなら。"],
-      ["horizon", "標準の文字で読め、同時に多くの行を照合したいなら。"],
+      ["lens", "読む人に合わせて文字の大きさや明暗差を調整するなら。"],
+      ["crystal", "同じ案件の精読と一覧を行き来し、配置や情報量を変えるなら。"],
     ],
     tryIt:
-      "ミーカガンで「文字を拡大」「くっきり」を試し、受付番号と状態を一度に何件読めるか確かめます。",
+      "同じ受付の詳細を開きます。文字を拡大したときと小粒に替えたときで、番号と状態の見え方を比べます。",
   },
   {
     purpose: "input",
-    title: "分岐のある申請を途中から続ける",
+    title: "修正する欄と確認までの道筋を探す",
     scene: "error",
     candidates: [
-      ["tree", "相談分野で担当が変わり、行き先を確かめながら入力するなら。"],
-      ["alley", "入力を中断し、残った欄や修正箇所を探して戻るなら。"],
+      ["arasaki", "確認へ進めない理由と、終点までに残る項目を示すなら。"],
+      ["alley", "入力途中の値を項目ごとに見渡し、任意の欄から再開するなら。"],
     ],
     tryIt:
-      "相談方法を窓口に替えて必須欄を確認。スージグヮーの通常画面では入力途中にポータルへ移り、再開の入口を試せます。",
+      "地点や道しるべから機器の欄へ移り、機器を選んで人数を2人に直します。確認へ進める合図を比べます。",
   },
   {
     purpose: "input",
-    title: "予定を時刻から確かめる",
+    title: "少数の候補を組み合わせる",
     scene: "review",
     candidates: [
-      ["tide", "日時を最初に決め、予定の順序に沿って確認するなら。"],
-      ["light", "候補が少なく、日付と時刻の組み合わせを一度に選ぶなら。"],
+      ["suisha", "分野と時刻を別々に選び、輪の中心で確認したり一覧に替えたりするなら。"],
+      ["light", "日付と時刻の組み合わせを表の交点から一度に選ぶなら。"],
     ],
     tryIt:
-      "「入力内容を修正する」で戻り、希望日を保って開始時刻だけを変更します。",
+      "修正に戻り、7月6日のまま11時に変更。水車は分野と時刻、灯りは日付と時刻の組み合わせです。",
+  },
+  {
+    purpose: "input",
+    title: "選んだ条件を一つずつ直す",
+    scene: "revision",
+    candidates: [
+      ["budo", "選択条件を一か所に集め、不要な値を個別に外して選び直すなら。"],
+      ["knot", "相談内容と予定の二組を並べ、一方を保ってもう一方を変更するなら。"],
+    ],
+    tryIt:
+      "機器をスマートフォンに替え、日時が残るか確かめます。海ぶどうの房では器から機器だけを外して選び直せます。",
   },
   {
     purpose: "list",
-    title: "多数の受付から対象を探す",
+    title: "受付を日付から探す",
     scene: "search",
     candidates: [
-      ["blue", "処理状態で件数を絞ってから案件を開くなら。"],
-      ["horizon", "受付番号や時刻を列に沿って繰り返し照合するなら。"],
+      ["koyomi", "特定の日や週に注目し、月の暦から該当する受付へ移るなら。"],
+      ["tide", "日付を決めずに、新しい受付から順に相談時刻も確かめるなら。"],
     ],
-    tryIt: "未処理に絞り込み、同じ受付番号の詳細を開いて一覧へ戻ります。",
+    tryIt:
+      "6月28日の受付を暦と時系列の一覧から開きます。受付日と相談開始時刻を区別できるか確かめます。",
   },
   {
     purpose: "list",
@@ -65,17 +88,18 @@ const selectionExamples = [
       ["horizon", "符号を覚えず、番号や担当などの属性で照合するなら。"],
     ],
     tryIt:
-      "朝せりの札で符号一覧を開き、同じ符号の中から受付番号で一件を特定します。",
+      "朝せりの札で「符号で検索」を開くと、符号の選択で検索条件が置き換わります。真壁の地平では番号と担当の列を追います。",
   },
   {
     purpose: "compare",
-    title: "分野別の数値を比較する",
+    title: "分野ごとの処理状況を比べる",
     scene: "quarter",
     candidates: [
       ["stand", "受付件数と完了率など、指標を切り替えて差を見るなら。"],
-      ["horizon", "複数の指標を同じ表で同時に照らし合わせるなら。"],
+      ["hare", "分野ごとの受付件数と状態の内訳を、同じ尺度の帯で比べるなら。"],
     ],
-    tryIt: "完了率と受付件数を見比べ、狭い幅でも分母を見失わないか確認します。",
+    tryIt:
+      "道の駅の彩りで「完了率」に切り替え、ハーレーのレーンと分野ごとの完了数・受付件数を照合します。",
   },
   {
     purpose: "progress",
@@ -90,14 +114,14 @@ const selectionExamples = [
   },
   {
     purpose: "resume",
-    title: "複数の案件や下書きを行き来する",
+    title: "複数の案件を行き来する",
     scene: "pending",
     candidates: [
       ["casebook", "自分で残した複数件や、未反映の選択を行き来するなら。"],
       ["alley", "直近に開いた案件へ当時の検索条件ごと戻るなら。"],
     ],
     tryIt:
-      "別の案件も開き、作業中への追加と直近履歴を比較。うみふぞーの通常画面では電子申請で分野を替え、元の下書きに戻ります。",
+      "別の受付を開き、うみふぞーでは作業中に追加します。条件を変え、作業中と直近の履歴から同じ受付へ戻ります。",
   },
   {
     purpose: "change",
@@ -121,14 +145,14 @@ const selectionExamples = [
       "同じ期間の「3か月の内訳」に切り替え、完了数と未処理数を照合します。",
   },
   {
-    purpose: "role",
-    title: "用件を整理して担当を探す",
+    purpose: "read",
+    title: "分野の案内から相談先を探す",
     scene: "category",
     candidates: [
       ["hedge", "一つの用件を一枚の面で選ぶことを重視するなら。"],
       ["tree", "分野別に記事と相談先のつながりを追うなら。"],
     ],
-    tryIt: "記事を開き、関連する相談先を見つけて申請へ進みます。",
+    tryIt: "子育ての記事を開き、相談先が独立した面にあるか、同じ枝にあるかを比べます。",
   },
   {
     purpose: "role",
@@ -154,7 +178,7 @@ function mountSelection(root, purposes, compare) {
     )
     .join("");
 
-  // 候補の1案。判断例の候補でない案は、理由の代わりに用途を見出しにする。
+  // 適性と制約は一覧と同じカタログから読む。
   function article(s, reason) {
     return `
       <article>
@@ -162,8 +186,10 @@ function mountSelection(root, purposes, compare) {
         <p><b>${reason}</b></p>
         <p>注意　${s.limit}</p>
         <details><summary>4画面の適性と実画面</summary>
-          <h4>4画面を統一するなら</h4><p>${s.suite}</p>
-          <h4>用途を絞るなら</h4><p>${s.use}</p>
+          <h4>用途</h4><p>${s.use}</p>
+          <h4>${s.adaptation ? "全体と部品の使い分け" : "4画面を統一するなら"}</h4><p>${s.suite}</p>
+          ${s.adaptation ? `<h4>守る原則と変えられる表現</h4><p>${s.adaptation}</p>` : ""}
+          <h4>実画面で試す（別タブ）</h4>
           ${Object.entries(comparisonViews)
             .map(
               ([view, name]) =>
@@ -173,7 +199,7 @@ function mountSelection(root, purposes, compare) {
         </details>
       </article>`;
   }
-  // 判断例の候補に含まれない案（Issue #59 で実用画面を追加した7案など）は、1案だけの適性を示す。
+  // 判断例の組み替えで候補から外れた案も、単独で参照できる。
   function showDesign(id) {
     const s = civicSystems.find((item) => item.id === id);
     select.value = "";
@@ -198,9 +224,13 @@ function mountSelection(root, purposes, compare) {
   select.onchange = () => show(select.value);
   show(0);
   return (purpose, id) => {
-    const index = selectionExamples.findIndex((e) =>
-      id ? e.candidates.some(([key]) => key === id) : e.purpose === purpose,
+    // 同じ案が複数の判断例にあるときは、一覧で選んだ目的を優先する。
+    const includesDesign = (example) =>
+      example.candidates.some(([key]) => key === id);
+    let index = selectionExamples.findIndex(
+      (example) => example.purpose === purpose && (!id || includesDesign(example)),
     );
+    if (index < 0 && id) index = selectionExamples.findIndex(includesDesign);
     if (index < 0 && !id) return;
     if (index < 0) showDesign(id);
     else show(index);
