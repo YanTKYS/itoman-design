@@ -462,6 +462,8 @@ const kimiOpus = (() => {
       <div><dt>地域の着想</dt><dd>${theme.motif}。出典：<a href="${g.url}">${g.source[1]} ↗</a></dd></div>
       <div><dt>既存18案との違い</dt><dd>${g.contrast}</dd></div>
       <div><dt>向く用途と制約</dt><dd>${theme.use}。${theme.limit}</dd></div>
+      <div><dt>全体と部品の使い分け</dt><dd>${theme.suite}</dd></div>
+      <div><dt>守る原則と変えられる表現</dt><dd>${theme.adaptation}</dd></div>
       </dl></section>
       <section><h2>4つの画面への展開</h2>
       <p class="ko-pending">実用画面あり・Skill 未配布。架空データで操作できる研究用の試作です（Issue #59）。この案の Skill はまだ配布していません。</p>
