@@ -27,6 +27,8 @@
 
 [糸満意匠室の比較サイト](https://yantkys.github.io/itoman-design/#systems)で「目的別の選び方」を開くと、8目的・13判断例から9場面で比較できます。選定には `systems/selection.js` の候補と `systems/catalog.js` の用途・制約・見どころ、`systems/scenarios.js` の開始条件を参照します。以下は対応の早見表です。案名から設計と出典、右端から単独で使う適用手順を開けます。
 
+[全18案の独立適用検証](./docs/skill-validation.md)では、既存アプリで再現できた点と未検証の範囲を案ごとに確認できます。検証ではフォルダーをコピーせず、固定コミットの指定した `SKILL.md` を直接参照しました。インストールや自動起動、改訂後の再適用は未検証です。
+
 | 案 | 用途の例 | 主な制約 | Skill |
 | --- | --- | --- | --- |
 | [青紋](https://yantkys.github.io/itoman-design/systems/?theme=blue&view=guide) | 工程を順に進める申請 | 複数の用件を行き来する手掛かりは少なめ。 | [`itoman-seimon-ui`](./skills/itoman-seimon-ui/SKILL.md) |
@@ -53,7 +55,7 @@
 - Claude Code では `.claude/skills/itoman-seimon-ui/SKILL.md`。依頼例「/itoman-seimon-ui 登録フォームに青紋を適用し、工程ごとに入力の残りを示してください」
 - Codex では `.agents/skills/itoman-seimon-ui/SKILL.md`。依頼例「$itoman-seimon-ui 既存の注文編集に青紋を適用してください。保存や検証は維持してください」
 
-各フォルダー内の指示だけで適用方針を読めます。出典リンクは参照用です。外部アプリでの動作は未検証です。コピーや再配布の条件は[ライセンス](#ライセンス)をご覧ください。
+各フォルダー内の指示だけで適用方針を読めます。出典リンクは参照用です。コピーや再配布の条件は[ライセンス](#ライセンス)をご覧ください。
 
 ### 統一デザインシステム（Issue #9・#15・#21・#27）
 
