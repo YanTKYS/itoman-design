@@ -123,9 +123,10 @@ themeToggle.onclick = () => {
 };
 if (practical.scenario) document.body.classList.add("in-pane");
 
-function developmentSkillNote() {
-  if (!theme.developmentSkill) return "";
-  return `<p class="ko-pending">架空データを使った研究用の試作です。<br><a target="_blank" rel="noopener" href="https://github.com/YanTKYS/itoman-design/blob/main/skills/${theme.developmentSkill}/SKILL.md">この案の Skill（main 開発版）↗</a>　v0.1.0 には含まれません。v0.2.0 で正式配布予定です。</p>`;
+// v0.2.0 で追加した Skill の案に、Skill への入口と追加された版を示す。
+function addedSkillNote() {
+  if (!theme.addedSkill) return "";
+  return `<p class="ko-pending">架空データを使った研究用の試作です。<br><a target="_blank" rel="noopener" href="https://github.com/YanTKYS/itoman-design/blob/main/skills/${theme.addedSkill}/SKILL.md">この案の Skill（${theme.addedSkill}）↗</a>　v0.2.0 から配布対象です（v0.1.0 には含まれません）。</p>`;
 }
 
 function destination(id, section) {
@@ -173,7 +174,7 @@ function navigation() {
     <div><h2>${theme.name}の考え方</h2>
     <p>${theme.overview}</p>
     ${theme.original ? `<a class="original" href="../?design=${theme.original}">個別案「${theme.name}」を見る →</a>` : ""}
-    ${theme.practical === false ? '<p class="initial-only">初期試作のみ。実用画面は未実装で、Skill は配布していません。</p>' : view === "guide" ? "" : developmentSkillNote()}
+    ${theme.practical === false ? '<p class="initial-only">初期試作のみ。実用画面は未実装で、Skill は配布していません。</p>' : view === "guide" ? "" : addedSkillNote()}
     <a href="${guide.url ?? `https://www.city.itoman.lg.jp/site/kankou-navi/${guide.source[0]}.html`}">${guide.url ? "" : "糸満市"}「${guide.source[1]}」 ↗</a></div>
     <div><h2>${applied ? choices[view] + "の見どころ" : "市民と職員での使い分け"}</h2>
     <p>${applied ? theme.observations[view] : guide.roles}</p>
