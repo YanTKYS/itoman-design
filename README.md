@@ -2,13 +2,13 @@
 
 糸満市の海・暮らし・文化を行政向け画面の設計に生かす、個人の非公式なデザイン研究です。お知らせと相談予約は架空の共通データを使い、個人情報の収集や申請の送信は行いません。各案の図版はこの試作のために制作しました。
 
-[比較サイトを開く](https://yantkys.github.io/itoman-design/) · [18案と使い方](#agent-skills) · [検証結果](#検証結果) · [研究資料](./docs/design-research.md) · [ライセンス](#ライセンス) · [変更履歴](./CHANGELOG.md)
+[比較サイトを開く](https://yantkys.github.io/itoman-design/) · [25案と使い方](#agent-skills) · [検証結果](#検証結果) · [研究資料](./docs/design-research.md) · [ライセンス](#ライセンス) · [変更履歴](./CHANGELOG.md)
 
 ## 比較サイト
 
 [個別研究25案](https://yantkys.github.io/itoman-design/#collection)では、同じお知らせ3件と相談予約を使って、情報の見せ方や選び方を比べられます。各画面の上部から別の案に切り替えられます。
 
-[統一デザインシステム25案](https://yantkys.github.io/itoman-design/#systems)では、一つの設計を複数の画面で試せます。25案すべてに実用4画面があります。うち7案（Kimi K3 発案・Opus 設計実装の個別案から発展させた5案と、未昇格の個別案を再評価して加えた2案）は Skill をまだ配布していません。
+[統一デザインシステム25案](https://yantkys.github.io/itoman-design/#systems)では、一つの設計を複数の画面で試せます。25案すべてに実用4画面があり、[開発版の Agent Skills](#agent-skills) で各案の設計を参照できます。
 
 - **初期試作75画面**（25案）。図版から開き、市民向けの予約、職員向けの受付6件の絞り込み、設計と部品を確認できます。予約の入力は受付データに追加されません。
 - **実用100画面**（25案）。「実用画面」からポータルを開き、分野を選んで電子申請の確認・修正まで進めます。庁内の受付台帳で架空の96件から1件を選び「状態を反映」を押すと、ダッシュボードの集計も変わります。案を切り替えても入力・検索条件・期間は残り、再読み込みで初期状態に戻ります。
@@ -24,7 +24,9 @@
 
 ## Agent Skills
 
-統一案のうち配布済み18案の設計を別のWebアプリに適用するための手順です。実用画面を追加した7案（美々の水平線・西崎の結晶・海ぶどうの房・与座の水車・荒崎の先端・日日のこよみ・三村のハーレー）は Skill を配布していません。案名から設計画面と出典、右端から単独で使える `SKILL.md` を開けます。用途と制約は個人研究での見立てです。
+統一25案の設計を別のWebアプリに適用するための手順です。案名から設計画面と出典、右端から単独で使える `SKILL.md` を開けます。用途と制約は個人研究での見立てです。
+
+**公開済みの [v0.1.0](https://github.com/YanTKYS/itoman-design/releases/tag/v0.1.0) は先頭の18案です。** [main の開発版](./skills/) は全25案で、全案の `metadata.version` は予定版の `0.2.0` です。末尾の「開発版」7案は v0.2.0 で初めて正式配布する予定です。現時点では開発版のコミットを固定して参照してください。
 
 | 案 | 用途の例 | 主な制約 | Skill |
 | --- | --- | --- | --- |
@@ -46,10 +48,17 @@
 | [シリーンカー](https://yantkys.github.io/itoman-design/systems/?theme=traces&view=guide) | 修正の影響や反映前後の差分の確認 | 比較の基準は画面ごとに異なる。 | [`itoman-shiriinka-ui`](./skills/itoman-shiriinka-ui/SKILL.md) |
 | [照屋の石獅子](https://yantkys.github.io/itoman-design/systems/?theme=watch&view=guide) | 入力不備や未処理案件の優先確認 | 優先順は研究用。実際の緊急度は示さない。 | [`itoman-teruya-ui`](./skills/itoman-teruya-ui/SKILL.md) |
 | [水揚げの先へ](https://yantkys.github.io/itoman-design/systems/?theme=relay&view=guide) | 受付から担当係への申し送りの確認 | 役割は架空例。実際の割当は行わない。 | [`itoman-mizuage-ui`](./skills/itoman-mizuage-ui/SKILL.md) |
+| [美々の水平線](https://yantkys.github.io/itoman-design/systems/?theme=bibi&view=guide) | 読んでから選ぶ案内や短い予約 | 読む量が多いと、操作が画面の下に離れる。 | [`itoman-bibi-ui`](./skills/itoman-bibi-ui/SKILL.md)（開発版） |
+| [西崎の結晶](https://yantkys.github.io/itoman-design/systems/?theme=crystal&view=guide) | 表示密度を切り替えて精読と一覧を行き来する台帳 | 密度ごとに配置が変わり、位置の記憶は引き継げない。 | [`itoman-nishizaki-ui`](./skills/itoman-nishizaki-ui/SKILL.md)（開発版） |
+| [海ぶどうの房](https://yantkys.github.io/itoman-design/systems/?theme=budo&view=guide) | 選択条件の集約と個別解除を繰り返す手続き | 閉じた房の中身は見比べにくい。 | [`itoman-umibudo-ui`](./skills/itoman-umibudo-ui/SKILL.md)（開発版） |
+| [与座の水車](https://yantkys.github.io/itoman-design/systems/?theme=suisha&view=guide) | 選択肢が少ない二条件の組み合わせ | 選択肢の多い場面や表には向かない。 | [`itoman-yoza-ui`](./skills/itoman-yoza-ui/SKILL.md)（開発版） |
+| [荒崎の先端](https://yantkys.github.io/itoman-design/systems/?theme=arasaki&view=guide) | 終点が分かりにくい申請や処理状況の確認 | 手順が分岐すると一本の道のりで表しにくい。 | [`itoman-arasaki-ui`](./skills/itoman-arasaki-ui/SKILL.md)（開発版） |
+| [日日のこよみ](https://yantkys.github.io/itoman-design/systems/?theme=koyomi&view=guide) | カレンダーで日付から予約・期限・受付を探す場面 | 日付を持たない情報や多数の照合には向かない。旧暦は参考表示。 | [`itoman-koyomi-ui`](./skills/itoman-koyomi-ui/SKILL.md)（開発版） |
+| [三村のハーレー](https://yantkys.github.io/itoman-design/systems/?theme=hare&view=guide) | 複数の窓口の条件や処理状況の比較 | 比較対象が多いと同時に見渡せない。段階の並びは試作の見立て。 | [`itoman-hare-ui`](./skills/itoman-hare-ui/SKILL.md)（開発版） |
 
 ### 版の選び方
 
-全案で共通の配布版を使い、公開時はタグ `vX.Y.Z` と各 `SKILL.md` の `metadata.version`（`X.Y.Z`）をそろえます。初回配布版の版番号は `v0.1.0` です。配布版は [Releases](https://github.com/YanTKYS/itoman-design/releases) から入手します。コピー後も取得版を確認できますが、版番号だけでは独自変更や更新の有無は分かりません。タグ以外から取得した場合はコミット SHA も控えてください。
+正式配布時は対象の全案で共通の版を使い、タグ `vX.Y.Z` と各 `SKILL.md` の `metadata.version`（`X.Y.Z`）をそろえます。初回配布版の版番号は `v0.1.0` です。配布版は [Releases](https://github.com/YanTKYS/itoman-design/releases) から入手します。コピー後も取得版を確認できますが、版番号だけでは独自変更や更新の有無は分かりません。タグ以外から取得した場合はコミット SHA も控えてください。
 
 ### 固定版を直接参照する
 
@@ -59,7 +68,7 @@
 
 ### フォルダーをコピーする
 
-リポジトリまたは展開した Skill 専用 ZIP の `skills/` から、使う案を `LICENSE` ごとコピーします。初回導入では対象プロジェクトのルートから一時ディレクトリに取得し、表示されたコミット SHA を控えます（Bash）。
+リポジトリまたは展開した Skill 専用 ZIP の `skills/` から、使う案を `LICENSE` ごとコピーします。以下は v0.1.0（18案）の例です。初回導入では対象プロジェクトのルートから一時ディレクトリに取得し、表示されたコミット SHA を控えます（Bash）。
 
 ```sh
 src=$(mktemp -d)
@@ -101,13 +110,13 @@ git archive --format=zip --output=../itoman-design-skills-v0.1.0.zip HEAD \
 unzip -Z1 ../itoman-design-skills-v0.1.0.zip | grep -v '/$'
 ```
 
-18フォルダーに `SKILL.md` と `LICENSE` が各1件、計36ファイルあることを確認します。各フォルダーは単独で取り出せます。GitHub が自動生成する **Source code** はリポジトリ全体のアーカイブで、[MIT の対象外](#mit-の対象外)の図版も含みます。
+v0.1.0 では18フォルダーに `SKILL.md` と `LICENSE` が各1件、計36ファイルあることを確認します。各フォルダーは単独で取り出せます。GitHub が自動生成する **Source code** はリポジトリ全体のアーカイブで、[MIT の対象外](#mit-の対象外)の図版も含みます。
 
 ## 検証結果
 
-[独立適用検証の結果](./docs/skill-validation.md)には、改訂前の固定版を直接参照した17リポジトリ・18件の事例をまとめています。一部は部分適用で、IIS実機やブラウザ・印刷表示が未確認の例があります。結果をもとに11案を改訂しました。改訂版の再適用・正式インストール・自動起動は未検証です。
+[独立適用検証の結果](./docs/skill-validation.md)には、改訂前の固定版を直接参照した17リポジトリ・18件の事例をまとめています。一部は部分適用で、IIS実機やブラウザ・印刷表示が未確認の例があります。結果をもとに11案を改訂しました。改訂版の再適用・正式インストール・自動起動は未検証です。追加7案は形式と記述内容のみ確認し、他アプリへの独立適用はまだ検証していません。
 
-PR 作成・更新時と `main` への push 時に GitHub Actions で各 Skill の形式・版・ライセンス・参照先と一覧の対応を検査します。見た目・操作性・自動起動は検査しません。`systems/catalog.js` で `skill: false` と明示した未配布の案は Skill との対応を求めず、それ以外の案は従来どおり Skill の欠落や一覧との不一致を検出します。手元ではリポジトリ直下で実行できます（Python 3.12）。
+PR 作成・更新時と `main` への push 時に GitHub Actions で各 Skill の形式・版・ライセンス・参照先と一覧の対応を検査します。見た目・操作性・自動起動は検査しません。現在は `systems/catalog.js` の全25案が検査対象です。検査は開発版にも実行され、合格しても正式配布にはなりません。手元ではリポジトリ直下で実行できます（Python 3.12）。
 
 ```sh
 python3 -m pip install -r scripts/requirements.txt
@@ -124,7 +133,7 @@ python3 scripts/validate-skills.py
 
 ## ライセンス
 
-比較サイトのソースコード、個別25案・統一25案の実装と設計資料（README を含む）、18件の `SKILL.md` のうち、著作者が許諾できる部分に [MIT License](./LICENSE) を適用します。糸満市の公式デザイン・事業ではなく、市の承認や第三者の権利の許諾を意味しません。
+比較サイトのソースコード、個別25案・統一25案の実装と設計資料（README を含む）、25件の `SKILL.md` のうち、著作者が許諾できる部分に [MIT License](./LICENSE) を適用します。糸満市の公式デザイン・事業ではなく、市の承認や第三者の権利の許諾を意味しません。
 
 - Skill はコピー・改変・商用利用・再配布ができます。各フォルダーにルートと同じ `LICENSE` を同梱し、`SKILL.md` に `license: MIT` を記載しています。複製物や実質的な部分には著作権表示と許諾文（`LICENSE` 全文）を残してください。
 - Skill からコードや素材などを取り込んだ場合は、配布する HTML のコメントや同梱ファイルなどに同じ全文を残してください。適用先アプリ全体を MIT に変更する必要はありません。
