@@ -47,18 +47,47 @@
 | [照屋の石獅子](https://yantkys.github.io/itoman-design/systems/?theme=watch&view=guide) | 入力不備や未処理案件の優先確認 | 優先順は研究用。実際の緊急度は示さない。 | [`itoman-teruya-ui`](./skills/itoman-teruya-ui/SKILL.md) |
 | [水揚げの先へ](https://yantkys.github.io/itoman-design/systems/?theme=relay&view=guide) | 受付から担当係への申し送りの確認 | 役割は架空例。実際の割当は行わない。 | [`itoman-mizuage-ui`](./skills/itoman-mizuage-ui/SKILL.md) |
 
+### 版の選び方
+
+全案で共通の配布版を使い、公開時はタグ `vX.Y.Z` と各 `SKILL.md` の `metadata.version`（`X.Y.Z`）をそろえます。現在の `0.1.0` は初回配布候補です。コピー後も取得版を確認できますが、版番号だけでは独自変更や更新の有無は分かりません。タグ以外から取得した場合はコミット SHA も控えてください。
+
 ### 固定版を直接参照する
 
-フォルダーのコピーは不要です。上表で選んだ `SKILL.md` を GitHub で開き、`y` キーでコミットを固定した URL にして、適用範囲と一緒に指定します。初回リリース後は公開されたタグでも版を固定できます。
+フォルダーのコピーは不要です。上表で選んだ `SKILL.md` を GitHub で開き、`y` キーでコミットを固定した URL にして、適用範囲と一緒に指定します。公開後はブランチ選択メニューの「Tags」で版を選んでから、対象の `SKILL.md` を開く方法もあります。
 
 依頼例「[この版の青紋](https://github.com/YanTKYS/itoman-design/blob/aaf08ae6d5ce9d96a59f204ab8a2a2f9efe4528e/skills/itoman-seimon-ui/SKILL.md)を設計指示として直接参照し、登録フォームに工程ごとの残数を示してください。保存や検証は維持してください」
 
 ### フォルダーをコピーする
 
-リポジトリまたは展開した Skill 専用 ZIP の `skills/` から、使う案のフォルダーだけを `LICENSE` ごとコピーします。例えば青紋なら、対象プロジェクトのルートを基準に次のどちらかに置き、新しいセッションで認識を確認します。
+リポジトリまたは展開した Skill 専用 ZIP の `skills/` から、使う案を `LICENSE` ごとコピーします。初回導入では対象プロジェクトのルートから一時ディレクトリに取得し、表示されたコミット SHA を控えます（Bash）。
 
-- Claude Code では `.claude/skills/itoman-seimon-ui/SKILL.md`。依頼例「/itoman-seimon-ui 登録フォームに青紋を適用し、工程ごとに入力の残りを示してください」
-- Codex では `.agents/skills/itoman-seimon-ui/SKILL.md`。依頼例「$itoman-seimon-ui 既存の注文編集に青紋を適用してください。保存や検証は維持してください」
+```sh
+src=$(mktemp -d)
+git clone --depth 1 https://github.com/YanTKYS/itoman-design.git "$src"
+git -C "$src" rev-parse HEAD
+```
+
+タグ公開後に版を指定する場合は、上の `git clone` に `--branch v0.1.0` など公開済みのタグを指定します。ZIP を使う場合は `src` に展開先の `skills/` があるディレクトリを指定します。
+
+青紋のコピー例です。利用するツールの方だけ実行します。
+
+**Claude Code**
+
+```sh
+mkdir -p .claude/skills
+cp -R "$src/skills/itoman-seimon-ui" .claude/skills/
+```
+
+**Codex**
+
+```sh
+mkdir -p .agents/skills
+cp -R "$src/skills/itoman-seimon-ui" .agents/skills/
+```
+
+新しいセッションで認識を確認します。例えば Claude Code では `/itoman-seimon-ui`、Codex では `$itoman-seimon-ui` に続けて「登録フォームに青紋を適用し、工程ごとに入力の残りを示してください」と依頼します。
+
+**更新時**はコピー先の差分を確認し、独自変更を退避してから必要なフォルダーを `LICENSE` ごと新しい版に置き換えます。すでに適用したアプリの UI は自動更新されません。
 
 各フォルダー内の指示だけで適用方針を読めます。出典リンクは参照用です。コピーや再配布の条件は[ライセンス](#ライセンス)をご覧ください。
 
@@ -78,9 +107,16 @@ unzip -Z1 ../itoman-design-skills-v0.1.0.zip | grep -v '/$'
 
 [独立適用検証の結果](./docs/skill-validation.md)には、改訂前の固定版を直接参照した17リポジトリ・18件の事例をまとめています。一部は部分適用で、IIS実機やブラウザ・印刷表示が未確認の例があります。結果をもとに11案を改訂しました。改訂版の再適用・正式インストール・自動起動は未検証です。
 
+PR 作成・更新時と `main` への push 時に GitHub Actions で各 Skill の形式・版・ライセンス・参照先と一覧の対応を検査します。見た目・操作性・自動起動は検査しません。手元ではリポジトリ直下で実行できます（Python 3.12）。
+
+```sh
+python3 -m pip install -r scripts/requirements.txt
+python3 scripts/validate-skills.py
+```
+
 ## リポジトリ構成・研究資料
 
-[個別20案の研究資料](./docs/design-research.md)に着想、設計の特徴、制作担当、出典をまとめています。
+[個別20案の研究資料](./docs/design-research.md)に着想、設計の特徴、制作担当、出典をまとめています。[GitHub の表示設定](./docs/repository-settings.md)は管理者向けの案内です。
 
 共通の入口は `index.html` です。`app.js`・`style.css` は共通部分と個別5案を含み、残る15案は `individual/` にあります。統一案は `systems/`、共有図版は `assets/`、各 Skill は `skills/` にあります。
 
@@ -95,5 +131,6 @@ unzip -Z1 ../itoman-design-skills-v0.1.0.zip | grep -v '/$'
 
 ### MIT の対象外
 
+- リポジトリの共有用画像 `docs/images/social-preview.png`。
 - 地域的な着想の出典として参照した糸満市などの外部資料、引用、第三者の著作物。出典へのリンクは転載・再配布の許諾を意味しません。利用時は各資料の条件を確認してください。
 - `assets/` と `systems/` の図版（SVG 15点・WebP 13点）およびソース内のインライン SVG。試作用に制作した記録があり、自作と記載された SVG もありますが、素材ごとに MIT で再配布を許諾できる根拠までは確認できていません。AI 生成の有無や生成時の利用条件も個別に特定できず、著作権や再配布権の有無は断定しません。図版は各 Skill に同梱していません。
