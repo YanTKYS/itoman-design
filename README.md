@@ -6,7 +6,7 @@
 
 ## 比較サイト
 
-[個別研究20案](https://yantkys.github.io/itoman-design/#collection)では、同じお知らせ3件と相談予約を使って、情報の見せ方や選び方を比べられます。各画面の上部から別の案に切り替えられます。
+[個別研究25案](https://yantkys.github.io/itoman-design/#collection)では、同じお知らせ3件と相談予約を使って、情報の見せ方や選び方を比べられます。各画面の上部から別の案に切り替えられます。
 
 [統一デザインシステム18案](https://yantkys.github.io/itoman-design/#systems)では、一つの設計を複数の画面で試せます。
 
@@ -116,15 +116,15 @@ python3 scripts/validate-skills.py
 
 ## リポジトリ構成・研究資料
 
-[個別20案の研究資料](./docs/design-research.md)に着想、設計の特徴、制作担当、出典をまとめています。[GitHub の表示設定とリリース](./docs/repository-settings.md)は管理者向けの案内です。
+[個別25案の研究資料](./docs/design-research.md)に着想、設計の特徴、制作担当、出典をまとめています。[GitHub の表示設定とリリース](./docs/repository-settings.md)は管理者向けの案内です。
 
-共通の入口は `index.html` です。`app.js`・`style.css` は共通部分と個別5案を含み、残る15案は `individual/` にあります。統一案は `systems/`、共有図版は `assets/`、各 Skill は `skills/` にあります。
+共通の入口は `index.html` です。`app.js`・`style.css` は共通部分と個別5案を含み、残る20案は `individual/` にあります。統一案は `systems/`、共有図版は `assets/`、各 Skill は `skills/` にあります。
 
 リポジトリ直下で `python3 -m http.server 3000` を実行し、ブラウザで `http://localhost:3000/` を開きます。ビルドや依存パッケージは不要です。GitHub Pages ではこのディレクトリをそのまま配信できます。
 
 ## ライセンス
 
-比較サイトのソースコード、個別20案・統一18案の実装と設計資料（README を含む）、18件の `SKILL.md` のうち、著作者が許諾できる部分に [MIT License](./LICENSE) を適用します。糸満市の公式デザイン・事業ではなく、市の承認や第三者の権利の許諾を意味しません。
+比較サイトのソースコード、個別25案・統一18案の実装と設計資料（README を含む）、18件の `SKILL.md` のうち、著作者が許諾できる部分に [MIT License](./LICENSE) を適用します。糸満市の公式デザイン・事業ではなく、市の承認や第三者の権利の許諾を意味しません。
 
 - Skill はコピー・改変・商用利用・再配布ができます。各フォルダーにルートと同じ `LICENSE` を同梱し、`SKILL.md` に `license: MIT` を記載しています。複製物や実質的な部分には著作権表示と許諾文（`LICENSE` 全文）を残してください。
 - Skill からコードや素材などを取り込んだ場合は、配布する HTML のコメントや同梱ファイルなどに同じ全文を残してください。適用先アプリ全体を MIT に変更する必要はありません。
@@ -133,4 +133,4 @@ python3 scripts/validate-skills.py
 
 - リポジトリの共有用画像 `docs/images/social-preview.png`。
 - 地域的な着想の出典として参照した糸満市などの外部資料、引用、第三者の著作物。出典へのリンクは転載・再配布の許諾を意味しません。利用時は各資料の条件を確認してください。
-- `assets/` と `systems/` の図版（SVG 15点・WebP 13点）およびソース内のインライン SVG。試作用に制作した記録があり、自作と記載された SVG もありますが、素材ごとに MIT で再配布を許諾できる根拠までは確認できていません。AI 生成の有無や生成時の利用条件も個別に特定できず、著作権や再配布権の有無は断定しません。図版は各 Skill に同梱していません。
+- `assets/` と `systems/` の図版（SVG 20点・WebP 13点）およびソース内のインライン SVG。試作用に制作した記録があり、自作と記載された SVG もありますが、素材ごとに MIT で再配布を許諾できる根拠までは確認できていません。AI 生成の有無や生成時の利用条件も個別に特定できず、著作権や再配布権の有無は断定しません。図版は各 Skill に同梱していません。

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 200" role="img" aria-label="石灰岩の海岸線が右へ細くなって先端で終わり、点線の道のりと旗が先端を示す図案">
+  <rect width="470" height="200" fill="#123f5c"/>
+  <path d="M0 0H470V30L430 70 412 64 380 92 350 86 320 104 286 98 250 116 214 108 176 124 138 116 96 130 58 122 0 136Z" fill="#e6dfd0"/>
+  <path d="M0 136 58 122 96 130 138 116 176 124 214 108 250 116 286 98 320 104 350 86 380 92 412 64 430 70 470 30" fill="none" stroke="#f7f4ec" stroke-width="4"/>
+  <path d="M0 136 58 122 96 130 138 116 176 124 214 108 250 116 286 98 320 104 350 86 380 92 412 64 430 70" fill="none" stroke="#b9ad97" stroke-width="10" opacity=".55" transform="translate(0 -8)"/>
+  <g fill="#8d4636">
+    <circle cx="40" cy="114" r="5"/><circle cx="150" cy="104" r="5"/><circle cx="268" cy="94" r="5"/>
+  </g>
+  <path d="M40 114 150 104 268 94 420 58" fill="none" stroke="#8d4636" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <path d="M424 58V22" stroke="#33312c" stroke-width="3"/>
+  <path d="M424 22h30l-8 8 8 8h-30Z" fill="#c8553d"/>
+  <g stroke="#3b6b88" stroke-width="2" stroke-linecap="round" opacity=".7">
+    <path d="M60 170h80M190 182h60M300 166h90M400 150h40"/>
+  </g>
+</svg>
