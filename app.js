@@ -81,6 +81,13 @@ const groups = [
   { id: "opus", by: "Opus", note: "Issue #3 の追加試作（独立した着想）", items: opus },
   { id: "astra63", by: "Astra 6.3", note: "Issue #5 の追加試作", items: window.ASTRA63?.concepts ?? [] },
   { id: "gemini4neon", by: "Gemini 4 Neon", note: "Issue #7 の追加試作", items: window.GEMINI4NEON?.concepts ?? [] },
+  {
+    id: "kimi-opus",
+    by: "Kimi K3（発案）／Opus（設計・実装）",
+    short: "Kimi K3／Opus",
+    note: "Issue #53 の追加試作。Kimi K3 の事前提案をもとに、Opus（Claude Opus 5.5）が地域資料を確認して設計・実装",
+    items: window.KIMIOPUS?.concepts ?? [],
+  },
 ].filter((g) => g.items.length);
 const all = groups.flatMap((g) => g.items);
 const groupOf = (c) => groups.find((g) => g.items.includes(c));
@@ -95,7 +102,7 @@ const source = (c) =>
 const num = (i) => String(i + 1).padStart(2, "0");
 const art = (c) => c.img ?? "./assets/" + c.id + ".webp";
 const card = (c, i, g) =>
-  `<a class="card" data-by="${g.id}" href="${link(c)}"><div class="art"><img src="${art(c)}" alt=""><span>${g.by} ${num(i)}</span></div><div class="cardbody"><small>${c.en.toUpperCase()}</small><h4>${c.name}</h4><div class="cardend"><span>${c.type}</span><b aria-hidden="true">↗</b></div></div></a>`;
+  `<a class="card" data-by="${g.id}" href="${link(c)}"><div class="art"><img src="${art(c)}" alt=""><span>${g.short ?? g.by} ${num(i)}</span></div><div class="cardbody"><small>${c.en.toUpperCase()}</small><h4>${c.name}</h4><div class="cardend"><span>${c.type}</span><b aria-hidden="true">↗</b></div></div></a>`;
 const researchNote = (c) =>
   c.refs
     ? `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><ul>${c.refs.map((r) => `<li><a href="${r.url}">${r.label} ↗</a></li>`).join("")}</ul></details>`
@@ -138,7 +145,9 @@ function citizen(c) {
     form.querySelector("select").focus();
   });
 }
-if (active && groupOf(active).id === "gemini4neon")
+if (active && groupOf(active).id === "kimi-opus")
+  window.KIMIOPUS.render(active, { main, news, switcher: switcher(active) });
+else if (active && groupOf(active).id === "gemini4neon")
   window.GEMINI4NEON.render(active, { main, news, switcher: switcher(active) });
 else if (active && groupOf(active).id === "astra63")
   window.ASTRA63.render(active, { main, news, switcher: switcher(active), source: source(active) });

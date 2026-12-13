@@ -1,6 +1,6 @@
-# 個別デザイン研究20案
+# 個別デザイン研究25案
 
-同じお知らせ3件と相談予約を題材に、糸満の風景や暮らしから、情報の並べ方や選択の手順を考えました。たとえば同じ大綱引でも、「綱の結び」は日付と記事を一列につなぎ、「大綱」は二つの予約条件を結ぶ操作に生かしています。
+同じお知らせ3件と相談予約を題材に、糸満の風景や暮らしから、情報の並べ方や選択の手順を考えました。たとえば同じ大綱引でも、「綱の結び」は日付と記事を一列につなぎ、「大綱」は二つの予約条件を結ぶ操作に生かしています。最後の5案は、Kimi K3 の事前提案をもとに Opus が地域資料を確認し、設計・実装した分業による試作です。
 
 案名から試作を開けます。詳しい意図と用途は[比較サイトの研究ノート](https://yantkys.github.io/itoman-design/#research)にあります。出典は着想の手掛かりで、画面は個人の創作です。[利用条件と対象外の素材](../README.md#ライセンス)もご確認ください。
 
@@ -26,5 +26,25 @@
 | [琉球ガラスの器](https://yantkys.github.io/itoman-design/?design=g4n-ryukyuglass) | 琉球ガラスの気泡と光彩 | 透過表現で読む記事を際立たせ、選んだ条件を確認欄に即時反映する | Gemini 4 Neon | [いとまんの特産品・名産品（琉球ガラス）](https://www.city.itoman.lg.jp/site/kankou-navi/15968.html) |
 | [平和の礎の円弧](https://yantkys.github.io/itoman-design/?design=g4n-ishiji) | 平和の礎と日の出の方位 | 中心軸と縦罫線に沿って順に読む | Gemini 4 Neon | [平和祈念公園・平和の礎](https://www.city.itoman.lg.jp/site/kankou-navi/1833.html) |
 | [万次郎の羅針盤](https://yantkys.github.io/itoman-design/?design=g4n-compass) | ジョン万次郎の上陸と航海 | 海図の座標付き航海日誌タブと、相談内容×時間帯の方位マトリクス予約 | Gemini 4 Neon | [ジョン万次郎 上陸の地](https://www.city.itoman.lg.jp/site/kankou-navi/1873.html)、[大度浜海岸（ジョン万ビーチ）](https://www.city.itoman.lg.jp/site/kankou-navi/1810.html) |
+| [美々の水平線](https://yantkys.github.io/itoman-design/?design=ko-horizon) | 西に海が開けた西崎・美々ビーチの水平線 | 線より上に知らせる内容、下に操作を置き、予約が進むと日が沈む | Kimi K3（発案）／Opus（設計・実装） | [県「糸満圏域 総合水産基盤整備事業計画」](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/011/051/itomankeniki.pdf)、[琉球新報（美々ビーチ海開き）](https://ryukyushimpo.jp/news/entry-2926578.html) |
+| [西崎の結晶](https://yantkys.github.io/itoman-design/?design=ko-crystal) | 西崎町の製塩と塩の立方体の結晶 | 正方形の単位で組む格子と、粒の大きさで切り替える3段階の表示密度 | Kimi K3（発案）／Opus（設計・実装） | [琉球新報（2016年、西崎町の製塩メーカー）](https://ryukyushimpo.jp/news/entry-348649.html)、[琉球新報（PR TIMES 配信、西崎町の製塩工場）](https://ryukyushimpo.jp/prtimes/entry-5009278.html) |
+| [海ぶどうの房](https://yantkys.github.io/itoman-design/?design=ko-budo) | 海ぶどうの茎・房・粒 | 件名から日付・本文の一文ずつへ段階的に開き、選んだ粒を器に集めて確認 | Kimi K3（発案）／Opus（設計・実装） | [県「糸満圏域 総合水産基盤整備事業計画」](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/011/051/itomankeniki.pdf)、[琉球新報（市内の海ぶどう養殖業者）](https://ryukyushimpo.jp/news/entry-1068299.html) |
+| [与座の水車](https://yantkys.github.io/itoman-design/?design=ko-suisha) | 与座川の水車 | 内輪と外輪の放射状選択を頂点の水口にそろえ、一覧表示にも切り替え可能 | Kimi K3（発案）／Opus（設計・実装） | [琉球新報（与座地区のガイドツアー）](https://ryukyushimpo.jp/news/prentry-202165.html) |
+| [荒崎の先端](https://yantkys.github.io/itoman-design/?design=ko-arasaki) | 沖縄本島最南端にあたる荒崎の海岸線 | 海岸線のつまみで進み、未回答の地点で止まり、先端で手続きが終わる | Kimi K3（発案）／Opus（設計・実装） | [文化遺産オンライン（喜屋武海岸及び荒崎海岸）](https://online.bunka.go.jp/heritages/region/47/47210)、[県「沖縄戦跡国定公園」](https://www.pref.okinawa.jp/kurashikankyo/shizenseibutsu/1004705/1004711.html) |
 
 日日のこよみの曜日・旧暦は、架空のお知らせの日付を2026年とみなした参考表示です。
+
+## Kimi K3 発案・Opus 設計実装の5案
+
+Kimi K3 が示した5つの仮案（着想とUIの方向性）を出発点に、Opus（Claude Opus 5.5）が地域資料で着想を確認し、情報設計・配色・操作を具体化して実装しました。複数モデルによる発案と設計・実装の分業で、Kimi K3 単独の設計能力の評価やモデルの性能比較ではありません。実装は `individual/kimi-opus/`、図版は `assets/kimi-opus/` にあります。
+
+| Kimi K3 の仮案 | 確認の結果と修正 | 改めた案 |
+| --- | --- | --- |
+| 美々ビーチの水平線（美々ビーチいとまん・西崎の夕日） | 美々ビーチは県の計画と報道で確認。西崎の夕日を名所とする記述は観光情報サイトのみで、公的資料では確認できず、夕日の名所とは書かない | 美々の水平線 |
+| 西崎結晶（西崎製塩所の「いりぬわ塩」） | 西崎町の製塩工場は報道と企業発表で確認。「西崎製塩所」「いりぬわ塩」は確認できず、名称を使わない。特定の商品にも寄せない | 西崎の結晶 |
+| 海ぶどう養殖場（糸満市の海ぶどう基盤整備） | 県の「糸満圏域 総合水産基盤整備事業計画」は本島中南部の圏域の計画で、海ぶどうを主な養殖水産物の一つとする。糸満市単独・海ぶどう専用の基盤整備ではないため、題材を房と粒のつき方に改める | 海ぶどうの房 |
+| かざぐるま回転（与座集落のかざぐるま遊び） | 与座に固有のかざぐるま遊び・玩具は確認できず。与座地区のガイドツアーで与座川と水車を見学した報道を確認し、放射状の回転操作を水車に移す | 与座の水車 |
+| 荒崎の先端（一番崎・荒崎海岸、県最西端付近） | 文化遺産オンラインでは「喜屋武海岸及び荒崎海岸」を沖縄本島最南端にあたる海岸と説明。県の最西端ではないため改め、確認できない「一番崎」は使わない。一帯は沖縄戦跡国定公園でもあり、地形と位置だけを手掛かりにする | 荒崎の先端 |
+
+- 糸満市の公式サイトは作業環境から閲覧できず、県の資料（PDF とページ）は本文で、報道と文化遺産オンラインは検索結果の抜粋で内容を確かめました。各案の画面下部「意匠の背景」に、仮案・確認と修正・設計思想・用途・出典を載せています。
+- 図版5点（SVG）は、写真・市章・既存の図版を使わず、この試作のために SVG のコードで作図しました。

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 200" role="img" aria-label="木の水車が水路の上で回り、頂点の水口に印が付いている図案">
+  <rect width="470" height="200" fill="#f4efe4"/>
+  <path d="M0 160C60 150 120 170 180 160S300 150 360 160 440 168 470 160V200H0Z" fill="#2c7a7b"/>
+  <path d="M20 176h60M120 184h80M260 178h70M370 186h60" stroke="#a7d3cf" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <g transform="translate(235 98)">
+    <circle r="78" fill="none" stroke="#7a4e2d" stroke-width="7"/>
+    <circle r="50" fill="none" stroke="#7a4e2d" stroke-width="3" opacity=".6"/>
+    <g stroke="#7a4e2d" stroke-width="4">
+      <path d="M0-78V78M-78 0H78M-55-55 55 55M55-55-55 55"/>
+    </g>
+    <g fill="#b98455" stroke="#5c3a20" stroke-width="2">
+      <rect x="-8" y="-94" width="16" height="22" rx="2"/>
+      <rect x="-8" y="-94" width="16" height="22" rx="2" transform="rotate(45)"/>
+      <rect x="-8" y="-94" width="16" height="22" rx="2" transform="rotate(90)"/>
+      <rect x="-8" y="-94" width="16" height="22" rx="2" transform="rotate(135)"/>
+      <rect x="-8" y="-94" width="16" height="22" rx="2" transform="rotate(180)"/>
+      <rect x="-8" y="-94" width="16" height="22" rx="2" transform="rotate(225)"/>
+      <rect x="-8" y="-94" width="16" height="22" rx="2" transform="rotate(270)"/>
+      <rect x="-8" y="-94" width="16" height="22" rx="2" transform="rotate(315)"/>
+    </g>
+    <circle r="16" fill="#f4efe4" stroke="#5c3a20" stroke-width="4"/>
+  </g>
+  <path d="M227 2h16l-8 12Z" fill="#c2552f"/>
+</svg>

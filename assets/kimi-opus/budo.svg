@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 200" role="img" aria-label="波打つ一本の茎から、緑の粒が集まった房が三つ垂れ下がっている図案">
+  <defs>
+    <radialGradient id="g" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#e6f7c9"/>
+      <stop offset=".45" stop-color="#8cc96a"/>
+      <stop offset="1" stop-color="#3d8a45"/>
+    </radialGradient>
+  </defs>
+  <rect width="470" height="200" fill="#e9f4ee"/>
+  <path d="M-10 52C60 30 110 70 170 50S290 28 340 48 430 66 480 40" fill="none" stroke="#4f7d3a" stroke-width="6" stroke-linecap="round"/>
+  <g fill="url(#g)">
+    <circle cx="100" cy="74" r="9"/><circle cx="88" cy="88" r="9"/><circle cx="108" cy="92" r="9"/><circle cx="96" cy="106" r="9"/><circle cx="115" cy="111" r="8"/><circle cx="102" cy="124" r="8"/><circle cx="90" cy="122" r="7"/><circle cx="104" cy="140" r="7"/>
+    <circle cx="238" cy="60" r="10"/><circle cx="226" cy="76" r="10"/><circle cx="248" cy="80" r="10"/><circle cx="236" cy="96" r="10"/><circle cx="256" cy="99" r="9"/><circle cx="222" cy="96" r="8"/><circle cx="242" cy="115" r="9"/><circle cx="228" cy="114" r="8"/><circle cx="250" cy="132" r="8"/><circle cx="236" cy="132" r="7"/><circle cx="244" cy="150" r="7"/><circle cx="234" cy="164" r="6"/>
+    <circle cx="370" cy="66" r="9"/><circle cx="360" cy="82" r="9"/><circle cx="380" cy="84" r="9"/><circle cx="370" cy="99" r="8"/><circle cx="386" cy="102" r="7"/><circle cx="374" cy="116" r="7"/>
+  </g>
+  <g stroke="#4f7d3a" stroke-width="3" stroke-linecap="round">
+    <path d="M100 56v12M238 44v10M370 46v14"/>
+  </g>
+</svg>
