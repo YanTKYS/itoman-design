@@ -1,0 +1,9 @@
+{
+ "base": "http://127.0.0.1:8741/src/options/",
+ "mock": "mock.js",
+ "widths": [1280, 820, 375],
+ "height": 900,
+ "targets": { "接続先URL欄": "#monitorUrl", "接続先を保存": "#saveConnectionButton", "最初のトピック": "#topicsContainer > *", "トピックを追加": "#addTopicButton", "確認間隔の選択": "input[name=checkIntervalMinutes]", "テスト通知": "#testNotificationButton", "すべての設定を保存": "#saveButton", "通知済み履歴をリセット": "#resetHistoryButton" },
+ "items": "#topicsContainer > *",
+ "views": [ { "name": "options", "path": "options.html", "fullPage": true } ]
+}

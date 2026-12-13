@@ -1,0 +1,68 @@
+[
+ {
+  "label": "after",
+  "view": "options",
+  "width": 1280,
+  "scheme": "light",
+  "targets": {
+   "接続先URL欄": 379,
+   "接続先を保存": 423,
+   "最初のトピック": 920,
+   "トピックを追加": 2269,
+   "確認間隔の選択": 2603,
+   "テスト通知": 3231,
+   "すべての設定を保存": 3483,
+   "通知済み履歴をリセット": 3799
+  },
+  "overflowX": false,
+  "items": 4,
+  "itemsInFirstView": 0,
+  "pageHeight": 4015,
+  "errors": [],
+  "screenshot": "after-options-1280.png"
+ },
+ {
+  "label": "after",
+  "view": "options",
+  "width": 820,
+  "scheme": "light",
+  "targets": {
+   "接続先URL欄": 379,
+   "接続先を保存": 423,
+   "最初のトピック": 920,
+   "トピックを追加": 2269,
+   "確認間隔の選択": 2603,
+   "テスト通知": 3231,
+   "すべての設定を保存": 3483,
+   "通知済み履歴をリセット": 3799
+  },
+  "overflowX": false,
+  "items": 4,
+  "itemsInFirstView": 0,
+  "pageHeight": 4015,
+  "errors": [],
+  "screenshot": "after-options-820.png"
+ },
+ {
+  "label": "after",
+  "view": "options",
+  "width": 375,
+  "scheme": "light",
+  "targets": {
+   "接続先URL欄": 418,
+   "接続先を保存": 462,
+   "最初のトピック": 1046,
+   "トピックを追加": 2395,
+   "確認間隔の選択": 2811,
+   "テスト通知": 3497,
+   "すべての設定を保存": 3773,
+   "通知済み履歴をリセット": 4130
+  },
+  "overflowX": false,
+  "items": 4,
+  "itemsInFirstView": 0,
+  "pageHeight": 4398,
+  "errors": [],
+  "screenshot": "after-options-375.png"
+ }
+]

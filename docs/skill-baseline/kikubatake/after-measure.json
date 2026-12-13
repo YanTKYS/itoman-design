@@ -1,0 +1,92 @@
+[
+ {
+  "label": "after",
+  "view": "open",
+  "width": 1280,
+  "scheme": "light",
+  "targets": {
+   "出欠一覧": 312,
+   "回答欄の見出し": 808,
+   "最初の候補日の回答": 937,
+   "登録する": 1373
+  },
+  "overflowX": false,
+  "items": 6,
+  "itemsInFirstView": 6,
+  "pageHeight": 1663,
+  "errors": [],
+  "screenshot": "after-open-1280.png"
+ },
+ {
+  "label": "after",
+  "view": "open",
+  "width": 820,
+  "scheme": "light",
+  "targets": {
+   "出欠一覧": 312,
+   "回答欄の見出し": 808,
+   "最初の候補日の回答": 937,
+   "登録する": 1373
+  },
+  "overflowX": false,
+  "items": 6,
+  "itemsInFirstView": 6,
+  "pageHeight": 1663,
+  "errors": [],
+  "screenshot": "after-open-820.png"
+ },
+ {
+  "label": "after",
+  "view": "open",
+  "width": 375,
+  "scheme": "light",
+  "targets": {
+   "出欠一覧": 399,
+   "回答欄の見出し": 905,
+   "最初の候補日の回答": 1057,
+   "登録する": 1740
+  },
+  "overflowX": false,
+  "items": 6,
+  "itemsInFirstView": 6,
+  "pageHeight": 2045,
+  "errors": [],
+  "screenshot": "after-open-375.png"
+ },
+ {
+  "label": "after",
+  "view": "locked",
+  "width": 1280,
+  "scheme": "light",
+  "targets": {
+   "出欠一覧": 375,
+   "回答欄の見出し": 0,
+   "最初の候補日の回答": null,
+   "登録する": 0
+  },
+  "overflowX": false,
+  "items": 6,
+  "itemsInFirstView": 6,
+  "pageHeight": 1054,
+  "errors": [],
+  "screenshot": "after-locked-1280.png"
+ },
+ {
+  "label": "after",
+  "view": "locked",
+  "width": 375,
+  "scheme": "light",
+  "targets": {
+   "出欠一覧": 481,
+   "回答欄の見出し": 0,
+   "最初の候補日の回答": null,
+   "登録する": 0
+  },
+  "overflowX": false,
+  "items": 6,
+  "itemsInFirstView": 6,
+  "pageHeight": 1174,
+  "errors": [],
+  "screenshot": "after-locked-375.png"
+ }
+]

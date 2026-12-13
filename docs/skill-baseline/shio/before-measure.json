@@ -1,0 +1,162 @@
+[
+ {
+  "label": "before",
+  "view": "recent-light",
+  "width": 1280,
+  "scheme": "light",
+  "targets": {
+   "月の選択": 180,
+   "概要": 244,
+   "最初の日付見出し": 287,
+   "最初の記録": 342
+  },
+  "overflowX": false,
+  "items": 12,
+  "itemsInFirstView": 8,
+  "pageHeight": 1622,
+  "errors": [],
+  "screenshot": "before-recent-light-1280.png"
+ },
+ {
+  "label": "before",
+  "view": "recent-light",
+  "width": 820,
+  "scheme": "light",
+  "targets": {
+   "月の選択": 180,
+   "概要": 300,
+   "最初の日付見出し": 343,
+   "最初の記録": 398
+  },
+  "overflowX": false,
+  "items": 12,
+  "itemsInFirstView": 5,
+  "pageHeight": 1954,
+  "errors": [],
+  "screenshot": "before-recent-light-820.png"
+ },
+ {
+  "label": "before",
+  "view": "recent-light",
+  "width": 375,
+  "scheme": "light",
+  "targets": {
+   "月の選択": 222,
+   "概要": 398,
+   "最初の日付見出し": 441,
+   "最初の記録": 496
+  },
+  "overflowX": false,
+  "items": 12,
+  "itemsInFirstView": 3,
+  "pageHeight": 2652,
+  "errors": [],
+  "screenshot": "before-recent-light-375.png"
+ },
+ {
+  "label": "before",
+  "view": "recent-dark",
+  "width": 1280,
+  "scheme": "dark",
+  "targets": {
+   "月の選択": 180,
+   "概要": 244,
+   "最初の日付見出し": 287,
+   "最初の記録": 342
+  },
+  "overflowX": false,
+  "items": 12,
+  "itemsInFirstView": 8,
+  "pageHeight": 1622,
+  "errors": [],
+  "screenshot": "before-recent-dark-1280.png"
+ },
+ {
+  "label": "before",
+  "view": "recent-dark",
+  "width": 375,
+  "scheme": "dark",
+  "targets": {
+   "月の選択": 222,
+   "概要": 398,
+   "最初の日付見出し": 441,
+   "最初の記録": 496
+  },
+  "overflowX": false,
+  "items": 12,
+  "itemsInFirstView": 3,
+  "pageHeight": 2652,
+  "errors": [],
+  "screenshot": "before-recent-dark-375.png"
+ },
+ {
+  "label": "before",
+  "view": "recent-shore",
+  "width": 1280,
+  "scheme": "light",
+  "targets": {
+   "月の選択": 180,
+   "概要": 244,
+   "最初の日付見出し": 287,
+   "最初の記録": 341
+  },
+  "overflowX": false,
+  "items": 12,
+  "itemsInFirstView": 5,
+  "pageHeight": 1681,
+  "errors": [],
+  "screenshot": "before-recent-shore-1280.png"
+ },
+ {
+  "label": "before",
+  "view": "recent-shore",
+  "width": 375,
+  "scheme": "light",
+  "targets": {
+   "月の選択": 222,
+   "概要": 398,
+   "最初の日付見出し": 441,
+   "最初の記録": 495
+  },
+  "overflowX": false,
+  "items": 12,
+  "itemsInFirstView": 2,
+  "pageHeight": 2711,
+  "errors": [],
+  "screenshot": "before-recent-shore-375.png"
+ },
+ {
+  "label": "before",
+  "view": "daily-yesterday",
+  "width": 1280,
+  "scheme": "light",
+  "targets": {
+   "切替": 180,
+   "日付見出し": 310,
+   "最初の記録": 365
+  },
+  "overflowX": false,
+  "items": 3,
+  "itemsInFirstView": 3,
+  "pageHeight": 900,
+  "errors": [],
+  "screenshot": "before-daily-yesterday-1280.png"
+ },
+ {
+  "label": "before",
+  "view": "daily-yesterday",
+  "width": 375,
+  "scheme": "light",
+  "targets": {
+   "切替": 222,
+   "日付見出し": 399,
+   "最初の記録": 454
+  },
+  "overflowX": false,
+  "items": 3,
+  "itemsInFirstView": 3,
+  "pageHeight": 980,
+  "errors": [],
+  "screenshot": "before-daily-yesterday-375.png"
+ }
+]

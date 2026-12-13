@@ -1,0 +1,137 @@
+[
+ {
+  "label": "after",
+  "view": "create",
+  "width": 1280,
+  "scheme": "light",
+  "targets": {
+   "会議名の欄": 310,
+   "開始日時": 644,
+   "イベントを作成": 726
+  },
+  "overflowX": false,
+  "pageHeight": 900,
+  "errors": [],
+  "screenshot": "after-create-1280.png"
+ },
+ {
+  "label": "after",
+  "view": "create",
+  "width": 820,
+  "scheme": "light",
+  "targets": {
+   "会議名の欄": 310,
+   "開始日時": 644,
+   "イベントを作成": 834
+  },
+  "overflowX": false,
+  "pageHeight": 969,
+  "errors": [],
+  "screenshot": "after-create-820.png"
+ },
+ {
+  "label": "after",
+  "view": "create",
+  "width": 375,
+  "scheme": "light",
+  "targets": {
+   "会議名の欄": 422,
+   "開始日時": 756,
+   "イベントを作成": 946
+  },
+  "overflowX": false,
+  "pageHeight": 1056,
+  "errors": [],
+  "screenshot": "after-create-375.png"
+ },
+ {
+  "label": "after",
+  "view": "upload",
+  "width": 1280,
+  "scheme": "light",
+  "targets": {
+   "ファイル選択": 245,
+   "アップロード": 305,
+   "最初の資料": 495
+  },
+  "overflowX": false,
+  "items": 6,
+  "itemsInFirstView": 5,
+  "pageHeight": 1108,
+  "errors": [],
+  "screenshot": "after-upload-1280.png"
+ },
+ {
+  "label": "after",
+  "view": "upload",
+  "width": 820,
+  "scheme": "light",
+  "targets": {
+   "ファイル選択": 270,
+   "アップロード": 331,
+   "最初の資料": 521
+  },
+  "overflowX": false,
+  "items": 6,
+  "itemsInFirstView": 3,
+  "pageHeight": 1398,
+  "errors": [],
+  "screenshot": "after-upload-820.png"
+ },
+ {
+  "label": "after",
+  "view": "upload",
+  "width": 375,
+  "scheme": "light",
+  "targets": {
+   "ファイル選択": 475,
+   "アップロード": 535,
+   "最初の資料": 726
+  },
+  "overflowX": false,
+  "items": 6,
+  "itemsInFirstView": 1,
+  "pageHeight": 1595,
+  "errors": [],
+  "screenshot": "after-upload-375.png"
+ },
+ {
+  "label": "after",
+  "view": "manage",
+  "width": 1280,
+  "scheme": "light",
+  "targets": {
+   "最初のボタン": 361
+  },
+  "overflowX": false,
+  "pageHeight": 900,
+  "errors": [],
+  "screenshot": "after-manage-1280.png"
+ },
+ {
+  "label": "after",
+  "view": "manage",
+  "width": 820,
+  "scheme": "light",
+  "targets": {
+   "最初のボタン": 361
+  },
+  "overflowX": false,
+  "pageHeight": 900,
+  "errors": [],
+  "screenshot": "after-manage-820.png"
+ },
+ {
+  "label": "after",
+  "view": "manage",
+  "width": 375,
+  "scheme": "light",
+  "targets": {
+   "最初のボタン": 686
+  },
+  "overflowX": false,
+  "pageHeight": 1036,
+  "errors": [],
+  "screenshot": "after-manage-375.png"
+ }
+]
