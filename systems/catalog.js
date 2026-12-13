@@ -492,7 +492,7 @@ const civicSystems = [
     original: "ko-horizon",
     image: "../assets/kimi-opus/horizon.svg",
     kimiOpus: true,
-    developmentSkill: "itoman-bibi-ui",
+    addedSkill: "itoman-bibi-ui",
     principle: "読む面と決める面を、一本の線で分ける。",
     overview:
       "美々ビーチの水平線を、読む情報と操作する領域の境界にしました。線の上に案内や状況、線の下に選択や確定を置き、画面が変わっても線の位置で役割が分かります。青紋の順路や真壁の地平の列照合と違い、情報と操作の境目を手掛かりにします。",
@@ -523,7 +523,7 @@ const civicSystems = [
     original: "ko-crystal",
     image: "../assets/kimi-opus/crystal.svg",
     kimiOpus: true,
-    developmentSkill: "itoman-nishizaki-ui",
+    addedSkill: "itoman-nishizaki-ui",
     principle: "同じ情報を、粒の大きさで読み替える。",
     overview:
       "西崎町の製塩に着想し、塩の結晶の格子を画面の単位にしました。大・中・小の粒で、同じ予約や受付をカード・表・格子に組み替えます。ミーカガンの文字拡大や真壁の地平の列照合と違い、密度ごとに配置を変え、選択と絞り込みは保ちます。",
@@ -554,7 +554,7 @@ const civicSystems = [
     original: "ko-budo",
     image: "../assets/kimi-opus/budo.svg",
     kimiOpus: true,
-    developmentSkill: "itoman-umibudo-ui",
+    addedSkill: "itoman-umibudo-ui",
     principle: "房で開き、粒を集め、一粒ずつ戻す。",
     overview:
       "海ぶどうの茎・房・粒の連なりを、段階的な開示に重ねました。房を開いて選んだ条件は器に集まり、一粒ずつ外せます。ガジュマルの枝分かれや琉球ガラスの器の進捗表示と違い、選んだ条件の集約と個別の解除に焦点を置きます。",
@@ -585,7 +585,7 @@ const civicSystems = [
     original: "ko-suisha",
     image: "../assets/kimi-opus/suisha.svg",
     kimiOpus: true,
-    developmentSkill: "itoman-yoza-ui",
+    addedSkill: "itoman-yoza-ui",
     principle: "少ない選択肢を、輪の上で組み合わせる。",
     overview:
       "与座川の水車に着想し、相談内容を内輪、時間を外輪に置いて組み合わせを中心に示します。大綱や菊畑の灯りと同じ二条件の選択を、放射状の配置で比べる試みです。いつでも通常の一覧に切り替えられ、職員向けの台帳は通常の行で表示します。",
@@ -616,7 +616,7 @@ const civicSystems = [
     original: "ko-arasaki",
     image: "../assets/kimi-opus/arasaki.svg",
     kimiOpus: true,
-    developmentSkill: "itoman-arasaki-ui",
+    addedSkill: "itoman-arasaki-ui",
     principle: "今いる地点、進める範囲、終わる場所を一緒に示す。",
     overview:
       "沖縄本島最南端にあたる荒崎海岸の先端を、手続きの終点に見立てました。現在地、進める範囲、進めない理由、確認で終わる先端を一本の道のりに示し、どの地点にも戻れます。青紋の次の一手やスージグヮーの再開と違い、終点と戻り道を重視します。",
@@ -648,7 +648,7 @@ const civicSystems = [
     original: "o-koyomi",
     image: "../assets/opus/koyomi.svg",
     revisit: true,
-    developmentSkill: "itoman-koyomi-ui",
+    addedSkill: "itoman-koyomi-ui",
     principle: "「いつ」を入口に、日と週の暦で読む。",
     overview:
       "市の花・日日草と、旧暦とともにある行事の暦から。個別原案の日めくりを発展させ、日付を最も大きな手掛かりにして、週の帯と一日の頁、時刻表の帯で予定を読みます。潮の輪郭の時刻順や菊畑の灯りの日時の交点と違い、日・週の単位で予定や期限を把握します。",
@@ -679,7 +679,7 @@ const civicSystems = [
     original: "g4n-hare",
     image: "../assets/gemini4neon/hare.svg",
     revisit: true,
-    developmentSkill: "itoman-hare-ui",
+    addedSkill: "itoman-hare-ui",
     principle: "並んだレーンで、同じ目盛りの進み具合を比べる。",
     overview:
       "糸満ハーレーで三村のサバニが並んで競漕する姿から。個別原案の3レーン並列を発展させ、窓口ごとのレーンに受付の段階を同じ目盛りでそろえます。荒崎の先端の一件ごとの道のりや琉球ガラスの器の全体の進捗と違い、複数の窓口の進み具合を横並びで比べます。",

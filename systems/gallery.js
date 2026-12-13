@@ -13,7 +13,6 @@ function mountGallery(root) {
   };
   const chosen = new Set();
   const initialOnly = civicSystems.filter((s) => s.practical === false).length;
-  const development = civicSystems.filter((s) => s.developmentSkill).length;
   const designs = () =>
     [...chosen].map((id) => civicSystems.find((s) => s.id === id));
   const normalize = (text) =>
@@ -40,9 +39,6 @@ function mountGallery(root) {
     const url = `./systems/?theme=${s.id}`;
     // 実用画面のない初期試作は、比較・適性・実用画面への導線を出さない。
     const initial = s.practical === false;
-    const skillStatus = s.developmentSkill
-      ? '<p class="initial-tag"><b>Skill 開発版</b>v0.2.0 で配布予定</p>'
-      : "";
     return `<article class="study-card">
       <a class="system-link" href="${url}">
         <div class="plate"><img alt="" src="./systems/${s.image ?? s.id + ".webp"}"><span>${String(i + 1).padStart(2, "0")}</span></div>
@@ -56,7 +52,7 @@ function mountGallery(root) {
         initial
           ? `<p class="initial-tag"><b>初期試作のみ</b>実用画面は未実装</p>
       <div class="card-tools"><a href="${url}&view=guide" aria-label="${s.name}の設計と部品">設計と部品 →</a></div>`
-          : `${skillStatus}<button type="button" class="fit-link" data-fit="${s.id}" aria-label="${s.name}の4画面の適性を見る">4画面の適性を見る ↑</button>
+          : `<button type="button" class="fit-link" data-fit="${s.id}" aria-label="${s.name}の4画面の適性を見る">4画面の適性を見る ↑</button>
       <div class="card-tools">
         <button type="button" data-pick="${s.id}" aria-label="${s.name}を比較に追加" aria-pressed="false">比較に追加</button>
         <a href="${url}&view=portal" aria-label="${s.name}の実用画面">実用画面 →</a>
@@ -68,7 +64,7 @@ function mountGallery(root) {
     <div class="sectionhead"><div><p class="eyebrow">CIVIC DESIGN SYSTEMS</p>
     <h2 id="systems-title">統一デザインシステム</h2></div><span>全 ${civicSystems.length} 案</span></div>
     <p>図版から初期試作へ。2案を選ぶと、同じ場面で実用画面を操作できます。${initialOnly ? `「初期試作のみ」の${initialOnly}案は実用画面と Skill がなく、比較の対象外です。` : ""}</p>
-    <p><a target="_blank" rel="noopener" href="https://github.com/YanTKYS/itoman-design#agent-skills">Agent Skills の一覧と使い方 ↗</a>　公開版 v0.1.0 は18案。main の開発版は全${civicSystems.length}案で、追加${development}案は v0.2.0 で正式配布予定です。</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/YanTKYS/itoman-design#agent-skills">Agent Skills の一覧と使い方 ↗</a>　Agent Skills は全${civicSystems.length}案が配布対象です（v0.2.0。v0.1.0 は先頭の18案）。</p>
     <p class="research-note">用途・制約と比較の判断例は個人研究での設計上の見立てです。利用者調査は行っていません。</p>
     <div class="finder" role="search" aria-label="統一デザインシステムを探す">
       <div class="search-line">
