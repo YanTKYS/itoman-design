@@ -97,6 +97,7 @@ const practical = (() => {
     category: -1,
     openPost: null,
     query: "",
+    officeField: -1,
     status: -1,
     page: 0,
     selected: null,
@@ -594,7 +595,7 @@ const practical = (() => {
     return secondStudies.code(c.field, options.time.indexOf(c.time));
   }
   // 符号は複数の受付に対応する。検索条件を保つため、どのテーマでも完全一致で検索できる。
-  function searchResults() {
+  function queryResults() {
     const query = filter.query.trim().normalize("NFKC").toLowerCase();
     if (/^[a-c]-0[1-3]$/.test(query))
       return cases.filter((c) => caseCode(c) === query.toUpperCase());
@@ -604,6 +605,11 @@ const practical = (() => {
         text.toLowerCase().includes(query),
       );
     });
+  }
+  function searchResults(matches = queryResults()) {
+    return filter.officeField === -1
+      ? matches
+      : matches.filter((c) => c.field === filter.officeField);
   }
   function officeRow(c, id) {
     const field = fields[c.field];
@@ -765,13 +771,13 @@ const practical = (() => {
     return `<table><caption>相談申請の受付台帳</caption><thead><tr><th>受付番号</th><th>受付日</th><th>分野</th><th>担当・方法</th><th>状態</th><th>操作</th></tr></thead>${entries(visible)}</table>`;
   }
 
-  function officeSummary(id, rows) {
-    if (isAdded()) return added.summary(id, rows, searchResults());
+  function officeSummary(id, rows, found) {
+    if (isAdded()) return added.summary(id, rows, found);
     if (id === "casebook") return studies.shelf();
     if (id === "alley") {
       const links = recentCases.map((c) => {
         const conditions = document.createElement("span");
-        conditions.textContent = `${c.query.trim() || "検索なし"} ・ ${statuses[c.status] || "すべて"}`;
+        conditions.textContent = `${c.query.trim() || "検索なし"}${c.officeField === -1 ? "" : " ・ " + fields[c.officeField].name} ・ ${statuses[c.status] || "すべて"}`;
         return `<button data-revisit="${c.id}"><b>↶ ${c.id}</b>${conditions.outerHTML}</button>`;
       });
       return `<div class="recent"><strong>最近開いた案件</strong>${links.join("") || "直近3件の検索条件と案件に戻れます（模擬）。"}</div>`;
@@ -804,14 +810,21 @@ const practical = (() => {
       .join("")}</div>`;
   }
   function resultList(id) {
-    const found = searchResults();
+    const matches = queryResults();
+    const found = searchResults(matches);
     const rows = found.filter(
       (c) => filter.status === -1 || c.status === filter.status,
     );
     const start = filter.page * pageSize;
     const visible = rows.slice(start, start + pageSize);
     const pages = Math.ceil(rows.length / pageSize);
-    return `${officeSummary(id, rows)}<div class="filters" role="group" aria-label="処理状態で絞り込む">
+    // レーンは全分野を比較し、状態別件数は選択中の分野に限る。
+    const summary = officeSummary(id, rows, id === "hare" ? matches : found);
+    const field = fields[filter.officeField];
+    const fieldFilter = field && id !== "budo"
+      ? `<button class="secondary" data-clear-field>分野「${field.name}」を解除</button>`
+      : "";
+    return `${fieldFilter}${summary}<div class="filters" role="group" aria-label="処理状態で絞り込む">
       ${["すべて", ...statuses]
         .map(
           (
@@ -843,7 +856,7 @@ const practical = (() => {
         <div class="search-case">
         <label for="case-search">案件検索</label>
         <input type="search" id="case-search" placeholder="${id === "auction" ? "符号・受付番号・分野・担当・方法" : "受付番号・分野・担当・方法"}" autocomplete="off">
-        <button class="secondary" data-reset>条件をクリア</button></div>
+        <button class="secondary" data-reset>全条件をクリア</button></div>
         <p id="saved" role="status">${message}</p>
         <div class="results">${resultList(id)}</div>
       </div>`
@@ -1099,6 +1112,7 @@ const practical = (() => {
       update();
     };
     root.querySelector("[data-reset]").onclick = () => {
+      filter.officeField = -1;
       filter.status = -1;
       search.value = "";
       search.oninput();
@@ -1116,6 +1130,7 @@ const practical = (() => {
         const button = event.target.closest("[data-code]");
         if (!button) return;
         filter.status = -1;
+        filter.officeField = -1;
         search.value = button.dataset.code;
         search.oninput();
         index.open = false;
@@ -1139,6 +1154,7 @@ const practical = (() => {
         if (clear) {
           filter.query = search.value = "";
           filter.status = -1;
+          filter.officeField = -1;
           rows = cases;
         }
         relation = null;
@@ -1155,6 +1171,7 @@ const practical = (() => {
         relation = null;
         const saved = recentCases.find((c) => c.id === data.revisit);
         filter.query = search.value = saved.query;
+        filter.officeField = saved.officeField;
         filter.status = saved.status;
         const target = cases.find((c) => c.id === saved.id);
         const changed = filter.status !== -1 && filter.status !== target.status;
@@ -1186,10 +1203,14 @@ const practical = (() => {
         const ref = button.closest(".slip").querySelector("[data-case]")
           .dataset.case;
         update(`.slip:has([data-case="${ref}"]) [data-pair="${data.pair}"]`);
+      } else if (button.hasAttribute("data-clear-field")) {
+        filter.officeField = -1;
+        clearPage();
+        update("#found");
       } else if (data.state) {
         filter.status = Number(data.state);
         clearPage();
-        update('[aria-pressed="true"]');
+        update('[data-state][aria-pressed="true"]');
       } else if (data.page || data.jump) {
         filter.page = data.jump
           ? Number(data.jump)
@@ -1208,6 +1229,7 @@ const practical = (() => {
           recentCases.unshift({
             id: data.case,
             query: filter.query,
+            officeField: filter.officeField,
             status: filter.status,
           });
           recentCases.splice(3);

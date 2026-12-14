@@ -493,12 +493,14 @@ function createAddedApplied({
       const chips = [];
       if (filter.query.trim())
         chips.push(chip("検索", esc(filter.query.trim()), 'data-drop-cond="query"', "外す"));
+      if (filter.officeField !== -1)
+        chips.push(chip("分野", fields[filter.officeField].name, 'data-drop-cond="field"', "外す"));
       if (filter.status !== -1)
         chips.push(chip("状態", statuses[filter.status], 'data-drop-cond="status"', "外す"));
       if (filter.selected)
         chips.push(chip("開いた案件", filter.selected, 'data-drop-cond="selected"', "閉じる"));
       return `<aside class="bd-tray bd-office-tray" aria-label="いまの条件"><h2>器　<small>いまの条件　${rows.length}件が該当</small></h2>
-        ${chips.length ? `<ul>${chips.join("")}</ul>${chips.length > 1 ? '<button type="button" class="secondary bd-empty" data-drop-cond="all">すべて外す</button>' : ""}` : "<p>検索語・状態の絞り込み・開いた案件が、ここに集まります。</p>"}
+        ${chips.length ? `<ul>${chips.join("")}</ul>${chips.length > 1 ? '<button type="button" class="secondary bd-empty" data-drop-cond="all">すべて外す</button>' : ""}` : "<p>検索語・分野・状態の絞り込み・開いた案件が、ここに集まります。</p>"}
         <p class="bd-small">一つ外しても、ほかの条件と開いた案件は保ちます。</p></aside>`;
     }
     if (id === "suisha" && local.wheel)
@@ -511,7 +513,7 @@ function createAddedApplied({
             `<button data-state="${i - 1}" aria-pressed="${filter.status === i - 1}" style="--a:${i * 90}deg">${label}<strong>${i === 0 ? found.length : count(i - 1)}<small>件</small></strong></button>`,
         )
         .join("")}<p class="sw-dial-hub" aria-hidden="true">${rows.length}<small>件</small></p></div>
-        <p class="sw-plain">輪は四つの状態の切替だけに使い、台帳は通常の表で表示します。件数は検索語の条件に合う受付です。</p></div>`;
+        <p class="sw-plain">輪は四つの状態の切替だけに使い、台帳は通常の表で表示します。件数は検索語と分野の条件に合う受付です。</p></div>`;
     if (id === "arasaki")
       return `<ol class="ap-stages" aria-label="検索条件に合う${found.length}件の状態">${order
         .map(
@@ -525,8 +527,8 @@ function createAddedApplied({
       const max = Math.max(
         ...lanes.flatMap((l) => order.map((s) => l.filter((c) => c.status === s).length)),
       );
-      return `<section class="hr-board-p"><h2>分野のレーン<small>検索語の条件に合う ${found.length}件（2026年1〜6月受付）・状態の絞り込み前</small></h2>
-        <p class="hr-note">${max ? `全レーン共通で最長の棒は ${max}件。セルを押すと、現在の検索語と状態をその分野名と状態に置き換えます。` : "検索語を変更するか、条件をクリアしてください。"}</p>
+      return `<section class="hr-board-p"><h2>分野のレーン<small>検索語の条件に合う ${found.length}件（分野・状態で絞る前）</small></h2>
+        <p class="hr-note">${max ? `全レーン共通で最長の棒は ${max}件。セルで分野と状態を選んでも検索語は残ります。下の状態別件数は選択中の分野に絞って表示します。` : "検索語を変更するか、条件をクリアしてください。"}</p>
         <div class="hr-scale" aria-hidden="true"><span></span>${order.map((s) => `<span>${statuses[s]}</span>`).join("")}<span>計</span></div>
         ${fields
           .map((f, i) => {
@@ -535,7 +537,7 @@ function createAddedApplied({
             return `<div class="hr-prow" ${laneStyle(i)}><h3><span class="hr-no">第${i + 1}レーン</span>${f.name}</h3>${order
               .map((s) => {
                 const n = lane.filter((c) => c.status === s).length;
-                const active = filter.status === s && filter.query.trim() === f.name;
+                const active = filter.status === s && filter.officeField === i;
                 return `<button type="button" class="hr-cell" aria-pressed="${active}" data-lane="${i}-${s}" ${n ? "" : "disabled"} aria-label="${f.name}の${statuses[s]} ${n}件${active ? "（表示中）" : "で絞り込む"}"><b>${n}</b><span class="hr-bar"><i style="width:${max ? (n * 100) / max : 0}%"></i></span><small class="hr-stage">${statuses[s]}</small></button>`;
               })
               .join("")}<span class="hr-total"><b>${lane.length}件</b>${lane.length ? `<small>完了 ${done} / ${lane.length}</small>` : ""}</span></div>`;
@@ -841,13 +843,15 @@ function createAddedApplied({
     } else if (data.dropCond) {
       const key = data.dropCond;
       if (key === "query" || key === "all") filter.query = "";
+      if (key === "field" || key === "all") filter.officeField = -1;
       if (key === "status" || key === "all") filter.status = -1;
       if (key === "selected" || key === "all") filter.selected = null;
       // 開いた案件は、条件を外した後も見える位置のページに合わせる。
       const rows = rowsNow();
       const index = rows.findIndex((c) => c.id === filter.selected);
       filter.page = index >= 0 ? Math.floor(index / pageSize) : 0;
-      const left = filter.query.trim() || filter.status !== -1 || filter.selected;
+      const left =
+        filter.query.trim() || filter.officeField !== -1 || filter.status !== -1 || filter.selected;
       refresh(left ? ".bd-tray [data-drop-cond]" : "#case-search");
     } else if (data.shelf) {
       const i = Number(data.shelf);
@@ -860,7 +864,7 @@ function createAddedApplied({
       refresh(`[data-shelf="${i}"]`);
     } else if (data.lane) {
       const [i, s] = data.lane.split("-").map(Number);
-      filter.query = fields[i].name;
+      filter.officeField = i;
       filter.status = s;
       filter.page = 0;
       filter.selected = null;
