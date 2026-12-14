@@ -233,6 +233,11 @@
 .practical.office .work-area {
   padding-top: 18px;
 }
+.results > [data-clear-field] {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-bottom: 12px;
+}
 .practical .search-case {
   margin-bottom: 14px;
 }
