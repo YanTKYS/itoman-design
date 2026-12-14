@@ -1,0 +1,13 @@
+{
+ "base": "http://nonpaper.test/",
+ "mock": "mock.js",
+ "widths": [1280, 820, 375],
+ "height": 900,
+ "views": [
+  { "name": "create", "path": "index.html", "fullPage": true,
+    "targets": { "会議名の欄": "#title", "開始日時": "#starts", "イベントを作成": "#create button" } },
+  { "name": "upload", "path": "upload.html?id=evt1&token=dummy", "fullPage": true,
+    "targets": { "ファイル選択": "#files", "アップロード": "#send", "最初の資料": "#documents > *" }, "items": "#documents > *" },
+  { "name": "manage", "path": "manage.html?id=evt1&token=dummy", "fullPage": true, "targets": { "最初のボタン": "main button" } }
+ ]
+}

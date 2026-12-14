@@ -1,0 +1,15 @@
+{
+ "base": "http://127.0.0.1:8731/",
+ "widths": [1280, 820, 375],
+ "height": 900,
+ "targets": { "月の選択": ".controls select", "概要": ".summary", "最初の日付見出し": ".day-title", "最初の記録": ".results a" },
+ "items": ".results a",
+ "views": [
+  { "name": "recent-light", "path": "#recent?month=2026-12", "scheme": "light" },
+  { "name": "recent-dark", "path": "#recent?month=2026-12", "scheme": "dark", "widths": [1280, 375] },
+  { "name": "recent-shore", "path": "#recent?month=2026-12", "scheme": "light", "widths": [1280, 375],
+    "init": "localStorage.setItem('devlog.theme','shore')" },
+  { "name": "daily-yesterday", "path": "#daily?day=yesterday", "scheme": "light", "widths": [1280, 375],
+    "targets": { "切替": ".segment button", "日付見出し": ".day-title", "最初の記録": ".results a" } }
+ ]
+}

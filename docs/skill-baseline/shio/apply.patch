@@ -1,0 +1,218 @@
+diff --git a/site/app.js b/site/app.js
+index b2ed739..9323371 100644
+--- a/site/app.js
++++ b/site/app.js
+@@ -80,12 +80,22 @@
+     return node;
+   }
+ 
++  /* Records of one date as an ordered list in the logged order, so the order
++   * reads without the time-axis line (潮の輪郭). */
+   function cardGrid(records, opts) {
+-    var grid = el("div", { class: "grid" });
+-    records.forEach(function (r) { grid.appendChild(card(r, opts)); });
++    var grid = el("ol", { class: "grid axis-items" });
++    records.forEach(function (r) { grid.appendChild(el("li", { class: "axis-item" }, [card(r, opts)])); });
+     return grid;
+   }
+ 
++  /* Date heading of a group: the day is the granularity the log records. */
++  function dayHeading(date, text, count) {
++    return el("h2", { class: "day-title" }, [
++      el("time", { datetime: date, text: text }),
++      el("span", { class: "day-count", text: count + "件" })
++    ]);
++  }
++
+   /* ---------- tab 1: recent ---------- */
+   function renderRecent() {
+     panel.textContent = "";
+@@ -106,7 +116,7 @@
+       data.repositories.map(function (r) { return { value: r.name, label: r.name }; }));
+     var typeOpts = [{ value: "", label: "すべての種別" }].concat(
+       ["pr", "release", "commit"].map(function (t) { return { value: t, label: L.typeLabel(t) }; }));
+-    var orderOpts = [{ value: "desc", label: "新しい順" }, { value: "asc", label: "古い順" }];
++    var orderOpts = [{ value: "desc", label: "記録日が新しい順" }, { value: "asc", label: "記録日が古い順" }];
+ 
+     var summary = el("p", { class: "summary", role: "status" });
+     var results = el("div", { class: "results" });
+@@ -116,7 +126,7 @@
+       var shown = L.sortByDate(
+         L.filterRecords(data.records, { month: state.month, repo: state.repo, type: state.type }),
+         state.order);
+-      var text = L.formatMonth(state.month) + "：" + shown.length + "件";
++      var text = L.formatMonth(state.month) + "（記録日・月単位）：" + shown.length + "件";
+       if (shown.length !== inMonth.length) text += "（この月の全体 " + inMonth.length + "件）";
+       summary.textContent = text;
+       results.textContent = "";
+@@ -129,11 +139,8 @@
+         return;
+       }
+       L.groupByDate(shown).forEach(function (g) {
+-        results.appendChild(el("section", { class: "day" }, [
+-          el("h2", { class: "day-title" }, [
+-            el("span", { text: L.formatDay(g.date) }),
+-            el("span", { class: "day-count", text: g.records.length + "件" })
+-          ]),
++        results.appendChild(el("section", { class: "day axis" }, [
++          dayHeading(g.date, L.formatDay(g.date), g.records.length),
+           cardGrid(g.records)
+         ]));
+       });
+@@ -149,6 +156,8 @@
+       select("並び順", orderOpts, state.order, change("order"))
+     ]));
+     panel.appendChild(summary);
++    panel.appendChild(el("p", { class: "notice axis-note",
++      text: "記録日（JST）の順に並べています。同じ日の記録は収集ログの記載順で、時刻は記録されていません。" }));
+     panel.appendChild(results);
+     update();
+   }
+@@ -158,7 +167,7 @@
+     panel.textContent = "";
+     var dates = { today: data.collected.today, yesterday: data.collected.yesterday };
+     var segment = el("div", { class: "segment", role: "group", "aria-label": "今日・昨日" });
+-    var results = el("div", { class: "results" });
++    var results = el("div", { class: "results axis" });
+ 
+     function update() {
+       var date = dates[state.day];
+@@ -167,10 +176,7 @@
+       });
+       var records = L.recordsOnDate(data.records, date);
+       results.textContent = "";
+-      results.appendChild(el("h2", { class: "day-title" }, [
+-        el("span", { text: L.formatFullDay(date) }),
+-        el("span", { class: "day-count", text: records.length + "件" })
+-      ]));
++      results.appendChild(dayHeading(date, L.formatFullDay(date), records.length));
+       if (!records.length) {
+         results.appendChild(stateBox("この日の記録はありません",
+           "最後の収集時点（" + data.collected.today + "）までに収集された記録がありません。"));
+diff --git a/site/style.css b/site/style.css
+index 9230b16..931c683 100644
+--- a/site/style.css
++++ b/site/style.css
+@@ -10,17 +10,21 @@
+ :root {
+   color-scheme: light dark;
+ 
+-  --bg: #fff;
+-  --text: #1a1a1a;            /* solid-gray-900 */
+-  --text-sub: #4d4d4d;        /* solid-gray-700 */
+-  --border: #b3b3b3;          /* solid-gray-300: dividers and card outlines */
+-  --border-control: #767676;  /* solid-gray-536: form controls (>= 4.5:1) */
+-  --hover-bg: #f2f2f2;        /* solid-gray-50 */
+-  --link: #0017c1;            /* blue-900 */
+-  --link-hover: #00118f;      /* blue-1000 */
++  /* 潮の輪郭 (itoman-shio-ui v0.2.0, MIT, YanTKYS/itoman-design): base
++   * colors of the standard theme. Only the color values and the time-axis
++   * rules below are taken from it. */
++  --bg: #f3f2fa;              /* ground */
++  --text: #2b294a;            /* body */
++  --text-sub: #55537a;        /* 6.4:1 on the ground */
++  --border: #c9c6e0;          /* dividers and card outlines */
++  --border-control: #67648f;  /* form controls (>= 4.5:1) */
++  --hover-bg: #e7e5f4;
++  --link: #484572;            /* key color: links, selection */
++  --link-hover: #2b294a;
+   --on-key: #fff;
+-  --focus-ring: #000;
+-  --focus-gap: #ffd43d;       /* yellow-300 */
++  --focus-ring: #2b294a;
++  --focus-gap: #edb87d;       /* accent: only the focus gap */
++  --axis: #484572;            /* the time-axis line and its nodes */
+   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%231a1a1a' stroke-width='2'/%3E%3C/svg%3E");
+ 
+   --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+@@ -33,16 +37,18 @@
+ }
+ @media (prefers-color-scheme: dark) {
+   :root {
+-    --bg: #1a1a1a;
+-    --text: #f2f2f2;
+-    --text-sub: #b3b3b3;
+-    --border: #4d4d4d;
+-    --border-control: #949494;
+-    --hover-bg: #333;
+-    --link: #9db7f9;          /* blue-300 */
+-    --link-hover: #c5d7fb;    /* blue-200 */
+-    --on-key: #1a1a1a;
+-    --focus-ring: #fff;
++    /* Dark: the same purple hue, lightened for the dark ground. */
++    --bg: #1c1b2f;
++    --text: #eceaf8;
++    --text-sub: #b8b5d6;
++    --border: #45426a;
++    --border-control: #8f8cb8;
++    --hover-bg: #2a2845;
++    --link: #c3c0f2;
++    --link-hover: #e2e0fb;
++    --on-key: #1c1b2f;
++    --focus-ring: #eceaf8;
++    --axis: #a9a5e8;
+     --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23f2f2f2' stroke-width='2'/%3E%3C/svg%3E");
+   }
+ }
+@@ -252,3 +258,61 @@ a.card:focus-visible { border-radius: var(--radius-sm); }
+   .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-x: visible; }
+   .tabs button { padding: var(--space-2) var(--space-1); text-align: center; }
+ }
++
++/* ---------- 潮の輪郭: time axis of the record lists (standard theme only) ----------
++ * What the list is ordered by is written in the summary and the note: the
++ * record date (day granularity). Wide screens put the date left of a purple
++ * line and the records right of it; narrow screens move the date above and
++ * thin the line. The DOM is h2(time) + ol > li, so the order reads without
++ * the line. The shoreline theme keeps its own cards (k-shoreline.css). */
++ol.axis-items { list-style: none; margin: 0; padding: 0; }
++.axis-item { display: flex; min-width: 0; }
++.axis-item > .card { flex: 1 1 auto; }
++
++:root:not([data-theme="shore"]) .axis-note { border-left: 4px solid var(--axis); }
++:root:not([data-theme="shore"]) .day-title time {
++  font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums;
++}
++:root:not([data-theme="shore"]) .axis {
++  display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: start;
++  margin-bottom: var(--space-5);
++}
++:root:not([data-theme="shore"]) .axis > .day-title {
++  position: relative; display: block; margin: 0; padding: var(--space-2) var(--space-4) 0 0;
++  border-bottom: 0; text-align: right;
++}
++:root:not([data-theme="shore"]) .axis > .day-title .day-count { display: block; }
++/* The node: a circle on the line beside the date. */
++:root:not([data-theme="shore"]) .axis > .day-title::after {
++  content: ""; position: absolute; right: -7px; top: calc(var(--space-2) + .55em);
++  width: 12px; height: 12px; border-radius: 50%;
++  background: var(--bg); border: 3px solid var(--axis);
++}
++:root:not([data-theme="shore"]) .axis > .axis-items {
++  display: block; border-left: 3px solid var(--axis); padding-left: var(--space-4);
++}
++:root:not([data-theme="shore"]) .axis > .state { grid-column: 2; }
++/* Records of the same date: one per row, separated by thin lines. */
++:root:not([data-theme="shore"]) .axis-item + .axis-item { border-top: 1px solid var(--border); }
++:root:not([data-theme="shore"]) .axis-item > .card {
++  border: 0; border-radius: 0; background: transparent; padding: var(--space-2) 0;
++}
++:root:not([data-theme="shore"]) .axis-item > .card .card-foot { padding-top: 0; }
++:root:not([data-theme="shore"]) .axis-item > a.card:hover { background: var(--hover-bg); }
++
++@media (max-width: 759px) {
++  :root:not([data-theme="shore"]) .axis { display: block; }
++  :root:not([data-theme="shore"]) .axis > .day-title {
++    display: flex; align-items: baseline; gap: var(--space-2); text-align: left;
++    padding: 0 0 var(--space-1) var(--space-3);
++  }
++  :root:not([data-theme="shore"]) .axis > .day-title::after { left: -5px; right: auto; top: .45em; width: 10px; height: 10px; border-width: 2px; }
++  :root:not([data-theme="shore"]) .axis > .day-title { border-left: 1px solid var(--axis); }
++  :root:not([data-theme="shore"]) .axis > .axis-items { border-left-width: 1px; padding-left: var(--space-3); }
++}
++
++@media (forced-colors: active) {
++  :root:not([data-theme="shore"]) .axis > .axis-items,
++  :root:not([data-theme="shore"]) .axis > .day-title { border-left-color: CanvasText; }
++  :root:not([data-theme="shore"]) .axis > .day-title::after { border-color: CanvasText; }
++}

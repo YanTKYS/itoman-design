@@ -1,0 +1,191 @@
+diff --git a/default.aspx b/default.aspx
+index c75bb29..cec96dc 100644
+--- a/default.aspx
++++ b/default.aspx
+@@ -405,6 +405,51 @@
+         .inline-confirm p { margin: 0 0 10px; font-size: 13px; color: #856404; }
+         .btn-confirm-yes, .btn-confirm-cancel { padding: 5px 14px; font-size: 13px; border: none; border-radius: 4px; cursor: pointer; color: white; margin-top: 0; }
+         .btn-confirm-cancel { background: #6c757d; margin-left: 8px; }
++
++        /* ---- 菊畑の灯り（itoman-kikubatake-ui v0.2.0、MIT、YanTKYS/itoman-design）----
++           出欠一覧と回答欄だけを濃紺の面にし、二軸の交点を読む。取り込んだのは配色値と規則だけ。 */
++        .kiku { --kiku-night: #171931; --kiku-cell: #232647; --kiku-text: #faf9ff; --kiku-lamp: #ffdf79; --kiku-sub: #a6a0f9; --kiku-muted: #c9c7e8;
++                position: relative; background: var(--kiku-night); color: var(--kiku-text); border-radius: 6px; padding: 16px; font-variant-numeric: tabular-nums; }
++        .kiku h3 { color: var(--kiku-text); }
++        .kiku-table { border-collapse: separate; border-spacing: 2px; margin-top: 0; background: var(--kiku-night); color: var(--kiku-text); }
++        .kiku-table th, .kiku-table td { border: 0; background: var(--kiku-cell); padding: 10px 8px; }
++        .kiku-table thead th { background: #2e3160; }
++        .kiku-table th[scope="row"] { text-align: left; font-weight: normal; background: #2e3160; }
++        .kiku-table th:first-child, .kiku-table td:first-child { background: #2e3160; }
++        .kiku-table td.ans { font-size: 1.2em; font-weight: bold; }
++        .kiku-table td.ans-none { color: var(--kiku-muted); font-weight: normal; outline: 1px dashed var(--kiku-muted); outline-offset: -4px; }
++        .kiku-table td.ans-tri .sym { color: var(--kiku-sub); }
++        .kiku-table tr.total th, .kiku-table tr.total td { background: #2e3160; font-weight: bold; }
++        .kiku-table td.zero { color: var(--kiku-muted); }
++        .kiku-table td.comment { text-align: left; }
++        .kiku-legend { font-size: 13px; color: var(--kiku-muted); margin: 8px 0 0; }
++        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
++
++        .kiku-inputs fieldset { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(9em, 1fr) repeat(3, minmax(64px, 88px)); gap: 2px; align-items: stretch; margin-top: 2px; }
++        .kiku-inputs legend { float: left; padding: 10px 8px; background: #2e3160; font-weight: bold; grid-column: 1; }
++        .kiku-inputs .slot { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin: 0; background: var(--kiku-cell); font-weight: normal; cursor: pointer; }
++        .kiku-inputs .slot input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
++        .kiku-inputs .slot .sym { font-size: 1.2em; font-weight: bold; }
++        .kiku-inputs .slot .word { font-size: 12px; }
++        .kiku-inputs .slot .check { visibility: hidden; font-weight: bold; }
++        .kiku-inputs .slot:has(input:checked) { background: var(--kiku-lamp); color: var(--kiku-night); }
++        .kiku-inputs .slot:has(input:checked) .check { visibility: visible; }
++        .kiku-inputs .slot:has(input:focus-visible) { outline: 3px solid #ffffff; outline-offset: 2px; z-index: 1; }
++        .kiku-inputs .head { display: grid; grid-template-columns: minmax(9em, 1fr) repeat(3, minmax(64px, 88px)); gap: 2px; font-size: 13px; color: var(--kiku-muted); text-align: center; }
++        .kiku-echo { margin: 12px 0 0; padding: 10px 12px; border-left: 4px solid var(--kiku-lamp); background: #232647; font-size: 14px; }
++        .kiku-echo p { margin: 2px 0; }
++        .input-area.kiku label { color: var(--kiku-text); }
++        .input-area.kiku input[type="text"] { background: #ffffff; color: #333; }
++
++        @media (max-width: 560px) {
++            .kiku { padding: 12px 8px; }
++            .kiku-inputs fieldset { grid-template-columns: repeat(3, 1fr); }
++            .kiku-inputs legend { grid-column: 1 / -1; float: none; width: 100%; box-sizing: border-box; }
++            .kiku-inputs .head { display: none; }
++            .kiku-inputs .slot { gap: 4px; min-height: 48px; }
++            .kiku-inputs .slot .check { display: none; }
++            .kiku-inputs .slot:has(input:checked) .check { display: inline; }
++        }
+     </style>
+ </head>
+ <body>
+@@ -448,16 +493,17 @@
+             <button class="copy-btn" onclick="copyShareUrl()">URLをコピー</button>
+         </div>
+ 
+-        <div id="table-container" style="overflow-x: auto;"></div>
++        <div id="table-container" class="kiku" style="overflow-x: auto;"></div>
+ 
+         <!-- 入力エリア -->
+-        <div id="input-container" class="input-area">
++        <div id="input-container" class="input-area kiku">
+             <h3 style="margin-top:0;">出欠を入力する</h3>
+             <label>氏名</label>
+             <!-- AD取得した氏名を初期値に設定するための場所 -->
+             <input type="text" id="my-name" placeholder="所属 氏名">
+ 
+-            <div id="date-inputs"></div>
++            <div id="date-inputs" class="kiku-inputs"></div>
++            <div id="answer-echo" class="kiku-echo" aria-live="polite"></div>
+ 
+             <label>コメント（任意）</label>
+             <input type="text" id="my-comment" placeholder="例：午後以降なら参加可能です">
+@@ -584,40 +630,48 @@
+             });
+     }
+ 
++    var ANSWER_WORDS = { 2: "参加可", 1: "未定", 0: "参加不可" };
++    var ANSWER_SYMBOLS = { 2: "○", 1: "△", 0: "×" };
++
++    // 出欠一覧（閲覧専用）。行＝参加者、列＝候補日。選択操作は足さない。
+     function renderTable(data){
+         var dates = data.dates || [];
+         var participants = data.participants || [];
+ 
+         var parts = [];
+-        parts.push('<table><thead><tr><th style="min-width:120px;">参加者</th>');
+-        dates.forEach(function(d){ parts.push('<th>' + escapeHtml(d) + '</th>'); });
+-        parts.push('<th style="min-width:150px;">コメント</th></tr></thead><tbody>');
++        parts.push('<table class="kiku-table"><caption class="sr-only">参加者ごとの候補日の出欠</caption><thead><tr><th scope="col" style="min-width:120px;">参加者</th>');
++        dates.forEach(function(d){ parts.push('<th scope="col">' + escapeHtml(d) + '</th>'); });
++        parts.push('<th scope="col" style="min-width:150px;">コメント</th></tr></thead><tbody>');
+ 
+         if(participants.length === 0) {
+             // 回答0件でも候補日を確認できるよう、表の枠は必ず表示する
+-            parts.push('<tr><td colspan="' + (dates.length + 2) + '" style="color:#888; padding:20px;">まだ回答がありません。</td></tr>');
++            parts.push('<tr><td colspan="' + (dates.length + 2) + '" style="padding:20px;">まだ回答がありません。</td></tr>');
+         } else {
+             participants.forEach(function(p){
+                 var answers = p.answers || [];
+-                parts.push('<tr><td>' + escapeHtml(p.name) + '</td>');
++                parts.push('<tr><th scope="row">' + escapeHtml(p.name) + '</th>');
+                 for(var i=0; i<dates.length; i++){
+                     var a = answers[i];
+-                    var sym = a===2 ? "○" : (a===1 ? "△" : (a===0 ? "×" : "-"));
+-                    var cls = a===2 ? "symbol-ok" : (a===1 ? "symbol-tri" : (a===0 ? "symbol-ng" : ""));
+-                    parts.push('<td class="'+cls+'">' + sym + '</td>');
++                    var known = (a===2 || a===1 || a===0);
++                    var word = known ? ANSWER_WORDS[a] : "未回答";
++                    var cls = known ? ("ans ans-" + (a===2 ? "ok" : (a===1 ? "tri" : "ng"))) : "ans ans-none";
++                    var sym = known ? ANSWER_SYMBOLS[a] : "-";
++                    parts.push('<td class="' + cls + '" title="' + escapeHtml(p.name + "、" + dates[i] + "：" + sym + " " + word) + '">'
++                        + '<span class="sym" aria-hidden="true">' + sym + '</span><span class="sr-only">' + word + '</span></td>');
+                 }
+-                parts.push('<td style="text-align:left;">' + escapeHtml(p.comment) + '</td></tr>');
++                parts.push('<td class="comment">' + escapeHtml(p.comment) + '</td></tr>');
+             });
+ 
+-            parts.push('<tr style="background:#ffffe0; font-weight:bold;"><td style="background:#ffffe0;">○の数</td>');
++            parts.push('<tr class="total"><th scope="row">○の数</th>');
+             for(var j=0; j<dates.length; j++){
+                 var count = 0;
+                 participants.forEach(function(p){ if(p.answers && p.answers[j]===2) count++; });
+-                parts.push('<td>' + count + '</td>');
++                parts.push('<td' + (count === 0 ? ' class="zero"' : '') + '>' + count + '</td>');
+             }
+-            parts.push('<td>-</td></tr>');
++            parts.push('<td><span aria-hidden="true">-</span><span class="sr-only">対象外</span></td></tr>');
+         }
+         parts.push('</tbody></table>');
++        parts.push('<p class="kiku-legend">○ 参加可　△ 未定　× 参加不可　- 未回答（候補日の追加前に回答した等）</p>');
+         $("#table-container").html(parts.join(''));
+     }
+ 
+@@ -632,20 +686,46 @@
+             if(p.name && $.trim(p.name) === myName) { myAnswers = p.answers; myComment = p.comment || ""; }
+         });
+ 
++        // 回答欄。候補日ごとに独立したラジオ群（一行一群）。各枠の名前は「候補日、回答」。
+         var parts = [];
++        parts.push('<div class="head" aria-hidden="true"><span></span><span>○ 参加可</span><span>△ 未定</span><span>× 参加不可</span></div>');
+         dates.forEach(function(d, idx){
+             var val = (myAnswers && myAnswers[idx] !== undefined) ? myAnswers[idx] : 2;
+-            parts.push('<div style="margin-top:10px; border-bottom:1px dotted #ccc; padding-bottom:5px;">');
+-            parts.push('<span style="font-weight:bold;">' + escapeHtml(d) + '</span><br>');
+-            parts.push('<label style="display:inline-block; margin-right:15px; cursor:pointer;"><input type="radio" name="ans_'+idx+'" value="2"' + (val===2?' checked':'') + '> <span class="symbol-ok">○</span></label> ');
+-            parts.push('<label style="display:inline-block; margin-right:15px; cursor:pointer;"><input type="radio" name="ans_'+idx+'" value="1"' + (val===1?' checked':'') + '> <span class="symbol-tri">△</span></label> ');
+-            parts.push('<label style="display:inline-block; margin-right:15px; cursor:pointer;"><input type="radio" name="ans_'+idx+'" value="0"' + (val===0?' checked':'') + '> <span class="symbol-ng">×</span></label>');
+-            parts.push('</div>');
++            parts.push('<fieldset><legend>' + escapeHtml(d) + '</legend>');
++            [2, 1, 0].forEach(function(v){
++                parts.push('<label class="slot"><input type="radio" name="ans_'+idx+'" value="'+v+'"' + (val===v?' checked':'')
++                    + ' aria-label="' + escapeHtml(d + "、" + ANSWER_WORDS[v]) + '">'
++                    + '<span class="check" aria-hidden="true">✓</span><span class="sym" aria-hidden="true">' + ANSWER_SYMBOLS[v] + '</span>'
++                    + '<span class="word" aria-hidden="true">' + ANSWER_WORDS[v] + '</span></label>');
++            });
++            parts.push('</fieldset>');
+         });
+         $("#date-inputs").html(parts.join(''));
+         if (myComment !== null) $("#my-comment").val(myComment);
++        lastChange = null;
++        renderAnswerEcho();
+     }
+ 
++    // 表の外で選択を復唱する（登録するまで保存されない）。
++    var lastChange = null;
++    function renderAnswerEcho(){
++        var dates = (eventData && eventData.dates) || [];
++        var counts = { 2: 0, 1: 0, 0: 0 };
++        for(var i=0; i<dates.length; i++){
++            var v = $('input[name="ans_'+i+'"]:checked').val();
++            if(v !== undefined) counts[v]++;
++        }
++        var html = '<p>選択中：○ 参加可 ' + counts[2] + '件・△ 未定 ' + counts[1] + '件・× 参加不可 ' + counts[0] + '件</p>';
++        if(lastChange) html += '<p>直前の変更：' + escapeHtml(lastChange) + '（登録するまで保存されません）</p>';
++        $("#answer-echo").html(html);
++    }
++    $(document).on("change", "#date-inputs input[type=radio]", function(){
++        var idx = Number(this.name.replace("ans_", ""));
++        var dates = (eventData && eventData.dates) || [];
++        lastChange = dates[idx] + "、" + ANSWER_WORDS[this.value];
++        renderAnswerEcho();
++    });
++
+     function submitAnswer(){
+         var name = $.trim($("#my-name").val());
+         if(!name){ showToast("名前を入力してください"); return; }

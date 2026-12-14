@@ -1,0 +1,10 @@
+{
+ "base": "http://chouseisan.test/",
+ "mock": "mock.js",
+ "widths": [1280, 820, 375],
+ "height": 900,
+ "targets": { "出欠一覧": "#table-container table", "回答欄の見出し": "#input-container h3", "最初の候補日の回答": "#date-inputs input", "登録する": "#btn-submit" },
+ "items": "#table-container tbody tr",
+ "views": [ { "name": "open", "path": "default.aspx?id=evt1", "fullPage": true },
+            { "name": "locked", "path": "default.aspx?id=evt1", "fullPage": true, "widths": [1280, 375] } ]
+}
