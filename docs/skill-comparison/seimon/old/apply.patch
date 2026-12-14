@@ -1,0 +1,669 @@
+diff --git a/src/NonPaper/wwwroot/css/organizer.css b/src/NonPaper/wwwroot/css/organizer.css
+new file mode 100644
+index 0000000..b048bfd
+--- /dev/null
++++ b/src/NonPaper/wwwroot/css/organizer.css
+@@ -0,0 +1,206 @@
++/* 主催者用の3画面だけで site.css に重ねる。 */
++:root {
++  --ink: #142e50;
++  --blue: #064aaf;
++  --accent: #40c5ca;
++  --line: #cfdeed;
++  --border: #71869e;
++  --danger: #992239;
++  --width: 60rem;
++  --gutter: clamp(16px, 4vw, 32px);
++  font-family: "Yu Gothic", "Meiryo", sans-serif;
++  background: #e8f2ff;
++  color: var(--ink);
++}
++
++body { overflow-wrap: anywhere; }
++
++header {
++  display: flex;
++  align-items: center;
++  flex-wrap: wrap;
++  gap: 8px 16px;
++  padding: 16px max(var(--gutter), (100% - var(--width)) / 2);
++  background: white;
++  color: inherit;
++  border-bottom: 1px solid var(--line);
++  font-size: .875rem;
++}
++
++header strong {
++  display: flex;
++  align-items: center;
++  gap: 12px;
++  font-size: 1.25rem;
++}
++
++header strong::before {
++  content: "";
++  width: 20px;
++  height: 24px;
++  margin-left: 4px;
++  border: 2px solid;
++  border-radius: 4px;
++  background: repeating-linear-gradient(currentColor 0 2px, transparent 2px 6px) center / 12px 8px no-repeat;
++  box-shadow: -4px 4px var(--accent);
++}
++
++main {
++  max-width: var(--width);
++  margin-block: 32px;
++  margin-inline: max(var(--gutter), (100% - var(--width)) / 2);
++  padding: 0;
++}
++
++h1, h2, h3, p, dl, dd { margin: 0; }
++h1 { font-size: clamp(1.5rem, 4vw, 1.875rem); }
++h2 { font-size: 1.25rem; }
++h3 { font-size: 1rem; margin-top: 24px; }
++.page-title, .actions, .controls {
++  display: flex;
++  align-items: center;
++  flex-wrap: wrap;
++  gap: 12px;
++}
++.page-title { justify-content: space-between; }
++main > h1, .page-title, #message { margin-bottom: 16px; }
++
++.card {
++  margin-bottom: 32px;
++  padding: var(--gutter);
++  border-radius: 12px;
++  border: 1px solid var(--line);
++  box-shadow: 0 4px 12px #142e5008;
++}
++
++.step, dl {
++  display: grid;
++  grid-template-columns: 12rem minmax(0, 1fr);
++  gap: 16px 24px;
++  align-items: start;
++}
++form .step {
++  border-bottom: 1px solid var(--line);
++  padding-bottom: 32px;
++  margin-bottom: 32px;
++}
++.step h2 { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; }
++.number {
++  display: inline-grid;
++  place-items: center;
++  min-width: 32px;
++  min-height: 32px;
++  align-self: start;
++  padding: 0 4px;
++  border-radius: 50%;
++  background: #edf2f7;
++  font-weight: bold;
++  font-size: 1rem;
++  font-variant-numeric: tabular-nums;
++}
++.remaining { grid-column: 2; font-size: .875rem; font-weight: 500; }
++[aria-current="step"] h2 { color: var(--blue); }
++[aria-current="step"] h2 .number, button.primary, a.primary {
++  background: var(--blue);
++  color: white;
++  border-color: var(--blue);
++}
++
++label { margin: 0 0 8px; }
++label small { margin-left: 8px; font-weight: 500; color: #48617d; }
++.reason + label { margin-top: 16px; }
++.row { gap: 16px; }
++.row > * { flex: 1 1 14rem; min-width: 0; }
++input, textarea {
++  display: block;
++  min-width: 0;
++  padding: 12px;
++  color: inherit;
++  background: white;
++  border-color: var(--border);
++  border-radius: 6px;
++}
++textarea { resize: vertical; }
++[aria-invalid="true"] { border-color: var(--danger); }
++.reason { color: var(--danger); font-size: .875rem; }
++.reason:not(:empty), #progress:not(:empty) { margin-top: 8px; }
++
++button, .button, input::file-selector-button {
++  display: inline-flex;
++  justify-content: center;
++  align-items: center;
++  min-height: 44px;
++  padding: 8px 16px;
++  margin: 0;
++  font: inherit;
++  font-weight: bold;
++  background: white;
++  color: inherit;
++  border: 1px solid var(--border);
++  border-radius: 6px;
++  cursor: pointer;
++}
++input::file-selector-button { margin-right: 12px; }
++button.danger { background: white; color: var(--danger); border-color: currentColor; }
++button:enabled:hover, .button:hover, input::file-selector-button:hover { filter: brightness(.93); }
++:focus-visible, [tabindex="-1"]:focus {
++  outline: 3px solid var(--ink);
++  outline-offset: 3px;
++}
++.actions { margin-top: 24px; }
++.url { margin: 8px 0; }
++#result .error { margin-top: 16px; }
++
++.drop {
++  text-align: left;
++  padding: 16px;
++  border: 2px dashed var(--border);
++  background: #f6faff;
++  border-radius: 8px;
++}
++#hint { font-size: .875rem; }
++#files { margin: 16px 0; padding: 8px; }
++.document {
++  padding: 16px 0;
++  gap: 12px;
++  border-color: var(--line);
++  flex-wrap: wrap;
++}
++.document:first-child { padding-top: 0; }
++.document:last-child { border: 0; padding-bottom: 0; }
++.document strong { flex: 1 1 12rem; }
++.document .number { align-self: center; border-radius: 6px; }
++.controls button { min-width: 44px; padding-inline: 8px; }
++
++#description, #statusDescription { margin-top: 8px; }
++dl {
++  margin-top: 24px;
++  padding: 24px 0;
++  border-block: 1px solid var(--line);
++}
++dt, #count { font-weight: bold; }
++.badge {
++  display: inline-block;
++  border-color: var(--blue);
++  background: var(--blue);
++  color: white;
++}
++.danger-zone { border-left: 4px solid var(--danger); }
++.danger-zone h2 { color: var(--danger); }
++.danger-zone p { margin: 8px 0 16px; }
++
++@media (max-width: 800px) {
++  .step, dl { grid-template-columns: minmax(0, 1fr); }
++  dl { row-gap: 4px; }
++  dd + dt { margin-top: 12px; }
++  .controls { width: 100%; }
++}
++
++@media (max-width: 540px) {
++  header { gap: 8px; }
++  .actions > * { width: 100%; }
++  .controls { gap: 8px; }
++  .controls button { padding-inline: 6px; }
++  #files, input::file-selector-button { font-size: .875rem; }
++  input::file-selector-button { padding-inline: 8px; margin-right: 8px; }
++}
+diff --git a/src/NonPaper/wwwroot/index.html b/src/NonPaper/wwwroot/index.html
+index 6a97f5f..926e640 100644
+--- a/src/NonPaper/wwwroot/index.html
++++ b/src/NonPaper/wwwroot/index.html
+@@ -2,47 +2,64 @@
+ <html lang="ja">
+ <head>
+   <meta charset="utf-8">
+-  <meta name="viewport" content="width=device-width">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>NonPaper - 会議作成</title>
+   <link rel="stylesheet" href="css/site.css">
++  <link rel="stylesheet" href="css/organizer.css">
+ </head>
+ <body>
+   <header>
+-    <h1>NonPaper</h1>
+-    <p>簡易ペーパーレス会議システム</p>
++    <strong>NonPaper</strong>
++    <span>簡易ペーパーレス会議システム</span>
+   </header>
+   <main>
+-    <section class="card">
+-      <h2>会議イベントを作成</h2>
+-      <div id="message" class="hidden" role="alert"></div>
+-      <form id="create">
+-        <label for="title">会議名</label>
+-        <input id="title" maxlength="200" required>
+-        <label for="description">説明</label>
+-        <textarea id="description" maxlength="4000" rows="4"></textarea>
++    <h1>会議イベントを作成</h1>
++    <div id="message" class="hidden" role="alert" tabindex="-1"></div>
++    <form id="create" class="card">
++      <section class="step" aria-labelledby="infoHeading" aria-current="step">
++        <h2 id="infoHeading"><span class="number">1</span>会議情報
++          <span class="remaining" aria-live="polite">残り1項目</span>
++        </h2>
++        <div>
++          <label for="title">会議名 <small>必須</small></label>
++          <input id="title" maxlength="200" required aria-describedby="titleError">
++          <p id="titleError" class="reason"></p>
++          <label for="description">説明 <small>任意</small></label>
++          <textarea id="description" maxlength="4000" rows="3" aria-describedby="descriptionError"></textarea>
++          <p id="descriptionError" class="reason"></p>
++        </div>
++      </section>
++      <section class="step" aria-labelledby="dateHeading">
++        <h2 id="dateHeading"><span class="number">2</span>日程
++          <span class="remaining" aria-live="polite">残り2項目</span>
++        </h2>
+         <div class="row">
+           <div>
+-            <label for="starts">開催日時</label>
+-            <input id="starts" type="datetime-local" required>
++            <label for="starts">開催日時 <small>必須</small></label>
++            <input id="starts" type="datetime-local" required aria-describedby="startsError">
++            <p id="startsError" class="reason"></p>
+           </div>
+           <div>
+-            <label for="ends">終了日時</label>
+-            <input id="ends" type="datetime-local" required>
++            <label for="ends">終了日時 <small>必須</small></label>
++            <input id="ends" type="datetime-local" required aria-describedby="endsError">
++            <p id="endsError" class="reason"></p>
+           </div>
+         </div>
+-        <button>イベントを作成</button>
+-      </form>
+-    </section>
++      </section>
++      <button class="primary">イベントを作成</button>
++    </form>
+     <section id="result" class="card hidden">
+-      <h2>作成しました</h2>
++      <h2 tabindex="-1">作成しました</h2>
+       <p class="error">管理用URLはこの画面で一度だけ表示されます。秘密情報として安全に保管してください。</p>
+       <h3>管理用URL</h3>
+       <p id="manageUrl" class="url"></p>
+-      <button data-copy="manageUrl">コピー</button>
+-      <a id="uploadLink" class="button" href="#">PDF登録画面へ</a>
++      <button data-copy="manageUrl" aria-label="管理用URLをコピー">コピー</button>
+       <h3>参加者用URL</h3>
+       <p id="meetingUrl" class="url"></p>
+-      <button data-copy="meetingUrl">コピー</button>
++      <button data-copy="meetingUrl" aria-label="参加者用URLをコピー">コピー</button>
++      <div class="actions">
++        <a id="uploadLink" class="button primary" href="#">PDF登録画面へ</a>
++      </div>
+     </section>
+   </main>
+   <script type="module" src="js/index.js"></script>
+diff --git a/src/NonPaper/wwwroot/js/index.js b/src/NonPaper/wwwroot/js/index.js
+index 7cedd8b..ee3c446 100644
+--- a/src/NonPaper/wwwroot/js/index.js
++++ b/src/NonPaper/wwwroot/js/index.js
+@@ -18,12 +18,75 @@ function isoDate(value) {
+   return Number.isNaN(date.getTime()) ? null : date.toISOString();
+ }
+
++// 入力状況の表示専用。送信可否は従来どおりブラウザーと API が判定する。
++const steps = [...form.querySelectorAll('.step')];
++const fields = [...form.querySelectorAll('input, textarea')];
++let attempted = false;
++
++function reason(field) {
++  if (field.validity.valueMissing) return field === view.title ? '会議名を入力してください。' : '日時を入力してください。';
++  if (!field.validity.valid) return field.validationMessage;
++  if (field === view.title && !field.value.trim()) return '会議名を1～200文字で入力してください。';
++  if (field.type === 'datetime-local' && !isoDate(field.value)) return '日時を入力してください。';
++  if (field === view.ends && new Date(field.value) <= new Date(view.starts.value)) {
++    return '終了日時は開催日時より後にしてください。';
++  }
++  return '';
++}
++
++function updateSteps(current) {
++  const invalid = [];
++  for (const field of fields) {
++    const error = reason(field);
++    if (error) invalid.push(field);
++    const message = attempted ? error : '';
++    element(field.id + 'Error').textContent = message;
++    if (message) field.setAttribute('aria-invalid', 'true');
++    else field.removeAttribute('aria-invalid');
++  }
++  const active = current || (invalid[0] ?? view.ends).closest('.step');
++  for (const step of steps) {
++    const missing = invalid.filter(field => step.contains(field));
++    const count = missing.filter(field => field.required).length;
++    const remaining = count ? '残り' + count + '項目' : '';
++    const status = !missing.length ? '✓ 入力済み' : attempted ? '要確認 ' + remaining : remaining;
++    const label = step.querySelector('.remaining');
++    if (label.textContent !== status) label.textContent = status;
++    if (step === active) step.setAttribute('aria-current', 'step');
++    else step.removeAttribute('aria-current');
++  }
++  submit.classList.add('primary');
++  view.uploadLink.classList.remove('primary');
++  return invalid[0];
++}
++
++form.addEventListener('input', () => {
++  clearMessage();
++  form.before(element('message'));
++  updateSteps();
++});
++form.addEventListener('focusin', event => {
++  const step = event.target.closest('.step');
++  if (step) updateSteps(step);
++});
++form.addEventListener('invalid', () => {
++  attempted = true;
++  updateSteps();
++}, true);
++window.addEventListener('pageshow', () => {
++  if (view.result.classList.contains('hidden')) updateSteps();
++});
++
+ form.addEventListener('submit', async event => {
+   event.preventDefault();
++  form.before(element('message'));
++  attempted = true;
++  const firstInvalid = updateSteps();
+   const startsAt = isoDate(view.starts.value);
+   const endsAt = isoDate(view.ends.value);
+   if (!startsAt || !endsAt) {
+     showError(new Error('開催日時と終了日時を入力してください。'));
++    firstInvalid?.focus();
+     return;
+   }
+   // 送信中の再クリックで会議が二重に作成されないようにする。
+@@ -48,12 +111,21 @@ form.addEventListener('submit', async event => {
+     view.uploadLink.href = `/upload.html?${manage.searchParams}`;
+     clearMessage();
+     view.result.classList.remove('hidden');
++    steps.forEach(step => step.removeAttribute('aria-current'));
++    submit.classList.remove('primary');
++    view.uploadLink.classList.add('primary');
++    view.result.querySelector('h2').focus();
+   } catch (e) {
+     showError(e);
++    (updateSteps() ?? element('message')).focus();
+   } finally {
+     submit.disabled = false;
+   }
+ });
+
+ document.querySelectorAll('[data-copy]').forEach(button =>
+-  button.addEventListener('click', () => copyToClipboard(element(button.dataset.copy).textContent)));
++  button.addEventListener('click', async () => {
++    await copyToClipboard(element(button.dataset.copy).textContent);
++    button.after(element('message'));
++    button.focus();
++  }));
+diff --git a/src/NonPaper/wwwroot/js/manage.js b/src/NonPaper/wwwroot/js/manage.js
+index 010f1d5..c9116bf 100644
+--- a/src/NonPaper/wwwroot/js/manage.js
++++ b/src/NonPaper/wwwroot/js/manage.js
+@@ -29,6 +29,10 @@ const view = {
+ function updateActions() {
+   view.statusDescription.textContent = descriptions[current.status] || '';
+   view.upload.classList.toggle('hidden', current.status !== 'draft');
++  view.upload.classList.toggle('primary', current.status === 'draft' && current.documents.length === 0);
++  document.querySelector('[data-status="published"]').classList.toggle('primary',
++    current.status === 'draft' && current.documents.length > 0);
++  view.copyMeeting.classList.toggle('primary', current.status === 'published');
+   statusButtons.forEach(button =>
+     button.classList.toggle('hidden', !transitions[current.status]?.includes(button.dataset.status)));
+ }
+@@ -55,6 +59,7 @@ async function load() {
+     view.danger.classList.remove('hidden');
+   } catch (e) {
+     showError(e);
++    element('message').focus();
+   }
+ }
+
+@@ -68,8 +73,10 @@ statusButtons.forEach(button => button.addEventListener('click', async () => {
+     await api(`/api/events/${eventId}/status/${next}`, { method: 'POST' }, true);
+     clearMessage();
+     await load();
++    if (element('message').classList.contains('hidden')) view.status.focus();
+   } catch (e) {
+     showError(e);
++    element('message').focus();
+     await load();
+   } finally {
+     setBusy(false);
+@@ -87,8 +94,10 @@ view.remove.addEventListener('click', async () => {
+     view.details.classList.add('hidden');
+     view.danger.classList.add('hidden');
+     showError(new Error('このイベントは削除されました。'));
++    element('message').focus();
+   } catch (e) {
+     showError(e);
++    element('message').focus();
+   } finally {
+     setBusy(false);
+   }
+diff --git a/src/NonPaper/wwwroot/js/upload.js b/src/NonPaper/wwwroot/js/upload.js
+index c710651..6338e77 100644
+--- a/src/NonPaper/wwwroot/js/upload.js
++++ b/src/NonPaper/wwwroot/js/upload.js
+@@ -26,8 +26,22 @@ function setBusy(value) {
+   });
+ }
+
++function updateStep() {
++  const hasDocuments = eventData?.documents.length > 0;
++  const registering = !hasDocuments || view.files.files.length > 0;
++  view.send.classList.toggle('primary', registering);
++  view.back.classList.toggle('primary', !registering);
++  const upload = view.drop.closest('.step');
++  const documents = view.documents.closest('.step');
++  (registering ? documents : upload).removeAttribute('aria-current');
++  (registering ? upload : documents).setAttribute('aria-current', 'step');
++}
++
+ async function run(action) {
+   if (busy) return;
++  const trigger = document.activeElement;
++  const row = trigger.closest('.document');
++  const index = [...view.documents.children].indexOf(row);
+   setBusy(true);
+   // 処理の途中で表示したエラーを消さないよう、メッセージは開始時に消す。
+   clearMessage();
+@@ -35,8 +49,17 @@ async function run(action) {
+     await action();
+   } catch (e) {
+     showError(e);
++    element('message').focus();
+   } finally {
+     setBusy(false);
++    if (document.activeElement === document.body) {
++      // 並べ替え後も同じ資料へ戻す。削除時は近くの行へ移る。
++      const rows = [...view.documents.children];
++      const same = rows.find(item => item.dataset.id === row?.dataset.id);
++      const target = same || rows[index] || rows[index - 1];
++      const button = same?.querySelector('[data-action="' + trigger.dataset.action + '"]:enabled');
++      (button || target?.querySelector('button') || view.files).focus();
++    }
+   }
+ }
+
+@@ -46,18 +69,28 @@ async function load() {
+     render();
+   } catch (e) {
+     showError(e);
++    element('message').focus();
+   }
+ }
+
+ function render() {
++  updateStep();
+   view.documents.replaceChildren();
+   const list = sorted();
+   list.forEach((doc, index) => {
+     const row = document.createElement('div');
+     row.className = 'document';
++    row.dataset.id = doc.id;
++    row.setAttribute('role', 'group');
++    row.setAttribute('aria-label', '資料' + doc.order + ' ' + doc.title);
++    const number = document.createElement('span');
++    number.className = 'number';
++    number.textContent = doc.order;
+     const name = document.createElement('strong');
+     name.textContent = doc.title;
+-    row.append(name);
++    const controls = document.createElement('div');
++    controls.className = 'controls';
++    row.append(number, name, controls);
+     [
+       ['名称変更', () => rename(doc), false],
+       ['↑', () => move(index, -1), index === 0],
+@@ -66,12 +99,16 @@ function render() {
+     ].forEach(([label, action, disabled]) => {
+       const button = document.createElement('button');
+       button.textContent = label;
++      button.dataset.action = label;
++      if (label === '↑') button.setAttribute('aria-label', '上へ移動');
++      if (label === '↓') button.setAttribute('aria-label', '下へ移動');
++      if (label === '削除') button.className = 'danger';
+       if (disabled) {
+         button.disabled = true;
+         button.dataset.disabled = '1';
+       }
+       button.addEventListener('click', action);
+-      row.append(button);
++      controls.append(button);
+     });
+     view.documents.append(row);
+   });
+@@ -83,6 +120,7 @@ function rename(doc) {
+   if (value === null) return;
+   if (!value.trim()) {
+     showError(new Error('資料名を1～200文字で入力してください。'));
++    element('message').focus();
+     return;
+   }
+   return run(async () => {
+@@ -128,6 +166,10 @@ function upload(list) {
+   });
+ }
+
++view.files.addEventListener('change', () => {
++  updateStep();
++  if (!busy) view.progress.textContent = view.files.files.length ? '✓ ' + view.files.files.length + '件選択済み' : '';
++});
+ view.send.addEventListener('click', () => upload(view.files.files));
+ view.drop.addEventListener('dragover', e => e.preventDefault());
+ view.drop.addEventListener('drop', e => {
+diff --git a/src/NonPaper/wwwroot/manage.html b/src/NonPaper/wwwroot/manage.html
+index 61173f2..39513f4 100644
+--- a/src/NonPaper/wwwroot/manage.html
++++ b/src/NonPaper/wwwroot/manage.html
+@@ -2,16 +2,19 @@
+ <html lang="ja">
+ <head>
+   <meta charset="utf-8">
+-  <meta name="viewport" content="width=device-width">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>イベント管理 - NonPaper</title>
+   <link rel="stylesheet" href="css/site.css">
++  <link rel="stylesheet" href="css/organizer.css">
+ </head>
+ <body>
+-  <header class="organizer">
+-    <h1>イベント管理（主催者用）</h1>
++  <header>
++    <strong>NonPaper</strong>
++    <span>主催者用</span>
+   </header>
+   <main>
+-    <div id="message" class="hidden" role="alert"></div>
++    <h1>イベント管理</h1>
++    <div id="message" class="hidden" role="alert" tabindex="-1"></div>
+     <section id="details" class="card hidden">
+       <h2 id="title"></h2>
+       <p id="description"></p>
+@@ -20,18 +23,19 @@
+         <dd id="dates"></dd>
+         <dt>現在の状態</dt>
+         <dd>
+-          <span id="status" class="badge"></span>
++          <span id="status" class="badge" tabindex="-1" aria-describedby="statusDescription"></span>
+           <p id="statusDescription"></p>
+         </dd>
+         <dt>登録済み資料数</dt>
+         <dd id="count"></dd>
+       </dl>
+-      <a id="upload" class="button" href="#">PDF登録画面へ</a>
+-      <button id="copyMeeting" class="secondary">参加者用URLをコピー</button>
+-      <hr>
+-      <button data-status="published">公開する</button>
+-      <button data-status="draft" class="secondary">下書きに戻す</button>
+-      <button data-status="closed" class="secondary">会議を終了する</button>
++      <div class="actions">
++        <a id="upload" class="button" href="#">PDF登録画面へ</a>
++        <button id="copyMeeting">参加者用URLをコピー</button>
++        <button data-status="published">公開する</button>
++        <button data-status="draft">下書きに戻す</button>
++        <button data-status="closed">会議を終了する</button>
++      </div>
+     </section>
+     <section id="danger" class="card danger-zone hidden">
+       <h2>危険な操作</h2>
+diff --git a/src/NonPaper/wwwroot/upload.html b/src/NonPaper/wwwroot/upload.html
+index 5ba65a4..2645e64 100644
+--- a/src/NonPaper/wwwroot/upload.html
++++ b/src/NonPaper/wwwroot/upload.html
+@@ -2,28 +2,34 @@
+ <html lang="ja">
+ <head>
+   <meta charset="utf-8">
+-  <meta name="viewport" content="width=device-width">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>PDF登録 - NonPaper</title>
+   <link rel="stylesheet" href="css/site.css">
++  <link rel="stylesheet" href="css/organizer.css">
+ </head>
+ <body>
+-  <header class="organizer">
+-    <h1>PDF資料登録（主催者用）</h1>
++  <header>
++    <strong>NonPaper</strong>
++    <span>主催者用</span>
+   </header>
+   <main>
+-    <div id="message" class="hidden" role="alert"></div>
+-    <section class="card">
+-      <a id="back" class="button secondary">イベント管理へ戻る</a>
+-      <h2>PDFを登録</h2>
++    <div class="page-title">
++      <h1>PDF資料登録</h1>
++      <a id="back" class="button">イベント管理へ戻る</a>
++    </div>
++    <div id="message" class="hidden" role="alert" tabindex="-1"></div>
++    <section class="card step" aria-labelledby="uploadHeading" aria-current="step">
++      <h2 id="uploadHeading"><span class="number">1</span>PDFを登録</h2>
+       <div id="drop" class="drop">
+-        <p>PDFをここへドラッグ＆ドロップ、または選択してください</p>
+-        <input id="files" type="file" accept="application/pdf,.pdf" multiple>
+-        <button id="send">アップロード</button>
++        <label for="files">PDFを選択</label>
++        <p id="hint">ここにドラッグ＆ドロップすると、そのままアップロードします。</p>
++        <input id="files" type="file" accept="application/pdf,.pdf" multiple aria-describedby="hint progress">
++        <button id="send" class="primary">アップロード</button>
+         <p id="progress" aria-live="polite"></p>
+       </div>
+     </section>
+-    <section class="card">
+-      <h2>登録済み資料</h2>
++    <section class="card step" aria-labelledby="documentsHeading">
++      <h2 id="documentsHeading"><span class="number">2</span>登録済み資料</h2>
+       <div id="documents"></div>
+     </section>
+   </main>

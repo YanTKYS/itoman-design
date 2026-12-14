@@ -1,0 +1,318 @@
+diff --git a/default.aspx b/default.aspx
+index c75bb29..bf2de8e 100644
+--- a/default.aspx
++++ b/default.aspx
+@@ -381,25 +381,111 @@
+
+         .admin-area { margin-top: 50px; padding-top: 20px; border-top: 1px dashed #ddd; text-align: right; }
+
+-        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+-        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+-        th { background: #f8f9fa; font-weight: bold; }
+-        .symbol-ok { color: #d9534f; font-weight: bold; font-size: 1.2em; }
+-        .symbol-tri { color: #f0ad4e; font-weight: bold; font-size: 1.2em; }
+-        .symbol-ng { color: #0275d8; font-weight: bold; font-size: 1.2em; }
+-
+         .hidden { display: none; }
+-        .input-area { background: #eef2f7; padding: 20px; border-radius: 6px; margin-top: 30px; }
++        .schedule-page .container { max-width: 1100px; overflow-wrap: anywhere; }
++
++        /* 出欠一覧と入力欄 */
++        #schedule-view {
++            --night: #171931;
++            --panel: #252844;
++            --band: #363a59;
++            --line: #878db4;
++            --light: #ffdf79;
++            --text: #faf9ff;
++        }
++        .attendance, .input-area {
++            background: var(--night); color: var(--text); border-radius: 10px;
++            padding: 20px; font-variant-numeric: tabular-nums;
++        }
++        .attendance h3, .input-area h3 { margin: 0; font-size: 18px; }
++        .attendance-heading { display: flex; gap: 8px 20px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
++        .attendance-heading span { font-size: 14px; }
++        .legend { color: #d1d4ee; margin-left: auto; display: flex; gap: 6px 14px; flex-wrap: wrap; }
++        #table-container { overflow-x: auto; }
++        table { width: 100%; font-size: 14px; border-spacing: 0; text-align: center; }
++        .attendance th, .attendance td { padding: 9px; border-bottom: 1px solid var(--line); background: var(--panel); }
++        .attendance thead th, .attendance tfoot th, .attendance tfoot td { background: var(--band); }
++        .attendance th:first-child {
++            position: sticky; left: 0; text-align: left; min-width: 13em; max-width: 14em;
++            border-right: 1px solid var(--line);
++        }
++        .attendance .date { min-width: 4.8em; max-width: 11em; }
++        .attendance .comment { min-width: 12em; max-width: 18em; text-align: left; }
++        .attendance .symbol { font-size: 19px; font-weight: bold; }
++        .attendance .missing { color: #d1d4ee; }
++        .attendance tfoot { font-weight: bold; color: var(--light); }
++        .attendance .empty { text-align: left; margin: 12px 0 0; }
++
++        .input-area { margin-top: 20px; background: var(--panel); }
++        .input-area > label { margin-top: 14px; }
++        .input-area input[type="text"] { background: var(--night); color: var(--text); border-color: var(--line); }
++        .input-area input::placeholder { color: #bec3e4; }
++        .input-area button { background: var(--light); color: var(--night); font-weight: bold; margin-top: 18px; }
++        .choices { table-layout: fixed; margin: 14px -4px 0; width: calc(100% + 8px); font-size: 16px; }
++        .choices th, .choices td { padding: 4px; }
++        .choices th:first-child { width: 30%; text-align: left; }
++        .choices tbody th { border-bottom: 1px solid var(--line); }
++        .choices label { position: relative; cursor: pointer; margin: 0; font-size: inherit; }
++        .choices input { position: absolute; inset: 0; margin: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
++        .choice {
++            display: flex; justify-content: center; align-items: center; gap: 5px; min-height: 44px;
++            border: 1px solid var(--line); border-radius: 8px; color: #d1d4ee;
++        }
++        .choice small { display: none; }
++        .choices label:hover .choice { border-color: var(--light); }
++        .choices input:checked + .choice { background: var(--light); color: var(--night); border-color: var(--light); }
++        .choices input:checked + .choice::before {
++            content: ""; width: 6px; height: 12px; border: solid currentColor;
++            border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); margin-right: 4px;
++        }
++        #table-container:focus-visible, .input-area :focus-visible, .choices input:focus-visible + .choice {
++            outline: 3px solid #a6a0f9; outline-offset: 1px;
++        }
++        .answer-summary { margin-top: 14px; padding: 12px; border-radius: 8px; background: var(--band); font-size: 14px; }
++        .answer-summary ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17em, 100%), 1fr)); gap: 6px 12px; }
++        .answer-summary b { color: var(--light); white-space: nowrap; }
++        @media (forced-colors: active) {
++            .choices input:checked + .choice { border-color: Highlight; }
++            #table-container:focus-visible, .input-area :focus-visible, .choices input:focus-visible + .choice { outline-color: Highlight; }
++        }
++        @media (max-width: 900px) {
++            body.schedule-page { padding: 0; }
++            .schedule-page .container { padding: 14px; }
++            .attendance, .input-area { padding: 14px; }
++            .legend { margin-left: 0; }
++            .attendance th:first-child { min-width: 8em; max-width: 9em; }
++        }
++        @media (max-width: 640px) {
++            .schedule-page .container { padding: 10px; }
++            .attendance, .input-area { padding: 12px; }
++            .attendance th:first-child { min-width: 6em; max-width: 7em; }
++            .legend { gap: 4px 10px; }
++            .legend span { font-size: 13px; }
++            .choices, .choices tbody { display: block; }
++            .choices thead { display: none; }
++            .choices tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 8px; }
++            .choices th:first-child { grid-column: 1 / -1; width: auto; border-bottom: 0; }
++            .choice { flex-wrap: wrap; gap: 4px; }
++            .choice small { display: block; font-size: 13px; }
++        }
++        @media (max-width: 379px) {
++            .choice { gap: 0 4px; padding: 3px; }
++            .choice small { width: 100%; }
++        }
++        @media (max-width: 359px) {
++            /* 横スクロールの末尾で固定列がコメントに重ならない幅に収める。 */
++            .attendance th:first-child { max-width: 6em; }
++            .attendance .comment { min-width: 9em; max-width: 9em; }
++            .attendance .date { max-width: 9em; }
++        }
++
+         .share-url-box { background: #f0f0f0; padding: 10px; border-radius: 4px; word-break: break-all; font-family: monospace; color: #007bff; }
+         .copy-btn { margin-top: 6px; padding: 4px 12px; font-size: 12px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+         .copy-btn:hover { background: #0056b3; }
+         .copy-btn.copied { background: #28a745; }
+         .locked-banner { background: #495057; color: white; padding: 12px 18px; border-radius: 4px; margin: 0 0 20px; font-weight: bold; text-align: center; font-size: 15px; }
+
+-        th:first-child, td:first-child { position: sticky; left: 0; z-index: 1; }
+-        th:first-child { background: #f8f9fa; }
+-        td:first-child { background: #fff; }
+-        .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: #323232; color: #fff; padding: 10px 24px; border-radius: 20px; font-size: 14px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 9999; white-space: nowrap; }
++        .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: #323232; color: #fff; padding: 10px 24px; border-radius: 20px; font-size: 14px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 9999; width: max-content; max-width: calc(100% - 68px); overflow-wrap: anywhere; }
+         .toast.show { opacity: 1; }
+         .inline-confirm { background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 12px 14px; margin-top: 10px; text-align: left; }
+         .inline-confirm p { margin: 0 0 10px; font-size: 13px; color: #856404; }
+@@ -448,18 +534,30 @@
+             <button class="copy-btn" onclick="copyShareUrl()">URLをコピー</button>
+         </div>
+
+-        <div id="table-container" style="overflow-x: auto;"></div>
++        <section class="attendance" aria-labelledby="attendance-title">
++            <div class="attendance-heading">
++                <h3 id="attendance-title">出欠一覧 <span id="answer-count"></span></h3>
++                <div class="legend"><span>○ 参加可</span><span>△ 未定</span><span>× 参加不可</span><span>- 未回答</span></div>
++            </div>
++            <div id="table-container" role="region" aria-label="参加者別の出欠" tabindex="0"></div>
++            <p class="empty hidden">まだ回答がありません。</p>
++        </section>
+
+         <!-- 入力エリア -->
+         <div id="input-container" class="input-area">
+-            <h3 style="margin-top:0;">出欠を入力する</h3>
+-            <label>氏名</label>
++            <h3>出欠を入力する</h3>
++            <label for="my-name">氏名</label>
+             <!-- AD取得した氏名を初期値に設定するための場所 -->
+             <input type="text" id="my-name" placeholder="所属 氏名">
+
+             <div id="date-inputs"></div>
+
+-            <label>コメント（任意）</label>
++            <div class="answer-summary">
++                <strong>入力中の回答</strong>
++                <ul id="answer-summary"></ul>
++            </div>
++
++            <label for="my-comment">コメント（任意）</label>
+             <input type="text" id="my-comment" placeholder="例：午後以降なら参加可能です">
+
+             <button id="btn-submit" class="btn-primary" onclick="submitAnswer()">登録する</button>
+@@ -546,6 +644,7 @@
+
+                 eventData = data;
+                 $("#create-view").addClass("hidden");
++                $("body").addClass("schedule-page");
+                 $("#schedule-view").removeClass("hidden");
+
+                 $("#evt-title").text(data.title);
+@@ -584,41 +683,52 @@
+             });
+     }
+
++    // 参加者の登録済み回答と、候補日ごとの入力・控えで同じ表記を使う。
++    var answerOptions = [
++        { value: 2, symbol: "○", text: "参加可" },
++        { value: 1, symbol: "△", text: "未定" },
++        { value: 0, symbol: "×", text: "参加不可" }
++    ];
++
++    function answerInfo(value){
++        return answerOptions.find(function(option){ return option.value === value; })
++            || { symbol: "-", text: "未回答" };
++    }
++
+     function renderTable(data){
+         var dates = data.dates || [];
+         var participants = data.participants || [];
++        $("#answer-count").text("回答 " + participants.length + "件");
+
+-        var parts = [];
+-        parts.push('<table><thead><tr><th style="min-width:120px;">参加者</th>');
+-        dates.forEach(function(d){ parts.push('<th>' + escapeHtml(d) + '</th>'); });
+-        parts.push('<th style="min-width:150px;">コメント</th></tr></thead><tbody>');
++        var parts = ['<table aria-label="参加者と候補日の出欠"><thead><tr><th scope="col">参加者</th>'];
++        dates.forEach(function(d){ parts.push('<th scope="col" class="date">' + escapeHtml(d) + '</th>'); });
++        parts.push('<th scope="col" class="comment">コメント</th></tr></thead><tbody>');
+
+-        if(participants.length === 0) {
+-            // 回答0件でも候補日を確認できるよう、表の枠は必ず表示する
+-            parts.push('<tr><td colspan="' + (dates.length + 2) + '" style="color:#888; padding:20px;">まだ回答がありません。</td></tr>');
+-        } else {
+-            participants.forEach(function(p){
+-                var answers = p.answers || [];
+-                parts.push('<tr><td>' + escapeHtml(p.name) + '</td>');
+-                for(var i=0; i<dates.length; i++){
+-                    var a = answers[i];
+-                    var sym = a===2 ? "○" : (a===1 ? "△" : (a===0 ? "×" : "-"));
+-                    var cls = a===2 ? "symbol-ok" : (a===1 ? "symbol-tri" : (a===0 ? "symbol-ng" : ""));
+-                    parts.push('<td class="'+cls+'">' + sym + '</td>');
+-                }
+-                parts.push('<td style="text-align:left;">' + escapeHtml(p.comment) + '</td></tr>');
++        participants.forEach(function(p){
++            var answers = p.answers || [];
++            parts.push('<tr><th scope="row">' + escapeHtml(p.name) + '</th>');
++            dates.forEach(function(d, i){
++                var option = answerInfo(answers[i]);
++                var label = escapeHtml(p.name + "、" + d + "、" + option.text);
++                var cls = option.value === undefined ? "missing" : "symbol";
++                parts.push('<td class="' + cls + '" aria-label="' + label + '">' + option.symbol + '</td>');
+             });
++            parts.push('<td class="comment">' + escapeHtml(p.comment) + '</td></tr>');
++        });
++        parts.push('</tbody>');
+
+-            parts.push('<tr style="background:#ffffe0; font-weight:bold;"><td style="background:#ffffe0;">○の数</td>');
+-            for(var j=0; j<dates.length; j++){
++        if(participants.length) {
++            parts.push('<tfoot><tr><th scope="row">○の数</th>');
++            dates.forEach(function(d, j){
+                 var count = 0;
+                 participants.forEach(function(p){ if(p.answers && p.answers[j]===2) count++; });
+-                parts.push('<td>' + count + '</td>');
+-            }
+-            parts.push('<td>-</td></tr>');
++                parts.push('<td aria-label="' + escapeHtml(d) + '、○の数 ' + count + '件">' + count + '</td>');
++            });
++            parts.push('<td aria-label="コメントの集計は対象外">&mdash; 対象外</td></tr></tfoot>');
+         }
+-        parts.push('</tbody></table>');
++        parts.push('</table>');
+         $("#table-container").html(parts.join(''));
++        $(".attendance .empty").toggleClass("hidden", participants.length > 0);
+     }
+
+     function renderInputs(data){
+@@ -632,23 +742,40 @@
+             if(p.name && $.trim(p.name) === myName) { myAnswers = p.answers; myComment = p.comment || ""; }
+         });
+
+-        var parts = [];
++        var parts = ['<table class="choices" aria-label="候補日ごとの出欠を選択"><thead><tr><th scope="col">候補日</th>'];
++        answerOptions.forEach(function(option){
++            parts.push('<th scope="col">' + option.text + '</th>');
++        });
++        parts.push('</tr></thead><tbody>');
++        var summary = [];
+         dates.forEach(function(d, idx){
++            // 新規・回答のない候補日の入力初期値は従来どおり参加可。
+             var val = (myAnswers && myAnswers[idx] !== undefined) ? myAnswers[idx] : 2;
+-            parts.push('<div style="margin-top:10px; border-bottom:1px dotted #ccc; padding-bottom:5px;">');
+-            parts.push('<span style="font-weight:bold;">' + escapeHtml(d) + '</span><br>');
+-            parts.push('<label style="display:inline-block; margin-right:15px; cursor:pointer;"><input type="radio" name="ans_'+idx+'" value="2"' + (val===2?' checked':'') + '> <span class="symbol-ok">○</span></label> ');
+-            parts.push('<label style="display:inline-block; margin-right:15px; cursor:pointer;"><input type="radio" name="ans_'+idx+'" value="1"' + (val===1?' checked':'') + '> <span class="symbol-tri">△</span></label> ');
+-            parts.push('<label style="display:inline-block; margin-right:15px; cursor:pointer;"><input type="radio" name="ans_'+idx+'" value="0"' + (val===0?' checked':'') + '> <span class="symbol-ng">×</span></label>');
+-            parts.push('</div>');
++            var date = escapeHtml(d);
++            parts.push('<tr><th scope="row">' + date + '</th>');
++            answerOptions.forEach(function(option){
++                var label = date + "、" + option.symbol + " " + option.text;
++                parts.push('<td><label><input type="radio" name="ans_' + idx + '" value="' + option.value + '"' +
++                    ' aria-label="' + label + '"' + (val === option.value ? ' checked' : '') + '>' +
++                    '<span class="choice"><span>' + option.symbol + '</span><small>' + option.text + '</small></span></label></td>');
++            });
++            parts.push('</tr>');
++            var selected = answerInfo(val);
++            summary.push('<li>' + date + ' ／ <b aria-live="polite">' + selected.symbol + ' ' + selected.text + '</b></li>');
+         });
++        parts.push('</tbody></table>');
+         $("#date-inputs").html(parts.join(''));
++        $("#answer-summary").html(summary.join(''));
++        $("#date-inputs input").on("change", function(){
++            var selected = answerInfo(Number(this.value));
++            $("#answer-summary b").eq($(this).closest("tr").index()).text(selected.symbol + " " + selected.text);
++        });
+         if (myComment !== null) $("#my-comment").val(myComment);
+     }
+
+     function submitAnswer(){
+         var name = $.trim($("#my-name").val());
+-        if(!name){ showToast("名前を入力してください"); return; }
++        if(!name){ $("#my-name").focus(); showToast("氏名を入力してください"); return; }
+
+         var dates = (eventData && eventData.dates) || [];
+         if(dates.length === 0){ showToast("候補日程がありません"); return; }
+@@ -656,7 +783,11 @@
+         var answers = [];
+         for(var i=0; i<dates.length; i++){
+             var val = $('input[name="ans_'+i+'"]:checked').val();
+-            if(val === undefined){ showToast("すべての候補日に回答してください"); return; }
++            if(val === undefined){
++                $('input[name="ans_'+i+'"]').first().focus();
++                showToast(dates[i] + "の出欠を選択してください");
++                return;
++            }
+             answers.push(val);
+         }
+
+@@ -769,6 +900,6 @@
+     }
+ </script>
+
+-<div id="toast" class="toast"></div>
++<div id="toast" class="toast" role="status"></div>
+ </body>
+ </html>

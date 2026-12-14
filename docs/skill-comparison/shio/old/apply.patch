@@ -1,0 +1,321 @@
+diff --git a/site/app.js b/site/app.js
+index b2ed739..c556d27 100644
+--- a/site/app.js
++++ b/site/app.js
+@@ -86,6 +86,17 @@
+     return grid;
+   }
+
++  // Keep the logged JST date and record order in the DOM, independent of the theme.
++  function daySection(date, records, daily) {
++    var heading = el("h2", { class: "day-title" }, [
++      el("time", { datetime: date, text: daily ? L.formatFullDay(date) : L.formatDay(date) }),
++      el("span", { class: "day-count", text: records.length + "件" })
++    ]);
++    var content = records.length ? cardGrid(records) : stateBox("この日の記録はありません",
++      "最後の収集時点（" + data.collected.today + "）までに収集された記録がありません。");
++    return el("section", { class: daily ? "daily-day" : "day" }, [heading, content]);
++  }
++
+   /* ---------- tab 1: recent ---------- */
+   function renderRecent() {
+     panel.textContent = "";
+@@ -108,17 +119,22 @@
+       ["pr", "release", "commit"].map(function (t) { return { value: t, label: L.typeLabel(t) }; }));
+     var orderOpts = [{ value: "desc", label: "新しい順" }, { value: "asc", label: "古い順" }];
+
+-    var summary = el("p", { class: "summary", role: "status" });
+-    var results = el("div", { class: "results" });
++    var month = el("time");
++    var count = el("span");
++    var summary = el("p", { class: "summary", role: "status" }, [
++      month, count, el("span", { class: "date-guide", text: "記録日（JST）別・同日はログの記載順" })
++    ]);
++    var results = el("div", { class: "results timeline" });
+
+     function update() {
+       var inMonth = L.filterRecords(data.records, { month: state.month });
+       var shown = L.sortByDate(
+         L.filterRecords(data.records, { month: state.month, repo: state.repo, type: state.type }),
+         state.order);
+-      var text = L.formatMonth(state.month) + "：" + shown.length + "件";
+-      if (shown.length !== inMonth.length) text += "（この月の全体 " + inMonth.length + "件）";
+-      summary.textContent = text;
++      month.dateTime = state.month;
++      month.textContent = L.formatMonth(state.month);
++      count.textContent = shown.length + "件";
++      if (shown.length !== inMonth.length) count.textContent += "（月全体 " + inMonth.length + "件）";
+       results.textContent = "";
+       if (!shown.length) {
+         var reset = el("button", { type: "button", "class": "link-button", text: "絞り込みを解除" });
+@@ -129,13 +145,7 @@
+         return;
+       }
+       L.groupByDate(shown).forEach(function (g) {
+-        results.appendChild(el("section", { class: "day" }, [
+-          el("h2", { class: "day-title" }, [
+-            el("span", { text: L.formatDay(g.date) }),
+-            el("span", { class: "day-count", text: g.records.length + "件" })
+-          ]),
+-          cardGrid(g.records)
+-        ]));
++        results.appendChild(daySection(g.date, g.records));
+       });
+     }
+
+@@ -158,7 +168,7 @@
+     panel.textContent = "";
+     var dates = { today: data.collected.today, yesterday: data.collected.yesterday };
+     var segment = el("div", { class: "segment", role: "group", "aria-label": "今日・昨日" });
+-    var results = el("div", { class: "results" });
++    var results = el("div", { class: "results timeline" });
+
+     function update() {
+       var date = dates[state.day];
+@@ -167,16 +177,7 @@
+       });
+       var records = L.recordsOnDate(data.records, date);
+       results.textContent = "";
+-      results.appendChild(el("h2", { class: "day-title" }, [
+-        el("span", { text: L.formatFullDay(date) }),
+-        el("span", { class: "day-count", text: records.length + "件" })
+-      ]));
+-      if (!records.length) {
+-        results.appendChild(stateBox("この日の記録はありません",
+-          "最後の収集時点（" + data.collected.today + "）までに収集された記録がありません。"));
+-        return;
+-      }
+-      results.appendChild(cardGrid(records));
++      results.appendChild(daySection(date, records, true));
+     }
+
+     [["today", "今日"], ["yesterday", "昨日"]].forEach(function (d) {
+@@ -189,7 +190,7 @@
+     });
+     panel.appendChild(segment);
+     panel.appendChild(el("p", { class: "notice",
+-      text: "最後の収集時点（" + data.collected.today + " JST）までの記録です。GitHub 上のリアルタイムの活動ではありません。" }));
++      text: "「今日」は最終収集日（" + data.collected.today + " JST）です。記録日（JST）ごとに収集済みのログを記載順で表示します。" }));
+     panel.appendChild(results);
+     update();
+   }
+diff --git a/site/style.css b/site/style.css
+index 9230b16..1de592e 100644
+--- a/site/style.css
++++ b/site/style.css
+@@ -1,26 +1,22 @@
+-/* devlog viewer styles.
+- *
+- * Tokens follow the Digital Agency design system (DADS): neutral solid-gray
+- * scale, blue-900 key/link color, 4/8px radii, 4px-based spacing, 16px body
+- * text at a 1.7 line height, two font weights (400 / 700) and a black focus
+- * ring with a yellow-300 gap. Values come from @digital-go-jp/design-tokens.
+- * DADS defines no dark theme, so the dark values reuse the same neutral
+- * scale and the lighter blue steps. No webfonts are loaded; Noto Sans JP is
+- * used when installed, otherwise the platform Japanese UI font. */
++/* devlog viewer styles. The standard theme uses 潮の輪郭 (itoman-shio-ui)
++ * for the log timeline, following the OS light/dark preference. The existing
++ * type, spacing and control sizes are shared with the shoreline theme. */
+ :root {
+   color-scheme: light dark;
+
+-  --bg: #fff;
+-  --text: #1a1a1a;            /* solid-gray-900 */
+-  --text-sub: #4d4d4d;        /* solid-gray-700 */
+-  --border: #b3b3b3;          /* solid-gray-300: dividers and card outlines */
+-  --border-control: #767676;  /* solid-gray-536: form controls (>= 4.5:1) */
+-  --hover-bg: #f2f2f2;        /* solid-gray-50 */
+-  --link: #0017c1;            /* blue-900 */
+-  --link-hover: #00118f;      /* blue-1000 */
++  --bg: #f3f2fa;
++  --surface: #fff;
++  --text: #2b294a;
++  --text-sub: #5e5a76;
++  --border: #d2cfe2;
++  --border-control: #746f91;
++  --hover-bg: #e9e6f5;
++  --link: #484572;
++  --link-hover: #302565;
+   --on-key: #fff;
+-  --focus-ring: #000;
+-  --focus-gap: #ffd43d;       /* yellow-300 */
++  --accent: #edb87d;
++  --focus-ring: #312662;
++  --focus-gap: #fff;
+   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%231a1a1a' stroke-width='2'/%3E%3C/svg%3E");
+
+   --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+@@ -33,16 +29,18 @@
+ }
+ @media (prefers-color-scheme: dark) {
+   :root {
+-    --bg: #1a1a1a;
+-    --text: #f2f2f2;
+-    --text-sub: #b3b3b3;
+-    --border: #4d4d4d;
+-    --border-control: #949494;
+-    --hover-bg: #333;
+-    --link: #9db7f9;          /* blue-300 */
+-    --link-hover: #c5d7fb;    /* blue-200 */
+-    --on-key: #1a1a1a;
+-    --focus-ring: #fff;
++    --bg: #191827;
++    --surface: #25243a;
++    --text: #f3f2fa;
++    --text-sub: #c4c0d9;
++    --border: #514d6a;
++    --border-control: #a09bbe;
++    --hover-bg: #36334f;
++    --link: #c6bff8;
++    --link-hover: #e5e1ff;
++    --on-key: #191827;
++    --focus-ring: #f3f2fa;
++    --focus-gap: #191827;
+     --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23f2f2f2' stroke-width='2'/%3E%3C/svg%3E");
+   }
+ }
+@@ -55,13 +53,13 @@ body {
+ }
+ .wrap { max-width: 1100px; margin: 0 auto; padding: 0 var(--space-3); }
+
+-/* Focus: 4px ring with a 2px yellow gap, on every interactive element. */
++/* Focus: 4px ring with a 2px gap, on every interactive element. */
+ :focus-visible {
+   outline: 4px solid var(--focus-ring); outline-offset: 2px;
+   box-shadow: 0 0 0 2px var(--focus-gap);
+ }
+
+-/* Theme picker: standard (DADS) or shoreline; app.js keeps the choice in
++/* Theme picker: standard or shoreline; app.js keeps the choice in
+  * localStorage and never in the URL. */
+ .theme-pick { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); padding-top: var(--space-2); }
+ .theme-pick label { font-size: .875rem; line-height: 1.5; color: var(--text-sub); }
+@@ -131,7 +129,9 @@ main.wrap { padding-top: var(--space-4); padding-bottom: var(--space-5); min-hei
+   padding-bottom: var(--space-2); border-bottom: 1px solid var(--border);
+   font-size: 1.25rem; line-height: 1.5; font-weight: 700;
+ }
+-.results > .day-title { margin-top: var(--space-4); }
++.daily-day { margin-top: var(--space-4); }
++.summary time { margin-right: var(--space-2); }
++.date-guide { margin-left: var(--space-3); font-size: .875rem; }
+ .day-count { font-size: .875rem; font-weight: 400; color: var(--text-sub); }
+
+ /* Cards: 1 to 3 columns depending on width */
+@@ -252,3 +252,117 @@ a.card:focus-visible { border-radius: var(--radius-sm); }
+   .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-x: visible; }
+   .tabs button { padding: var(--space-2) var(--space-1); text-align: center; }
+ }
++
++/* Standard theme. Keep the original shoreline layout when the picker changes. */
++:root:not([data-theme]) .site-header { background: var(--surface); }
++:root:not([data-theme]) .site-header .wrap {
++  display: grid; grid-template-columns: 1fr auto; align-items: center;
++  padding-top: var(--space-3); row-gap: var(--space-2);
++}
++:root:not([data-theme]) h1 { grid-area: 1 / 1; padding: 0; color: var(--link); }
++:root:not([data-theme]) .theme-pick { padding: 0; }
++:root:not([data-theme]) .tabs { grid-column: 1 / -1; }
++:root:not([data-theme]) .tabs button[aria-selected="true"] {
++  color: var(--link); background: var(--bg);
++}
++:root:not([data-theme]) .segment button[aria-pressed="true"]::before { content: "✓ "; }
++:root:not([data-theme]) .theme-pick select,
++:root:not([data-theme]) .controls select,
++:root:not([data-theme]) .controls input { background-color: var(--surface); }
++:root:not([data-theme]) .controls {
++  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto;
++}
++:root:not([data-theme]) .controls input { grid-column: 1 / -1; }
++:root:not([data-theme]) .summary {
++  display: flex; flex-wrap: wrap; align-items: baseline;
++  margin-block: var(--space-4); color: var(--text);
++}
++:root:not([data-theme]) .summary time {
++  font: 700 1.25rem/1.5 var(--font-mono); color: var(--link);
++}
++:root:not([data-theme]) .date-guide { margin-left: auto; color: var(--text-sub); }
++:root:not([data-theme]) .card-date,
++:root:not([data-theme]) select[aria-label="月"] {
++  font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums;
++}
++:root:not([data-theme]) .card-head { flex-wrap: wrap; }
++:root:not([data-theme]) .ident { white-space: normal; overflow-wrap: anywhere; }
++
++/* Each date owns its marker, line and one list of records. The line includes
++ * the space between dates so sorting and filtering need no special cases. */
++:root:not([data-theme]) .timeline {
++  --axis: 12rem;
++  --point: 1.625rem;
++  --stroke: 3px;
++  --gutter: var(--space-4);
++}
++:root:not([data-theme]) .timeline > section {
++  position: relative; display: grid; margin: 0;
++  grid-template-columns: calc(var(--axis) - var(--gutter)) minmax(0, 1fr);
++  column-gap: calc(2 * var(--gutter));
++}
++:root:not([data-theme]) .timeline > section:not(:last-child) { padding-bottom: var(--space-5); }
++:root:not([data-theme]) .timeline > section::before,
++:root:not([data-theme]) .timeline > section::after {
++  content: ""; position: absolute; left: var(--axis); transform: translateX(-50%);
++}
++:root:not([data-theme]) .timeline > section::before {
++  top: 0; bottom: 0; border-left: var(--stroke) solid var(--link);
++}
++:root:not([data-theme]) .timeline > section:first-child::before { top: var(--point); }
++:root:not([data-theme]) .timeline > section::after {
++  top: var(--point); transform: translate(-50%, -50%); width: 10px; height: 10px;
++  border: 3px solid var(--link); border-radius: 50%; background: var(--accent);
++}
++:root:not([data-theme]) .day-title {
++  flex-direction: column; align-items: flex-end; gap: var(--space-1);
++  padding: .6875rem 0 0; margin: 0; border: 0; color: var(--link);
++}
++:root:not([data-theme]) .day-title time {
++  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
++}
++:root:not([data-theme]) .daily-day .day-title time { font-size: 1rem; }
++:root:not([data-theme]) .timeline .grid {
++  display: block; background: var(--surface); border-radius: var(--radius-md);
++}
++:root:not([data-theme]) .timeline .card {
++  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
++  gap: var(--space-1) var(--space-3); padding: 14px var(--space-3);
++  background: transparent; border: none; border-radius: 0;
++}
++:root:not([data-theme]) .timeline .card + .card { border-top: 1px solid var(--border); }
++:root:not([data-theme]) .timeline .card-head { justify-content: flex-start; gap: 0 12px; }
++:root:not([data-theme]) .timeline .card-foot {
++  grid-area: 1 / 2 / 3; margin: 0; padding: 0; gap: var(--space-3);
++}
++:root:not([data-theme]) .timeline .badge {
++  font-weight: 700; background: var(--bg); border: none; padding-block: 2px; color: var(--link);
++}
++:root:not([data-theme]) .timeline a.card:hover { background: var(--hover-bg); }
++:root:not([data-theme]) .timeline a.card:focus-visible { z-index: 1; }
++
++@media (max-width: 48rem) {
++  :root:not([data-theme]) .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
++  :root:not([data-theme]) .controls select { padding-left: var(--space-2); }
++  :root:not([data-theme]) .summary { margin-block: var(--space-3); }
++  .date-guide { display: block; width: 100%; margin: 0; }
++  :root:not([data-theme]) .timeline { --axis: 6px; --point: .9375rem; --stroke: 2px; }
++  :root:not([data-theme]) .timeline > section { display: block; padding-left: var(--space-4); }
++  :root:not([data-theme]) .timeline > section::after { width: 8px; height: 8px; border-width: 2px; }
++  :root:not([data-theme]) .day-title {
++    flex-flow: row wrap; align-items: baseline; gap: var(--space-2); padding: 0 0 var(--space-2);
++  }
++  :root:not([data-theme]) .timeline .card { display: flex; align-items: stretch; padding: 12px; }
++  :root:not([data-theme]) .timeline .card-foot { gap: var(--space-2); }
++}
++@media (max-width: 36rem) {
++  :root:not([data-theme]) .site-header .wrap { padding-top: var(--space-2); }
++  :root:not([data-theme]) .subtitle { display: block; margin: 0; font-size: .8125rem; }
++  :root:not([data-theme]) .theme-pick { flex-wrap: wrap; max-width: 52vw; gap: 0 var(--space-1); }
++  :root:not([data-theme]) .theme-pick select { max-width: 100%; }
++  :root:not([data-theme]) main.wrap { padding-top: var(--space-3); }
++  :root:not([data-theme]) .controls select { padding-right: 30px; background-position: right 6px center; }
++  :root:not([data-theme]) .controls { grid-template-columns: minmax(0, 1fr) minmax(7rem, .7fr); }
++  :root:not([data-theme]) .controls select[aria-label="月"],
++  :root:not([data-theme]) .controls select[aria-label="リポジトリ"] { grid-column: 1 / -1; }
++}
