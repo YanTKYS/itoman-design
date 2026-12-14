@@ -466,7 +466,6 @@ const kimiOpus = (() => {
       <div><dt>守る原則と変えられる表現</dt><dd>${theme.adaptation}</dd></div>
       </dl></section>
       <section><h2>4つの画面への展開</h2>
-      ${addedSkillNote()}
       <dl class="uses">${["市民向けポータル", "電子申請フォーム", "庁内業務システム", "行政ダッシュボード"].map((name, i) => { const key = Object.keys(practical.views)[i]; return `<div><dt><a data-view href="${destination(theme.id, key)}">${name} →</a></dt><dd>${theme.observations[key]}</dd></div>`; }).join("")}</dl>
       <p class="ko-sample-note"><b>部品の例：</b>${sampleNotes[theme.id]}「状態表示とテーブル」は表示のみです。</p></section>`;
   }
