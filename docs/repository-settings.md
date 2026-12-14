@@ -20,9 +20,9 @@ About と Social preview は管理者が GitHub の設定画面で更新しま�
 
 ## 正式リリース
 
-1. 全 Skill の `metadata.version` を同じ `X.Y.Z` にそろえ、README の「配布版の版番号は `vX.Y.Z`」と取得例、CHANGELOG の `## [X.Y.Z] - YYYY-MM-DD` と本文を更新します。レビュー後に main へマージし、Validate skills の成功を確認します。
+1. 全 Skill の `metadata.version` を同じ `X.Y.Z` にそろえ、README の「配布版の版番号は `vX.Y.Z`」と固定版の参照例、[使い方](./guide.md#skill-の導入と更新)の取得・ZIP 作成例、CHANGELOG の `## [X.Y.Z] - YYYY-MM-DD` と本文を更新します。レビュー後に main へマージし、Validate skills の成功を確認します。
 2. GitHub の **Actions → Release skills → Run workflow** で **main** を選んで実行します。実行時のコミットに対して検証と ZIP 作成を行い、同名タグ・Release（ドラフトを含む）がなければタグを作成し、ドラフトに ZIP を添付して公開します。push だけでは公開されません。
-3. [Tags](https://github.com/YanTKYS/itoman-design/tags) の対象コミットが実行時の SHA と一致すること、[Releases](https://github.com/YanTKYS/itoman-design/releases) のタイトル・本文を確認します。添付の `itoman-design-skills-vX.Y.Z.zip` をダウンロードし、[ZIP の一覧確認](../README.md#skill-専用-zip-の作成)で各案の `SKILL.md` と `LICENSE` だけが入っていることを確認します。
+3. [Tags](https://github.com/YanTKYS/itoman-design/tags) の対象コミットが実行時の SHA と一致すること、[Releases](https://github.com/YanTKYS/itoman-design/releases) のタイトル・本文を確認します。添付の `itoman-design-skills-vX.Y.Z.zip` をダウンロードし、[ZIP の一覧確認](./guide.md#skill-専用-zip-の作成)で各案の `SKILL.md` と `LICENSE` だけが入っていることを確認します。
 
 4. Release の公開とタグの存在を確認してから、別の PR で `systems/catalog.js` 冒頭の `skillRelease` を新しいタグに更新します。比較サイトの「設計と部品」などから各案の `SKILL.md` へのリンクと、ギャラリーの版表記がこの値を使います。公開前のタグを指定するとリンク切れになるため、手順 1 のリリース準備の PR では変更しません。
 

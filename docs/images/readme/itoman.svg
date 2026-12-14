@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="376" viewBox="0 0 1200 376">
+  <title>糸満の風土を、画面のかたちに。</title>
+  <desc>黄土色の太陽の下、青緑の波を渡る帆掛け舟。波の連なりは糸満意匠室の三本線から。</desc>
+  <defs>
+    <path id="swell" d="M-40 310 C116 228 265 400 481 318 S759 236 938 308 S1173 289 1240 258"/>
+    <path id="gull" d="M0 0 Q18 -1 27 10 Q35 -6 58 -10 Q36 1 28 18 Q17 5 0 0"/>
+    <path id="glint" d="M0 0 q44 -4 100 0 q-35 4 -100 0"/>
+  </defs>
+
+  <path fill="#f8f5e9" d="M0 0h1200v376H0z"/>
+  <circle cx="994" cy="166" r="107" fill="#efa844"/>
+  <path fill="#f8f5e9" d="M923 114l201 -3 76 4 -217 2zM857 130l167 -2 -49 5zM1046 139l154 -3v5z"/>
+  <g fill="#204f46">
+    <use xlink:href="#gull" transform="translate(654 87) rotate(-8) scale(.86)"/>
+    <use xlink:href="#gull" transform="translate(695 44) rotate(16) scale(.52)"/>
+    <use xlink:href="#gull" transform="translate(621 124) rotate(-3) scale(.4)"/>
+  </g>
+
+  <g fill="#163f3b">
+    <text x="76" y="77" font-family="Georgia, serif" font-size="19" letter-spacing="4">ITOMAN DESIGN STUDIES</text>
+    <text font-family="'Noto Serif CJK JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif" font-weight="700" font-size="62" letter-spacing="3">
+      <tspan x="70" y="158">糸満の風土を、</tspan>
+      <tspan x="70" y="235">画面のかたちに。</tspan>
+    </text>
+  </g>
+
+  <!-- 岬と水平線 -->
+  <path fill="#84afa0" d="M959 236l72 -10 36 -10 29 -1 19 -7 14 3 35 -13 36 -1v46z"/>
+  <path fill="#26685e" d="M1030 238l31 -6 23 -2 14 -6 36 -4 32 -10 34 -4v38z"/>
+  <path fill="#338d89" d="M0 292Q340 351 565 270Q671 234 778 236H1200V376H0Z"/>
+  <path fill="#f8f5e9" d="M750 237H1200V240H750Z"/>
+  <g fill="#ffe7a5">
+    <use xlink:href="#glint" x="940" y="245"/>
+    <use xlink:href="#glint" x="969" y="253"/>
+    <use xlink:href="#glint" x="924" y="261"/>
+    <use xlink:href="#glint" x="954" y="272"/>
+    <use xlink:href="#glint" transform="translate(992 284) scale(.52 1)"/>
+  </g>
+
+  <!-- 帆の継ぎ目と船べり -->
+  <g transform="translate(0 -14)" stroke="#103e42" stroke-linejoin="round">
+    <path d="M838 263L818 48M681 240l139 -174 125 177" fill="none" stroke-width="3"/>
+    <path fill="#c05232" stroke="none" d="M818 48q-24 17 -66 7q17 11 49 10l19 -5z"/>
+    <path fill="#fff9de" stroke-width="4" d="M817 74Q770 135 695 211Q768 195 829 219Z"/>
+    <path fill="#154e4f" d="M823 75Q905 99 954 211Q892 188 836 220Z"/>
+    <path fill="none" stroke="#a9cabe" stroke-width="2" d="M832 94q58 31 92 95M837 114q42 25 67 74M840 137q29 17 46 54M843 162q16 10 25 31"/>
+    <path fill="none" stroke="#dbad65" stroke-width="2" d="M793 110l9 98M771 137l5 66M748 162l3 42M724 189l2 16"/>
+    <path fill="none" stroke-width="2" d="M695 211l-15 37m274 -37l10 28"/>
+    <path fill="#153f40" stroke-width="3" d="M649 231Q790 269 988 222L946 261Q817 285 699 265Z"/>
+    <path fill="none" stroke="#f5c26c" stroke-width="4" d="M675 244Q797 271 971 232"/>
+  </g>
+
+  <!-- 三重の波 -->
+  <path fill="#196766" d="M0 280C178 238 245 354 463 307S758 216 956 289Q1064 329 1200 256V376H0Z"/>
+  <g fill="none" stroke="#e9edce">
+    <use xlink:href="#swell" stroke-width="4" y="-9"/>
+    <use xlink:href="#swell" stroke-width="2"/>
+    <use xlink:href="#swell" stroke-width="2" y="9"/>
+  </g>
+  <path fill="#103e42" d="M0 318C198 258 259 435 564 322S900 436 1200 296V376H0Z"/>
+  <g fill="none" stroke="#4b9b90" stroke-width="2">
+    <use xlink:href="#swell" y="52"/>
+    <use xlink:href="#swell" y="61"/>
+    <use xlink:href="#swell" y="70"/>
+  </g>
+</svg>

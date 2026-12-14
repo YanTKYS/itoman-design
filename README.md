@@ -1,142 +1,111 @@
+![糸満の風土を、画面のかたちに。青緑の波を渡る帆掛け舟と黄土色の太陽](./docs/images/readme/itoman.svg)
+
 # 糸満意匠室
 
-糸満市の海・暮らし・文化を行政向け画面の設計に生かす、個人の非公式なデザイン研究です。お知らせと相談予約は架空の共通データを使い、個人情報の収集や申請の送信は行いません。各案の図版はこの試作のために制作しました。
+[**比較サイト**](https://yantkys.github.io/itoman-design/#systems) · [Agent Skills](#agent-skills) · [Releases](https://github.com/YanTKYS/itoman-design/releases)
 
-[比較サイトを開く](https://yantkys.github.io/itoman-design/) · [25案と使い方](#agent-skills) · [検証結果](#検証結果) · [研究資料](./docs/design-research.md) · [ライセンス](#ライセンス) · [変更履歴](./CHANGELOG.md)
+糸満の海や暮らしに着想を得た、個人による非公式の行政 UI デザイン研究です。**25案・実用100画面**を比べ、選んだ案の設計を自分の Web アプリに取り入れられます。
 
-## 比較サイト
+## 同じ場面、ふたつの意匠
 
-[個別研究25案](https://yantkys.github.io/itoman-design/#collection)では、同じお知らせ3件と相談予約を使って、情報の見せ方や選び方を比べられます。各画面の上部から別の案に切り替えられます。
+市民向けポータル、電子申請、庁内業務、ダッシュボードの **4画面・9場面** から、3組の実画面を紹介します。データはすべて架空で、個人情報の収集や申請の送信は行いません。
 
-[統一デザインシステム25案](https://yantkys.github.io/itoman-design/#systems)では、一つの設計を複数の画面で試せます。25案すべてに実用4画面があり、[Agent Skills](#agent-skills) で各案の設計を参照できます。
+### 01　記事から相談へ
 
-- **初期試作75画面**（25案）。図版から開き、市民向けの予約、職員向けの受付6件の絞り込み、設計と部品を確認できます。予約の入力は受付データに追加されません。
-- **実用100画面**（25案）。「実用画面」からポータルを開き、分野を選んで電子申請の確認・修正まで進めます。庁内の受付台帳で架空の96件から1件を選び「状態を反映」を押すと、ダッシュボードの集計も変わります。案を切り替えても入力・検索条件・期間は残り、再読み込みで初期状態に戻ります。
+**美々の水平線**は、記事を読む面と申し込む面を水平線で区切ります。**海ぶどうの房**は、分野をひと房ずつ開くと、記事と相談の入口が一緒に現れます。
 
-### 目的から探して2案を比べる
+<p align="center">
+  <img src="./docs/images/readme/bibi.webp" width="360" alt="美々の水平線。資源回収日の記事の下に「ここから申し込む」の境界線と相談へのリンク">
+  &ensp;
+  <img src="./docs/images/readme/budo.webp" width="360" alt="海ぶどうの房。「ごみ・資源」の枝を開き、相談の入口に続けて同じ記事を表示">
+</p>
 
-1. 名称・モチーフ・設計思想・用途を検索し、目的で絞り込みます。「日付」「表示密度」「条件の集約」などの特徴でも探せます。各案の「4画面の適性を見る」で用途と制約を読み、画面別のリンクから試せます。
-2. 25案から「比較に追加」で2案を選び、「2案を比較」を押します。迷ったら「目的別の選び方」で「重視すること」を選ぶと、8目的・15判断例から候補と違いが分かります。「この2案を比較」で該当場面を開くと、開始条件と試す操作が表示されます。ガイドは検索結果にかかわらず候補を示し、手動の選択は変えません。
-3. 実用4画面・9場面を切り替え、同じ条件で操作します。PCでは片方を広げられ、狭い画面では案名で切り替えられます。
+[記事から申請へ進んでみる →](https://yantkys.github.io/itoman-design/?compare=bibi,budo&scene=article#systems)
 
-- 案の表示切替や拡大では操作を維持します。「条件に戻す」と画面・場面の変更で両案を設定し直します。
-- 比較ダイアログには「比較URL」があり、「比較URLをコピー」で共有できます（例：`https://yantkys.github.io/itoman-design/?compare=blue,arasaki&scene=error#systems`）。共有されるのは2案（左右の順序）と場面だけです。入力値・操作の途中経過・片側の拡大・検索条件は含まれず、URLを開くと同じ2案が場面の開始条件から表示されます。案ID・場面が不正なURLは開かず、理由を示して通常の一覧に戻ります。
-- 「通常画面」は比較中の入力を引き継がず、別タブで初期状態から開きます。「一覧に戻る」で比較中の操作は消え、選んだ2案と検索条件は残ります。
+### 02　入力の不備を直す
+
+**青紋**は工程ごとに、あと何項目を直せばよいかを示します。**潮の輪郭**は日時を先に置き、縦の線に沿って相談内容と人数をまとめます。機器の選び忘れと人数の誤りは、それぞれどこに現れるでしょうか。
+
+<p align="center">
+  <img src="./docs/images/readme/blue.webp" width="360" alt="青紋。工程1の相談内容と工程2の日時と人数に、それぞれ要確認1項目と表示">
+  &ensp;
+  <img src="./docs/images/readme/tide.webp" width="360" alt="潮の輪郭。相談の予定に続く「相談内容と人数」の枠内に機器と人数のエラーが並ぶ">
+</p>
+
+[2か所を修正してみる →](https://yantkys.github.io/itoman-design/?compare=blue,tide&scene=error#systems)
+
+### 03　3か月の受付を見渡す
+
+4〜6月の受付は54件、うち完了は19件。**菊畑の灯り**は分野と月が交わるマスの明るさで件数を、**三村のハーレー**は分野ごとのレーンで処理の進み具合を示します。
+
+<p align="center">
+  <img src="./docs/images/readme/light.webp" width="360" alt="菊畑の灯り。3分野と4・5・6月の交点に件数を並べ、8件のマスが明るく灯る">
+  &ensp;
+  <img src="./docs/images/readme/hare.webp" width="360" alt="三村のハーレー。第1レーンの暮らしの手続きは22件中10件が完了し、月別の棒が続く">
+</p>
+
+[3か月の集計を読み比べる →](https://yantkys.github.io/itoman-design/?compare=light,hare&scene=quarter#systems)
+
+[統一25案](https://yantkys.github.io/itoman-design/#systems)から自分で選ぶときは、用途や特徴で探し、各案の「比較に追加」から「2案を比較」へ。**「比較URLをコピー」** で共有できるのは2案の並びと場面だけです。入力や途中の操作は含まず、開くと開始条件に戻ります。
+
+[個別研究25案](https://yantkys.github.io/itoman-design/#collection)では、同じお知らせと相談予約を題材にした試作も見られます。[比較サイトの詳しい使い方](./docs/guide.md#比較サイト)
 
 ## Agent Skills
 
-統一25案の設計を別のWebアプリに適用するための手順です。案名から設計画面と出典、右端から単独で使える `SKILL.md` を開けます。用途と制約は個人研究での見立てです。
+各案の設計を、単独で使える `SKILL.md` にまとめました。**配布版の版番号は `v0.3.0`** です。一覧の案名から設計画面と出典、Skill 名から設計指示を開けます。用途と制約は個人研究での見立てです。
 
-**配布版の版番号は `v0.3.0` で、全25案が対象です。** 末尾の7案（美々の水平線〜三村のハーレー）は v0.2.0 で追加しました。v0.1.0 は先頭の18案を対象とした初回の配布版です。
+<details>
+<summary><strong>全25案の用途・制約・Skill を見る</strong></summary>
 
-| 案 | 用途の例 | 主な制約 | Skill |
-| --- | --- | --- | --- |
-| [青紋](https://yantkys.github.io/itoman-design/systems/?theme=blue&view=guide) | 工程を順に進める申請 | 複数の用件を行き来する手掛かりは少なめ。 | [`itoman-seimon-ui`](./skills/itoman-seimon-ui/SKILL.md) |
-| [花垣](https://yantkys.github.io/itoman-design/systems/?theme=hedge&view=guide) | 用件ごとに探せる案内や受付票 | 離れたカードの数値は見比べにくい。 | [`itoman-hanagaki-ui`](./skills/itoman-hanagaki-ui/SKILL.md) |
-| [真壁の地平](https://yantkys.github.io/itoman-design/systems/?theme=horizon&view=guide) | 列を追って照合する台帳や集計 | 狭い画面では列が折り返される。 | [`itoman-makabe-ui`](./skills/itoman-makabe-ui/SKILL.md) |
-| [ミーカガン](https://yantkys.github.io/itoman-design/systems/?theme=lens&view=guide) | 文字の拡大や明暗差を調整したい場面 | 拡大すると一覧で見える件数が減る。 | [`itoman-miikagan-ui`](./skills/itoman-miikagan-ui/SKILL.md) |
-| [ガジュマル](https://yantkys.github.io/itoman-design/systems/?theme=tree&view=guide) | 分野から担当窓口へ振り分ける案内 | 窓口をまたぐ受付順は追いにくい。 | [`itoman-gajumaru-ui`](./skills/itoman-gajumaru-ui/SKILL.md) |
-| [菊畑の灯り](https://yantkys.github.io/itoman-design/systems/?theme=light&view=guide) | 日時の選択や予約分布の把握 | 候補が増えると交点の表が広がる。 | [`itoman-kikubatake-ui`](./skills/itoman-kikubatake-ui/SKILL.md) |
-| [祈りの丘](https://yantkys.github.io/itoman-design/systems/?theme=peace&view=guide) | 説明を一つずつ読む手続き | 余白が広く、一覧には縦の移動が必要。 | [`itoman-mabuni-ui`](./skills/itoman-mabuni-ui/SKILL.md) |
-| [潮の輪郭](https://yantkys.github.io/itoman-design/systems/?theme=tide&view=guide) | 時刻を追う予定確認や日時の修正 | 同じ分野の案件が時刻ごとに分かれる。 | [`itoman-shio-ui`](./skills/itoman-shio-ui/SKILL.md) |
-| [スージグヮー](https://yantkys.github.io/itoman-design/systems/?theme=alley&view=guide) | 入力の再開や直近の受付への復帰 | 短い手続きでも道しるべが場所を取る。 | [`itoman-suji-ui`](./skills/itoman-suji-ui/SKILL.md) |
-| [大綱](https://yantkys.github.io/itoman-design/systems/?theme=knot&view=guide) | 片方の条件だけの変更や同時刻の照合 | 多数の条件を一度に見渡すには不向き。 | [`itoman-ozuna-ui`](./skills/itoman-ozuna-ui/SKILL.md) |
-| [まちの店先](https://yantkys.github.io/itoman-design/systems/?theme=market&view=guide) | 案内を参照しながら進める窓口相談 | 分野をまたぐ時系列はたどりにくい。 | [`itoman-ichiba-ui`](./skills/itoman-ichiba-ui/SKILL.md) |
-| [琉球ガラスの器](https://yantkys.github.io/itoman-design/systems/?theme=glass&view=guide) | 必須項目の残りや完了率の確認 | 進捗の輪やカードが面積を使う。 | [`itoman-ryukyu-glass-ui`](./skills/itoman-ryukyu-glass-ui/SKILL.md) |
-| [朝せりの札](https://yantkys.github.io/itoman-design/systems/?theme=auction&view=guide) | 控えの符号を手掛かりにした検索 | 符号は複数の受付に共通。個別の照合には番号も必要。 | [`itoman-asazeri-ui`](./skills/itoman-asazeri-ui/SKILL.md) |
-| [道の駅の彩り](https://yantkys.github.io/itoman-design/systems/?theme=stand&view=guide) | 条件や集計指標を選んで比べる場面 | 小さな画面では候補が縦に並ぶ。 | [`itoman-michinoeki-ui`](./skills/itoman-michinoeki-ui/SKILL.md) |
-| [うみふぞー](https://yantkys.github.io/itoman-design/systems/?theme=casebook&view=guide) | 記事の併読や複数の下書きの切替 | 仮置きはページ内だけ。他案に渡る申請は1件。 | [`itoman-umifuzo-ui`](./skills/itoman-umifuzo-ui/SKILL.md) |
-| [シリーンカー](https://yantkys.github.io/itoman-design/systems/?theme=traces&view=guide) | 修正の影響や反映前後の差分の確認 | 比較の基準は画面ごとに異なる。 | [`itoman-shiriinka-ui`](./skills/itoman-shiriinka-ui/SKILL.md) |
-| [照屋の石獅子](https://yantkys.github.io/itoman-design/systems/?theme=watch&view=guide) | 入力不備や未処理案件の優先確認 | 優先順は研究用。実際の緊急度は示さない。 | [`itoman-teruya-ui`](./skills/itoman-teruya-ui/SKILL.md) |
-| [水揚げの先へ](https://yantkys.github.io/itoman-design/systems/?theme=relay&view=guide) | 受付から担当係への申し送りの確認 | 役割は架空例。実際の割当は行わない。 | [`itoman-mizuage-ui`](./skills/itoman-mizuage-ui/SKILL.md) |
-| [美々の水平線](https://yantkys.github.io/itoman-design/systems/?theme=bibi&view=guide) | 読んでから選ぶ案内や短い予約 | 読む量が多いと、操作が画面の下に離れる。 | [`itoman-bibi-ui`](./skills/itoman-bibi-ui/SKILL.md) |
-| [西崎の結晶](https://yantkys.github.io/itoman-design/systems/?theme=crystal&view=guide) | 表示密度を切り替えて精読と一覧を行き来する台帳 | 密度ごとに配置が変わり、位置の記憶は引き継げない。 | [`itoman-nishizaki-ui`](./skills/itoman-nishizaki-ui/SKILL.md) |
-| [海ぶどうの房](https://yantkys.github.io/itoman-design/systems/?theme=budo&view=guide) | 選択条件の集約と個別解除を繰り返す手続き | 閉じた房の中身は見比べにくい。 | [`itoman-umibudo-ui`](./skills/itoman-umibudo-ui/SKILL.md) |
-| [与座の水車](https://yantkys.github.io/itoman-design/systems/?theme=suisha&view=guide) | 選択肢が少ない二条件の組み合わせ | 選択肢の多い場面や表には向かない。 | [`itoman-yoza-ui`](./skills/itoman-yoza-ui/SKILL.md) |
-| [荒崎の先端](https://yantkys.github.io/itoman-design/systems/?theme=arasaki&view=guide) | 終点が分かりにくい申請や処理状況の確認 | 手順が分岐すると一本の道のりで表しにくい。 | [`itoman-arasaki-ui`](./skills/itoman-arasaki-ui/SKILL.md) |
-| [日日のこよみ](https://yantkys.github.io/itoman-design/systems/?theme=koyomi&view=guide) | カレンダーで日付から予約・期限・受付を探す場面 | 日付を持たない情報や多数の照合には向かない。旧暦は参考表示。 | [`itoman-koyomi-ui`](./skills/itoman-koyomi-ui/SKILL.md) |
-| [三村のハーレー](https://yantkys.github.io/itoman-design/systems/?theme=hare&view=guide) | 複数の窓口の条件や処理状況の比較 | 比較対象が多いと同時に見渡せない。段階の並びは試作の見立て。 | [`itoman-hare-ui`](./skills/itoman-hare-ui/SKILL.md) |
+| 案・Skill | 用途の例と制約 |
+| --- | --- |
+| [青紋](https://yantkys.github.io/itoman-design/systems/?theme=blue&view=guide)<br>[`itoman-seimon-ui`](./skills/itoman-seimon-ui/SKILL.md) | **工程を順に進める申請**<br>複数の用件を行き来する手掛かりは少なめ。 |
+| [花垣](https://yantkys.github.io/itoman-design/systems/?theme=hedge&view=guide)<br>[`itoman-hanagaki-ui`](./skills/itoman-hanagaki-ui/SKILL.md) | **用件ごとに探せる案内や受付票**<br>離れたカードの数値は見比べにくい。 |
+| [真壁の地平](https://yantkys.github.io/itoman-design/systems/?theme=horizon&view=guide)<br>[`itoman-makabe-ui`](./skills/itoman-makabe-ui/SKILL.md) | **列を追って照合する台帳や集計**<br>狭い画面では列が折り返される。 |
+| [ミーカガン](https://yantkys.github.io/itoman-design/systems/?theme=lens&view=guide)<br>[`itoman-miikagan-ui`](./skills/itoman-miikagan-ui/SKILL.md) | **文字の拡大や明暗差を調整したい場面**<br>拡大すると一覧で見える件数が減る。 |
+| [ガジュマル](https://yantkys.github.io/itoman-design/systems/?theme=tree&view=guide)<br>[`itoman-gajumaru-ui`](./skills/itoman-gajumaru-ui/SKILL.md) | **分野から担当窓口へ振り分ける案内**<br>窓口をまたぐ受付順は追いにくい。 |
+| [菊畑の灯り](https://yantkys.github.io/itoman-design/systems/?theme=light&view=guide)<br>[`itoman-kikubatake-ui`](./skills/itoman-kikubatake-ui/SKILL.md) | **日時の選択や予約分布の把握**<br>候補が増えると交点の表が広がる。 |
+| [祈りの丘](https://yantkys.github.io/itoman-design/systems/?theme=peace&view=guide)<br>[`itoman-mabuni-ui`](./skills/itoman-mabuni-ui/SKILL.md) | **説明を一つずつ読む手続き**<br>余白が広く、一覧には縦の移動が必要。 |
+| [潮の輪郭](https://yantkys.github.io/itoman-design/systems/?theme=tide&view=guide)<br>[`itoman-shio-ui`](./skills/itoman-shio-ui/SKILL.md) | **時刻を追う予定確認や日時の修正**<br>同じ分野の案件が時刻ごとに分かれる。 |
+| [スージグヮー](https://yantkys.github.io/itoman-design/systems/?theme=alley&view=guide)<br>[`itoman-suji-ui`](./skills/itoman-suji-ui/SKILL.md) | **入力の再開や直近の受付への復帰**<br>短い手続きでも道しるべが場所を取る。 |
+| [大綱](https://yantkys.github.io/itoman-design/systems/?theme=knot&view=guide)<br>[`itoman-ozuna-ui`](./skills/itoman-ozuna-ui/SKILL.md) | **片方の条件だけの変更や同時刻の照合**<br>多数の条件を一度に見渡すには不向き。 |
+| [まちの店先](https://yantkys.github.io/itoman-design/systems/?theme=market&view=guide)<br>[`itoman-ichiba-ui`](./skills/itoman-ichiba-ui/SKILL.md) | **案内を参照しながら進める窓口相談**<br>分野をまたぐ時系列はたどりにくい。 |
+| [琉球ガラスの器](https://yantkys.github.io/itoman-design/systems/?theme=glass&view=guide)<br>[`itoman-ryukyu-glass-ui`](./skills/itoman-ryukyu-glass-ui/SKILL.md) | **必須項目の残りや完了率の確認**<br>進捗の輪やカードが面積を使う。 |
+| [朝せりの札](https://yantkys.github.io/itoman-design/systems/?theme=auction&view=guide)<br>[`itoman-asazeri-ui`](./skills/itoman-asazeri-ui/SKILL.md) | **控えの符号を手掛かりにした検索**<br>符号は複数の受付に共通。個別の照合には番号も必要。 |
+| [道の駅の彩り](https://yantkys.github.io/itoman-design/systems/?theme=stand&view=guide)<br>[`itoman-michinoeki-ui`](./skills/itoman-michinoeki-ui/SKILL.md) | **条件や集計指標を選んで比べる場面**<br>小さな画面では候補が縦に並ぶ。 |
+| [うみふぞー](https://yantkys.github.io/itoman-design/systems/?theme=casebook&view=guide)<br>[`itoman-umifuzo-ui`](./skills/itoman-umifuzo-ui/SKILL.md) | **記事の併読や複数の下書きの切替**<br>仮置きはページ内だけ。他案に渡る申請は1件。 |
+| [シリーンカー](https://yantkys.github.io/itoman-design/systems/?theme=traces&view=guide)<br>[`itoman-shiriinka-ui`](./skills/itoman-shiriinka-ui/SKILL.md) | **修正の影響や反映前後の差分の確認**<br>比較の基準は画面ごとに異なる。 |
+| [照屋の石獅子](https://yantkys.github.io/itoman-design/systems/?theme=watch&view=guide)<br>[`itoman-teruya-ui`](./skills/itoman-teruya-ui/SKILL.md) | **入力不備や未処理案件の優先確認**<br>優先順は研究用。実際の緊急度は示さない。 |
+| [水揚げの先へ](https://yantkys.github.io/itoman-design/systems/?theme=relay&view=guide)<br>[`itoman-mizuage-ui`](./skills/itoman-mizuage-ui/SKILL.md) | **受付から担当係への申し送りの確認**<br>役割は架空例。実際の割当は行わない。 |
+| [美々の水平線](https://yantkys.github.io/itoman-design/systems/?theme=bibi&view=guide)<br>[`itoman-bibi-ui`](./skills/itoman-bibi-ui/SKILL.md) | **読んでから選ぶ案内や短い予約**<br>読む量が多いと、操作が画面の下に離れる。 |
+| [西崎の結晶](https://yantkys.github.io/itoman-design/systems/?theme=crystal&view=guide)<br>[`itoman-nishizaki-ui`](./skills/itoman-nishizaki-ui/SKILL.md) | **表示密度を切り替えて精読と一覧を行き来する台帳**<br>密度ごとに配置が変わり、位置の記憶は引き継げない。 |
+| [海ぶどうの房](https://yantkys.github.io/itoman-design/systems/?theme=budo&view=guide)<br>[`itoman-umibudo-ui`](./skills/itoman-umibudo-ui/SKILL.md) | **選択条件の集約と個別解除を繰り返す手続き**<br>閉じた房の中身は見比べにくい。 |
+| [与座の水車](https://yantkys.github.io/itoman-design/systems/?theme=suisha&view=guide)<br>[`itoman-yoza-ui`](./skills/itoman-yoza-ui/SKILL.md) | **選択肢が少ない二条件の組み合わせ**<br>選択肢の多い場面や表には向かない。 |
+| [荒崎の先端](https://yantkys.github.io/itoman-design/systems/?theme=arasaki&view=guide)<br>[`itoman-arasaki-ui`](./skills/itoman-arasaki-ui/SKILL.md) | **終点が分かりにくい申請や処理状況の確認**<br>手順が分岐すると一本の道のりで表しにくい。 |
+| [日日のこよみ](https://yantkys.github.io/itoman-design/systems/?theme=koyomi&view=guide)<br>[`itoman-koyomi-ui`](./skills/itoman-koyomi-ui/SKILL.md) | **カレンダーで日付から予約・期限・受付を探す場面**<br>日付を持たない情報や多数の照合には向かない。旧暦は参考表示。 |
+| [三村のハーレー](https://yantkys.github.io/itoman-design/systems/?theme=hare&view=guide)<br>[`itoman-hare-ui`](./skills/itoman-hare-ui/SKILL.md) | **複数の窓口の条件や処理状況の比較**<br>比較対象が多いと同時に見渡せない。段階の並びは試作の見立て。 |
 
-### 版の選び方
+</details>
 
-正式配布時は対象の全案で共通の版を使い、タグ `vX.Y.Z` と各 `SKILL.md` の `metadata.version`（`X.Y.Z`）をそろえます。配布版は [Releases](https://github.com/YanTKYS/itoman-design/releases) から入手します。コピー後も取得版を確認できますが、版番号だけでは独自変更や更新の有無は分かりません。タグ以外から取得した場合はコミット SHA も控えてください。
+**[青紋の固定版](https://github.com/YanTKYS/itoman-design/blob/v0.3.0/skills/itoman-seimon-ui/SKILL.md)を直接参照する例**　フォルダーのコピーは不要です。配布タグやコミットで固定した URL と適用範囲を一緒に指定します。
 
-### 固定版を直接参照する
-
-フォルダーのコピーは不要です。上表で選んだ `SKILL.md` を GitHub で開き、`y` キーでコミットを固定した URL にして、適用範囲と一緒に指定します。ブランチ選択メニューの「Tags」で配布版を選んでから、対象の `SKILL.md` を開く方法もあります。
-
-以下の固定例は v0.3.0 と同じ設計指示を参照します。版番号更新前のため、ファイル内の表記は 0.2.0 です。
-
-依頼例「[この版の青紋](https://github.com/YanTKYS/itoman-design/blob/d8f25251ce67b06af33d67790e390fb8be771f0a/skills/itoman-seimon-ui/SKILL.md)を設計指示として直接参照し、登録フォームに工程ごとの残数を示してください。保存や検証は維持してください」
-
-### フォルダーをコピーする
-
-リポジトリまたは展開した Skill 専用 ZIP の `skills/` から、使う案を `LICENSE` ごとコピーします。以下は v0.3.0（25案）の公開後に使う例です。初回導入では対象プロジェクトのルートから一時ディレクトリに取得し、表示されたコミット SHA を控えます（Bash）。
-
-```sh
-src=$(mktemp -d)
-git clone --depth 1 --branch v0.3.0 https://github.com/YanTKYS/itoman-design.git "$src"
-git -C "$src" rev-parse HEAD
+```text
+登録フォームに次の青紋を適用してください。
+https://github.com/YanTKYS/itoman-design/blob/v0.3.0/skills/itoman-seimon-ui/SKILL.md
+工程ごとに残りの必須項目数を示し、
+既存の保存処理と入力検証は維持してください。
 ```
 
-`--branch` には [Releases](https://github.com/YanTKYS/itoman-design/releases) に表示されている配布版のタグを指定します。過去の版を取得する場合も同様に読み替えます。[Releases](https://github.com/YanTKYS/itoman-design/releases) の Skill 専用 ZIP を使う場合は、上の clone の代わりに ZIP を展開し、`src` に展開先の `skills/` があるディレクトリを指定します。
-
-青紋のコピー例です。利用するツールの方だけ実行します。
-
-**Claude Code**
-
-```sh
-mkdir -p .claude/skills
-cp -R "$src/skills/itoman-seimon-ui" .claude/skills/
-```
-
-**Codex**
-
-```sh
-mkdir -p .agents/skills
-cp -R "$src/skills/itoman-seimon-ui" .agents/skills/
-```
-
-新しいセッションで認識を確認します。例えば Claude Code では `/itoman-seimon-ui`、Codex では `$itoman-seimon-ui` に続けて「登録フォームに青紋を適用し、工程ごとに入力の残りを示してください」と依頼します。
-
-**更新時**はコピー先の差分を確認し、独自変更を退避してから必要なフォルダーを `LICENSE` ごと新しい版に置き換えます。すでに適用したアプリの UI は自動更新されません。
-
-各フォルダー内の指示だけで適用方針を読めます。出典リンクは参照用です。コピーや再配布の条件は[ライセンス](#ライセンス)をご覧ください。
-
-### Skill 専用 ZIP の作成
-
-配布版の ZIP を手元で作る場合は、対象タグをチェックアウトし、リポジトリ直下で次を実行します（v0.3.0 公開後の例）。出力先はリポジトリの外です。一覧ではディレクトリを除きます。
-
-```sh
-git archive --format=zip --output=../itoman-design-skills-v0.3.0.zip HEAD \
-  'skills/itoman-*-ui/SKILL.md' 'skills/itoman-*-ui/LICENSE'
-unzip -Z1 ../itoman-design-skills-v0.3.0.zip | grep -v '/$'
-```
-
-v0.3.0 では25フォルダーに `SKILL.md` と `LICENSE` が各1件、計50ファイルあることを確認します（v0.1.0 は18フォルダー・36ファイル）。各フォルダーは単独で取り出せます。GitHub が自動生成する **Source code** はリポジトリ全体のアーカイブで、[MIT の対象外](#mit-の対象外)の図版も含みます。
+繰り返し使う場合は、[Releases](https://github.com/YanTKYS/itoman-design/releases) の Skill 専用 ZIP から必要なフォルダーを `LICENSE` ごとコピーします。[Claude Code・Codex への導入と更新](./docs/guide.md#skill-の導入と更新) · [ZIP の作成と確認](./docs/guide.md#skill-専用-zip-の作成)
 
 ## 検証結果
 
-**全25案の[独立適用検証](./docs/skill-validation.md)** では、各案の当時の固定版を21リポジトリに適用しました。25件のPRは必須修正を経た5件を含めてすべてマージ済みで、この検証をもとに17案を改訂し、8案を維持しました。
+- **過去の[独立適用検証](./docs/skill-validation.md)** では、全25案の当時の固定版を21リポジトリに適用しました。必須修正を経た5件を含む25件の PR がマージされ、その結果から17案を改訂し、8案を維持しました。
+- **v0.3.0 に向けた検証**では、[全25案の横断レビュー](./docs/skill-review.md)後、[改訂前の基準](./docs/skill-baseline.md)と[代表4案の改訂後](./docs/skill-comparison.md)を比較しました。Codex（GPT-6）による10実装・118件の計測で、青紋の中間幅での入力欄や菊畑の灯り・潮の輪郭の一覧性に改善が見られました。美々の水平線の保存操作までの距離や、菊畑の灯りの回答の控えの長さには課題が残ります。
 
-**v0.3.0 の改訂**では、全25案の[横断レビュー](./docs/skill-review.md)を経て、[改訂前の基準](./docs/skill-baseline.md)と[代表4案の改訂後の実装](./docs/skill-comparison.md)を比較しました。Astra 6.3 が使えなかったため、Codex（GPT-6）で旧版・改訂後など計10件を実装し、118件の画面計測を行いました。青紋の中間幅の入力領域、菊畑の灯りの明色テーマへの適応と一覧性、潮の輪郭の一覧性に改善が見られました。美々の水平線の保存操作までの距離や、菊畑の灯りの回答の控えの長さには課題が残ります。
+各条件1回の試行で、改訂だけの効果は判定できません。改訂後の全25案の再適用、正式インストール、複数案の同時導入時の選択、自動起動は未検証です（選択試験はモデル接続時に HTTP 403）。実機・実配備・印刷などが未確認の例もあります。
 
-各条件1回の試行で、改訂だけの効果は判定できません。全25案の改訂後の再適用は行っておらず、実機・実配備・印刷などが未確認の例もあります。設計画面の参照は任意で、各 Skill は単独で直接参照できます。正式インストール・複数案の同時導入時の選択・自動起動は未検証です（選択試験はモデル接続時に403）。
-
-PR 作成・更新時と `main` への push 時に GitHub Actions で各 Skill の形式・版・ライセンス・参照先と一覧の対応を検査します。見た目・操作性・自動起動は検査しません。現在は `systems/catalog.js` の全25案が検査対象です。検査は配布前の main の変更にも実行され、合格しても正式配布にはなりません。手元ではリポジトリ直下で実行できます（Python 3.12）。
-
-```sh
-python3 -m pip install -r scripts/requirements.txt
-python3 scripts/validate-skills.py
-```
-
-## リポジトリ構成・研究資料
-
-[個別25案の研究資料](./docs/design-research.md)に着想、設計の特徴、制作担当、出典をまとめています。[GitHub の表示設定とリリース](./docs/repository-settings.md)は管理者向けの案内です。
-
-共通の入口は `index.html` です。`app.js`・`style.css` は共通部分と個別5案を含み、残る20案は `individual/` にあります。統一案は `systems/`、共有図版は `assets/`、各 Skill は `skills/` にあります。
-
-リポジトリ直下で `python3 -m http.server 3000` を実行し、ブラウザで `http://localhost:3000/` を開きます。ビルドや依存パッケージは不要です。GitHub Pages ではこのディレクトリをそのまま配信できます。
+[研究資料と出典](./docs/design-research.md) · [ローカルでの起動と検査](./docs/guide.md#開発と検査) · [変更履歴](./CHANGELOG.md) · [GitHub の設定とリリース](./docs/repository-settings.md)
 
 ## ライセンス
 
@@ -147,6 +116,7 @@ python3 scripts/validate-skills.py
 
 ### MIT の対象外
 
+- [README 用の画像](./docs/images/readme/)。表紙は比較サイトの配色と波の印から着想し、帆掛け舟と海を SVG で新たに描きました。6点の WebP は、上の各比較リンクと同じ場面をローカルの Chromium で開き、架空データの試作部分を撮影したものです。ポータルと集計は上部を抜粋しています。既存の図版を含むため、画像の転載・再配布には別途権利の確認が必要です。いずれも Skill 専用 ZIP には含めません。
 - リポジトリの共有用画像 `docs/images/social-preview.png`。
 - 地域的な着想の出典として参照した糸満市などの外部資料、引用、第三者の著作物。出典へのリンクは転載・再配布の許諾を意味しません。利用時は各資料の条件を確認してください。
 - `assets/` と `systems/` の図版（SVG 20点・WebP 13点）およびソース内のインライン SVG。試作用に制作した記録があり、自作と記載された SVG もありますが、素材ごとに MIT で再配布を許諾できる根拠までは確認できていません。AI 生成の有無や生成時の利用条件も個別に特定できず、著作権や再配布権の有無は断定しません。図版は各 Skill に同梱していません。
