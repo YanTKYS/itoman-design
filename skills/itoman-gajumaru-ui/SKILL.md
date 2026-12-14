@@ -3,7 +3,7 @@ name: itoman-gajumaru-ui
 description: "糸満意匠室の「ガジュマル」をWeb UIに適用する。用件から窓口へ、枝をたどる。ユーザーが「ガジュマル」または itoman-gajumaru-ui の適用を指定した場合、または明示的なデザイン選定依頼でこの案を選び、適用まで依頼されている場合だけ使う。一般的なUI改善や選定のみの依頼では起動しない。"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   design-id: "tree"
 ---
 

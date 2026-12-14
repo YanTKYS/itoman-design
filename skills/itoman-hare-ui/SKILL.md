@@ -3,7 +3,7 @@ name: itoman-hare-ui
 description: "糸満意匠室の「三村のハーレー」をWeb UIに適用する。並んだレーンで、同じ目盛りの進み具合を比べる。ユーザーが「三村のハーレー」または itoman-hare-ui の適用を指定した場合、または明示的なデザイン選定依頼でこの案を選び、適用まで依頼されている場合だけ使う。一般的なUI改善や選定のみの依頼では起動しない。"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   design-id: "hare"
 ---
 
