@@ -766,3 +766,49 @@ html:has(#pair[open]) {
     gap: 10px;
   }
 }
+
+/* 比較条件の共有（#89）。 */
+.share-notice {
+  border-left: 4px solid #c4853e;
+  background: #efece0;
+  padding: 8px 14px;
+  line-height: 1.6;
+}
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 0 14px;
+}
+.share details {
+  flex-basis: 100%;
+}
+.share summary {
+  color: var(--accent);
+  font-weight: 600;
+}
+.share label {
+  font-weight: bold;
+  margin-right: 6px;
+}
+.share input {
+  width: min(100%, 560px);
+  margin: 6px 0 0;
+  padding: 7px 8px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #819187;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.share p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 960px) {
+  .share {
+    padding-inline: 8px;
+  }
+}

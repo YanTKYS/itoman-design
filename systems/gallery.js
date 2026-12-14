@@ -1,5 +1,51 @@
 "use strict";
 
+// 比較条件の共有。URLに載せるのは「2案（左右の順）」と「場面」だけで、画面種別は場面から決まる。
+// 入力値や操作の途中経過は載せず、開くと場面の開始条件から表示する。
+const sharedParams = ["compare", "scene"];
+function shareUrl(pair, scene) {
+  const rest = new URLSearchParams(location.search);
+  sharedParams.forEach((key) => rest.delete(key));
+  const url = new URL(location.href);
+  const others = rest.toString();
+  url.search = `${others ? others + "&" : ""}compare=${pair.map((s) => s.id).join(",")}&scene=${scene.id}`;
+  url.hash = "systems";
+  return url;
+}
+function plainUrl() {
+  const url = new URL(location.href);
+  sharedParams.forEach((key) => url.searchParams.delete(key));
+  return url;
+}
+// URLから比較条件を読む。指定がなければ null、不正なら理由つきの { error }。
+function readShare() {
+  const params = new URLSearchParams(location.search);
+  if (!sharedParams.some((key) => params.has(key))) return null;
+  const shown = (text) => `「${String(text).slice(0, 30)}」`;
+  const ids = (params.get("compare") ?? "").split(",");
+  if (ids.length !== 2 || ids.some((id) => !id))
+    return { error: "比較する案は、案IDを2つ（例：compare=blue,arasaki）指定してください。" };
+  if (ids[0] === ids[1]) return { error: "同じ案どうしは比較できません。" };
+  const pair = [];
+  for (const id of ids) {
+    const design = civicSystems.find((s) => s.id === id);
+    if (!design) return { error: `案ID${shown(id)}は存在しません。` };
+    if (design.practical === false)
+      return { error: `${design.name}は実用画面がなく、比較の対象外です。` };
+    pair.push(design);
+  }
+  const scene = scenarios.find((s) => s.id === params.get("scene"));
+  if (!scene)
+    return {
+      error: params.has("scene") && params.get("scene")
+        ? `場面${shown(params.get("scene"))}は存在しません。`
+        : "場面（例：scene=error）が指定されていません。",
+    };
+  return { pair, scene };
+}
+// いま開いている比較（ダイアログの中身とURLの後始末）。
+let comparison = null;
+
 function mountGallery(root) {
   const purposes = {
     read: "案内・読解",
@@ -66,6 +112,7 @@ function mountGallery(root) {
     <p>図版から初期試作へ。2案を選ぶと、同じ場面で実用画面を操作できます。${initialOnly ? `「初期試作のみ」の${initialOnly}案は実用画面と Skill がなく、比較の対象外です。` : ""}</p>
     <p><a target="_blank" rel="noopener" href="https://github.com/YanTKYS/itoman-design#agent-skills">Agent Skills の一覧と使い方 ↗</a>　Agent Skills は全${civicSystems.length}案が配布対象です（${skillRelease}。v0.1.0 は先頭の18案）。</p>
     <p class="research-note">用途・制約と比較の判断例は個人研究での設計上の見立てです。利用者調査は行っていません。</p>
+    <p class="share-notice" id="share-notice" role="status" hidden></p>
     <div class="finder" role="search" aria-label="統一デザインシステムを探す">
       <div class="search-line">
         <label for="study-search">キーワード</label>
@@ -183,9 +230,38 @@ function mountGallery(root) {
   });
   filter();
   start.onclick = () => openComparison(root.querySelector("#pair"), designs());
+
+  // 共有URL（?compare=案,案&scene=場面）から比較を開く。一覧の選択・検索・目的は変えない。
+  const dialog = root.querySelector("#pair");
+  const notice = root.querySelector("#share-notice");
+  function openShared() {
+    const shared = readShare();
+    if (!shared) return;
+    if (shared.error) {
+      notice.textContent = `共有された比較条件を開けませんでした。${shared.error}通常の一覧を表示しています。`;
+      notice.hidden = false;
+      history.replaceState(history.state, "", plainUrl());
+      return;
+    }
+    notice.hidden = true;
+    openComparison(dialog, shared.pair, shared.scene, history.state?.compare ? "history" : "url");
+  }
+  // 戻る・進むでは、URLに合わせて比較を閉じる・開く。履歴は増やさない。
+  window.addEventListener("popstate", () => {
+    const shared = readShare();
+    if (comparison) {
+      comparison.end(false);
+      dialog.close();
+    }
+    if (shared) openShared();
+    else notice.hidden = true;
+  });
+  openShared();
 }
 
-function openComparison(dialog, pair, initial = scenarios[0]) {
+function openComparison(dialog, pair, initial = scenarios[0], how = "push") {
+  // 前の比較が残っていれば、URLには触れず片付ける。
+  comparison?.end(false);
   const shortNames = {
     portal: "ポータル",
     apply: "電子申請",
@@ -217,6 +293,15 @@ function openComparison(dialog, pair, initial = scenarios[0]) {
       <p aria-live="polite"><b>開始条件（架空）　</b><span id="scene-description"></span></p>
       <p>各案は独立して操作できます。画面・場面の変更で両案をリセット。通常画面は別タブで初期状態から開きます。</p>
     </div>
+    <div class="share">
+      <button type="button" id="copy-url">比較URLをコピー</button>
+      <span id="copy-status" role="status"></span>
+      <details id="share-detail"><summary>URLと共有される範囲</summary>
+        <label for="share-url">比較URL</label>
+        <input id="share-url" readonly>
+        <p>共有されるのは2案（左右の順）と場面だけです。入力値・操作の途中経過・片側の拡大は含まれず、URLを開くと開始条件から表示します。</p>
+      </details>
+    </div>
     <div class="side-choice" role="group" aria-label="表示する候補">
       ${pair.map((s, i) => `<button type="button" data-side="${i}">${s.name}</button>`).join("")}
       <button type="button" id="both">2案を並べる</button>
@@ -238,6 +323,31 @@ function openComparison(dialog, pair, initial = scenarios[0]) {
       .join("")}
     </div>`;
   const select = dialog.querySelector("#scene");
+  const shareInput = dialog.querySelector("#share-url");
+  const copyStatus = dialog.querySelector("#copy-status");
+  shareInput.onfocus = () => shareInput.select();
+  async function copyUrl() {
+    const text = shareInput.value;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyStatus.textContent = "コピーしました。";
+      return;
+    } catch {
+      // クリップボードAPIが使えない環境では、選択してコピーを試す。
+    }
+    dialog.querySelector("#share-detail").open = true;
+    shareInput.focus();
+    shareInput.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+    copyStatus.textContent = copied
+      ? "コピーしました。"
+      : "コピーできませんでした。上のURLを選んでコピーしてください。";
+  }
   const panels = dialog.querySelectorAll(".pane");
   const show = () => {
     const single = narrow.matches || expanded;
@@ -265,6 +375,11 @@ function openComparison(dialog, pair, initial = scenarios[0]) {
       .map((s) => `<option value="${s.id}">${s.name}</option>`)
       .join("");
     select.value = scene.id;
+    // 画面・場面の切替ではURLだけ更新し、履歴は増やさない。
+    const url = shareUrl(pair, scene).href;
+    history.replaceState(history.state, "", url);
+    shareInput.value = url;
+    copyStatus.textContent = "";
     // 手動で同じ組み合わせを選んだときも、該当する場面だけ判断例の操作を案内する。
     const example = selectionExamples.find(
       (e) =>
@@ -292,6 +407,7 @@ function openComparison(dialog, pair, initial = scenarios[0]) {
     const { screen, widen, side: chosenSide } = button.dataset;
     if (button.id === "close-pair") dialog.close();
     else if (button.id === "restart") apply(current);
+    else if (button.id === "copy-url") copyUrl();
     else if (screen && screen !== current.view)
       apply(scenarios.find((s) => s.view === screen));
     else if (widen !== undefined || chosenSide !== undefined) {
@@ -307,11 +423,24 @@ function openComparison(dialog, pair, initial = scenarios[0]) {
   };
   select.onchange = () => apply(scenarios.find((s) => s.id === select.value));
   narrow.addEventListener("change", show);
-  dialog.onclose = () => {
-    dialog.onclick = null;
-    narrow.removeEventListener("change", show);
-    dialog.replaceChildren();
+  const session = {
+    // 片付ける。leave が真なら、比較用のURLも一覧のURLへ戻す。
+    end(leave) {
+      if (session.done) return;
+      session.done = true;
+      if (comparison === session) comparison = null;
+      dialog.onclick = null;
+      narrow.removeEventListener("change", show);
+      dialog.replaceChildren();
+      if (!leave) return;
+      // 比較を開くときに積んだ履歴は戻って消し、URLから直接開いた場合は置き換える。
+      if (history.state?.compare) history.back();
+      else history.replaceState(null, "", plainUrl());
+    },
   };
+  comparison = session;
+  dialog.onclose = () => session.end(true);
+  if (how === "push") history.pushState({ compare: true }, "", shareUrl(pair, current));
   dialog.showModal();
   show();
   apply(current);
