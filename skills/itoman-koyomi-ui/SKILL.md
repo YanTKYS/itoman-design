@@ -3,7 +3,7 @@ name: itoman-koyomi-ui
 description: "糸満意匠室の「日日のこよみ」をWeb UIに適用する。「いつ」を入口に、日と週の暦で読む。ユーザーが「日日のこよみ」または itoman-koyomi-ui の適用を指定した場合、または明示的なデザイン選定依頼でこの案を選び、適用まで依頼されている場合だけ使う。一般的なUI改善や選定のみの依頼では起動しない。"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   design-id: "koyomi"
 ---
 

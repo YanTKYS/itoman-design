@@ -3,7 +3,7 @@ name: itoman-umibudo-ui
 description: "糸満意匠室の「海ぶどうの房」をWeb UIに適用する。房で開き、粒を集め、一粒ずつ戻す。ユーザーが「海ぶどうの房」または itoman-umibudo-ui の適用を指定した場合、または明示的なデザイン選定依頼でこの案を選び、適用まで依頼されている場合だけ使う。一般的なUI改善や選定のみの依頼では起動しない。"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   design-id: "budo"
 ---
 

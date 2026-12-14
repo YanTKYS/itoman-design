@@ -3,7 +3,7 @@ name: itoman-michinoeki-ui
 description: "糸満意匠室の「道の駅の彩り」をWeb UIに適用する。比べたい項目を、手前に並べる。ユーザーが「道の駅の彩り」または itoman-michinoeki-ui の適用を指定した場合、または明示的なデザイン選定依頼でこの案を選び、適用まで依頼されている場合だけ使う。一般的なUI改善や選定のみの依頼では起動しない。"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   design-id: "stand"
 ---
 

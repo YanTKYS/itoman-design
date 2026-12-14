@@ -3,7 +3,7 @@ name: itoman-mizuage-ui
 description: "糸満意匠室の「水揚げの先へ」をWeb UIに適用する。誰が何を受け取り、次に何をするか。ユーザーが「水揚げの先へ」または itoman-mizuage-ui の適用を指定した場合、または明示的なデザイン選定依頼でこの案を選び、適用まで依頼されている場合だけ使う。一般的なUI改善や選定のみの依頼では起動しない。"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   design-id: "relay"
 ---
 

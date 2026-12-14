@@ -64,7 +64,7 @@ function mountGallery(root) {
     <div class="sectionhead"><div><p class="eyebrow">CIVIC DESIGN SYSTEMS</p>
     <h2 id="systems-title">統一デザインシステム</h2></div><span>全 ${civicSystems.length} 案</span></div>
     <p>図版から初期試作へ。2案を選ぶと、同じ場面で実用画面を操作できます。${initialOnly ? `「初期試作のみ」の${initialOnly}案は実用画面と Skill がなく、比較の対象外です。` : ""}</p>
-    <p><a target="_blank" rel="noopener" href="https://github.com/YanTKYS/itoman-design#agent-skills">Agent Skills の一覧と使い方 ↗</a>　Agent Skills は全${civicSystems.length}案が配布対象です（v0.2.0。v0.1.0 は先頭の18案）。</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/YanTKYS/itoman-design#agent-skills">Agent Skills の一覧と使い方 ↗</a>　Agent Skills は全${civicSystems.length}案が配布対象です（v0.3.0。v0.1.0 は先頭の18案）。</p>
     <p class="research-note">用途・制約と比較の判断例は個人研究での設計上の見立てです。利用者調査は行っていません。</p>
     <div class="finder" role="search" aria-label="統一デザインシステムを探す">
       <div class="search-line">
