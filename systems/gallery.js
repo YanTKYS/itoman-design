@@ -58,6 +58,8 @@ function mountGallery(root) {
     role: "役割・引き継ぎ",
   };
   const chosen = new Set();
+  const development = civicSystems.filter(s => s.development).length;
+  const published = civicSystems.filter(s => s.skill !== false && !s.development).length;
   const initialOnly = civicSystems.filter((s) => s.practical === false).length;
   const designs = () =>
     [...chosen].map((id) => civicSystems.find((s) => s.id === id));
@@ -110,7 +112,7 @@ function mountGallery(root) {
     <div class="sectionhead"><div><p class="eyebrow">CIVIC DESIGN SYSTEMS</p>
     <h2 id="systems-title">統一デザインシステム</h2></div><span>全 ${civicSystems.length} 案</span></div>
     <p>図版から初期試作へ。2案を選ぶと、同じ場面で実用画面を操作できます。${initialOnly ? `「初期試作のみ」の${initialOnly}案は実用画面と Skill がなく、比較の対象外です。` : ""}</p>
-    <p><a target="_blank" rel="noopener" href="https://github.com/YanTKYS/itoman-design#agent-skills">Agent Skills の一覧と使い方 ↗</a>　Agent Skills は全${civicSystems.length}案が配布対象です（${skillRelease}。v0.1.0 は先頭の18案）。</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/YanTKYS/itoman-design#agent-skills">Agent Skills の一覧と使い方 ↗</a>　全${civicSystems.length}案のうち、正式配布版 ${skillRelease} は${published}案です。${development ? `残りの${development}案は開発版です。` : ""}</p>
     <p class="research-note">用途・制約と比較の判断例は個人研究での設計上の見立てです。利用者調査は行っていません。</p>
     <p class="share-notice" id="share-notice" role="status" hidden></p>
     <div class="finder" role="search" aria-label="統一デザインシステムを探す">

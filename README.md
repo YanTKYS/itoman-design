@@ -4,7 +4,7 @@
 
 [**比較サイト**](https://yantkys.github.io/itoman-design/#systems) · [Agent Skills](#agent-skills) · [Releases](https://github.com/YanTKYS/itoman-design/releases)
 
-糸満の海や暮らしに着想を得た、個人による非公式の行政 UI デザイン研究です。**25案・実用100画面**を比べ、選んだ案の設計を自分の Web アプリに取り入れられます。
+糸満の海や暮らしに着想を得た、個人による非公式の行政 UI デザイン研究です。**30案・実用120画面**を比べ、選んだ案の設計を自分の Web アプリに取り入れられます。
 
 ## 同じ場面、ふたつの意匠
 
@@ -46,16 +46,16 @@
 
 [3か月の集計を読み比べる →](https://yantkys.github.io/itoman-design/?compare=light,hare&scene=quarter#systems)
 
-[統一25案](https://yantkys.github.io/itoman-design/#systems)から自分で選ぶときは、用途や特徴で探し、各案の「比較に追加」から「2案を比較」へ。**「比較URLをコピー」** で共有できるのは2案の並びと場面だけです。入力や途中の操作は含まず、開くと開始条件に戻ります。
+[統一30案](https://yantkys.github.io/itoman-design/#systems)から自分で選ぶときは、用途や特徴で探し、各案の「比較に追加」から「2案を比較」へ。**「比較URLをコピー」** で共有できるのは2案の並びと場面だけです。入力や途中の操作は含まず、開くと開始条件に戻ります。
 
-[個別研究25案](https://yantkys.github.io/itoman-design/#collection)では、同じお知らせと相談予約を題材にした試作も見られます。[比較サイトの詳しい使い方](./docs/guide.md#比較サイト)
+[個別研究30案](https://yantkys.github.io/itoman-design/#collection)では、同じお知らせと相談予約を題材にした試作も見られます。[比較サイトの詳しい使い方](./docs/guide.md#比較サイト)
 
 ## Agent Skills
 
-各案の設計を、単独で使える `SKILL.md` にまとめました。**配布版の版番号は `v0.3.0`** です。一覧の案名から設計画面と出典、Skill 名から設計指示を開けます。用途と制約は個人研究での見立てです。
+各案の設計を、単独で使える `SKILL.md` にまとめました。**配布版の版番号は `v0.3.0`** です。正式配布版には先頭25案を収録しています。末尾の[追加5案](./docs/design-research.md#issue-99)は開発版で、各フォルダーから単独で参照できます。一覧の案名から設計画面と出典、Skill 名から設計指示を開けます。用途と制約は個人研究での見立てです。
 
 <details>
-<summary><strong>全25案の用途・制約・Skill を見る</strong></summary>
+<summary><strong>全30案の用途・制約・Skill を見る</strong></summary>
 
 | 案・Skill | 用途の例と制約 |
 | --- | --- |
@@ -84,6 +84,11 @@
 | [荒崎の先端](https://yantkys.github.io/itoman-design/systems/?theme=arasaki&view=guide)<br>[`itoman-arasaki-ui`](./skills/itoman-arasaki-ui/SKILL.md) | **終点が分かりにくい申請や処理状況の確認**<br>手順が分岐すると一本の道のりで表しにくい。 |
 | [日日のこよみ](https://yantkys.github.io/itoman-design/systems/?theme=koyomi&view=guide)<br>[`itoman-koyomi-ui`](./skills/itoman-koyomi-ui/SKILL.md) | **カレンダーで日付から予約・期限・受付を探す場面**<br>日付を持たない情報や多数の照合には向かない。旧暦は参考表示。 |
 | [三村のハーレー](https://yantkys.github.io/itoman-design/systems/?theme=hare&view=guide)<br>[`itoman-hare-ui`](./skills/itoman-hare-ui/SKILL.md) | **複数の窓口の条件や処理状況の比較**<br>比較対象が多いと同時に見渡せない。段階の並びは試作の見立て。 |
+| [イノーの内と外](https://yantkys.github.io/itoman-design/systems/?theme=ino&view=guide)<br>[`itoman-ino-ui`](./skills/itoman-ino-ui/SKILL.md) | **検索漏れや集計範囲の点検**（開発版）<br>母数が不明な検索や、対象外の件数も非公開の業務には不向き。 |
+| [港の旗じるし](https://yantkys.github.io/itoman-design/systems/?theme=hata&view=guide)<br>[`itoman-hata-ui`](./skills/itoman-hata-ui/SKILL.md) | **同じ一覧を一件ずつ読み合わせる作業**（開発版）<br>印は一時的で、承認記録や複数人の引き継ぎには使えません。 |
+| [南山の石列](https://yantkys.github.io/itoman-design/systems/?theme=nanzan&view=guide)<br>[`itoman-nanzan-ui`](./skills/itoman-nanzan-ui/SKILL.md) | **少数の実数と状態の分布を読む一覧**（開発版）<br>件数が膨大な場合は一片ずつ追えません。割合の比較には不向きです。 |
+| [南浜の夕映え](https://yantkys.github.io/itoman-design/systems/?theme=yuhi&view=guide)<br>[`itoman-yuhi-ui`](./skills/itoman-yuhi-ui/SKILL.md) | **新着確認と経緯の追跡を行き来する作業**（開発版）<br>法定の順序や前提のある工程は反転できません。 |
+| [糸満の包み](https://yantkys.github.io/itoman-design/systems/?theme=tsutsumi&view=guide)<br>[`itoman-tsutsumi-ui`](./skills/itoman-tsutsumi-ui/SKILL.md) | **複数のまとまりから必要な明細を選ぶ画面**（開発版）<br>常に全項目の突き合わせが必要な業務では開閉が負担です。 |
 
 </details>
 
@@ -109,7 +114,7 @@ https://github.com/YanTKYS/itoman-design/blob/v0.3.0/skills/itoman-seimon-ui/SKI
 
 ## ライセンス
 
-比較サイトのソースコード、個別25案・統一25案の実装と設計資料（README を含む）、25件の `SKILL.md` のうち、著作者が許諾できる部分に [MIT License](./LICENSE) を適用します。糸満市の公式デザイン・事業ではなく、市の承認や第三者の権利の許諾を意味しません。
+比較サイトのソースコード、個別30案・統一30案の実装と設計資料（README を含む）、30件の `SKILL.md` のうち、著作者が許諾できる部分に [MIT License](./LICENSE) を適用します。糸満市の公式デザイン・事業ではなく、市の承認や第三者の権利の許諾を意味しません。
 
 - Skill はコピー・改変・商用利用・再配布ができます。各フォルダーにルートと同じ `LICENSE` を同梱し、`SKILL.md` に `license: MIT` を記載しています。複製物や実質的な部分には著作権表示と許諾文（`LICENSE` 全文）を残してください。
 - Skill からコードや素材などを取り込んだ場合は、配布する HTML のコメントや同梱ファイルなどに同じ全文を残してください。適用先アプリ全体を MIT に変更する必要はありません。
@@ -119,4 +124,5 @@ https://github.com/YanTKYS/itoman-design/blob/v0.3.0/skills/itoman-seimon-ui/SKI
 - [README 用の画像](./docs/images/readme/)。表紙は比較サイトの配色と波の印から着想し、帆掛け舟と海を SVG で新たに描きました。6点の WebP は、上の各比較リンクと同じ場面をローカルの Chromium で開き、架空データの試作部分を撮影したものです。ポータルと集計は上部を抜粋しています。既存の図版を含むため、画像の転載・再配布には別途権利の確認が必要です。いずれも Skill 専用 ZIP には含めません。
 - リポジトリの共有用画像 `docs/images/social-preview.png`。
 - 地域的な着想の出典として参照した糸満市などの外部資料、引用、第三者の著作物。出典へのリンクは転載・再配布の許諾を意味しません。利用時は各資料の条件を確認してください。
-- `assets/` と `systems/` の図版（SVG 20点・WebP 13点）およびソース内のインライン SVG。試作用に制作した記録があり、自作と記載された SVG もありますが、素材ごとに MIT で再配布を許諾できる根拠までは確認できていません。AI 生成の有無や生成時の利用条件も個別に特定できず、著作権や再配布権の有無は断定しません。図版は各 Skill に同梱していません。
+- [追加5案のSVG](./assets/coast/)は、Codex が基本図形とパスを組み合わせて制作しました。[画面見本](./docs/images/coast/)はその図版を含むローカルの試作を Chromium で撮影したものです。外部資料の写真や図版は使用していません。どちらもサイトでの研究紹介用で、MIT の許諾と Skill の同梱対象から除外します。
+- `assets/` と `systems/` の図版（既存の SVG 20点・WebP 13点）およびソース内のインライン SVG。試作用に制作した記録があり、自作と記載された SVG もありますが、素材ごとに MIT で再配布を許諾できる根拠までは確認できていません。AI 生成の有無や生成時の利用条件も個別に特定できず、著作権や再配布権の有無は断定しません。図版は各 Skill に同梱していません。

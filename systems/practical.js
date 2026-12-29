@@ -174,6 +174,9 @@ const practical = (() => {
     searchResults,
     isChecking: () => checking,
   });
+  const coastal = createCoastApplied({
+    fields, posts, cases, labels, statuses, filter, draft, pageSize, stats, error, displayValue, formGroups,
+  });
   const isAdded = () => Boolean(theme.kimiOpus || theme.revisit);
   const ext = () => (isAdded() ? added : studies);
   const emptyDraft = { ...draft };
@@ -328,6 +331,8 @@ const practical = (() => {
     const updates = `<section>${heading}${categories}${id === "glass" ? intro : ""}${news}</section>`;
     let layout = `${id === "alley" ? intro : ""}
           ${id === "tree" || id === "market" ? updates : newsFirst ? updates + paths : paths + updates}`;
+    if (theme.coast)
+      layout = coastal.portal(id, { articles, paths, categories, heading });
     if (isAdded())
       layout = added.portal(id, { links, articles, categories, news, paths, updates, layout });
     return (
@@ -346,6 +351,7 @@ const practical = (() => {
     return null;
   }
   function formGroups(id) {
+    if (id === "yuhi" && coast.reverse("apply")) return formGroups().reverse();
     if (id === "suisha")
       return [
         ["相談内容と時間", ["field", "time"]],
@@ -396,7 +402,7 @@ const practical = (() => {
         ? `<input type="text" inputmode="numeric" autocomplete="off" ${attrs}>`
         : `<select ${attrs}><option value="">選んでください</option>${options[name].map((opt, i) => `<option value="${i}" ${draft[name] === String(i) ? "selected" : ""}>${optionText(name, opt, i)}</option>`).join("")}</select>`;
     return `<div class="form-row"><label for="request-${name}">${labels[name]}${name === "people" ? "（1〜5人）" : ""}</label>
-      <div>${control}<span class="invalid" id="err-${name}">${issue}</span></div></div>`;
+      <div>${control}${theme.id === "hata" ? coastal.fieldFlag(name) : ""}<span class="invalid" id="err-${name}">${issue}</span></div></div>`;
   }
   function recap(id) {
     return `<dl class="receipt">${formGroups(id)
@@ -464,6 +470,7 @@ const practical = (() => {
   }
   function formGuide(id) {
     const names = formGroups(id).flatMap(([, items]) => items);
+    if (theme.coast) return checking && id === "hata" ? "" : coastal.guidance(id, names);
     if (isAdded()) return added.application(id, names, checking);
     if (theme.exploration)
       return studies.application(
@@ -531,9 +538,9 @@ const practical = (() => {
       );
     const blocks = formGroups(id)
       .map(
-        ([title, names], i) => `
+        ([title, names], i) => coastal.group(id, title, names, `
       <fieldset><legend>${id === "blue" ? `<span>${i + 1}</span>${title}<small class="step-status"></small>` : title}</legend>
-      ${formContent(id, names)}</fieldset>`,
+      ${formContent(id, names)}</fieldset>`),
       )
       .join("");
     return (
@@ -542,7 +549,7 @@ const practical = (() => {
         "すべての項目が必須です。架空の内容でお試しください。",
       ) +
       `<form id="request" class="work-area" novalidate>
-        ${secondStudy || theme.exploration || isAdded() ? '<div class="form-guide" aria-live="polite"></div>' : ""}
+        ${secondStudy || theme.exploration || theme.coast || isAdded() ? '<div class="form-guide" aria-live="polite"></div>' : ""}
         <div class="form-blocks">${blocks}</div>
         <aside>${id === "horizon" ? '<h2>入力中の控え</h2><div id="draft-summary">' + recap() + "</div>" : ""}
           <p role="alert" class="invalid" id="error-count"></p>
@@ -550,7 +557,7 @@ const practical = (() => {
       </form>`
     );
   }
-  function updateFeedback(form) {
+  function updateFeedback(form, submitting = false) {
     const guide = form.querySelector(".form-guide");
     if (guide) guide.innerHTML = formGuide(theme.id);
     // 入力中の案内と同時に、値が入っている欄にも理由を表示する。
@@ -561,6 +568,7 @@ const practical = (() => {
       // 日時のラジオボタンは、同じ名前の選択肢全体を1項目として扱う。
       const issues = new Map();
       for (const item of step.elements) {
+        if (item.hasAttribute("data-flag")) continue;
         if (!issues.has(item.name)) issues.set(item.name, error(item.name));
         if (updateErrors)
           item.setAttribute(
@@ -584,6 +592,8 @@ const practical = (() => {
     }
     form.querySelector("#error-count").textContent =
       validated && count ? `${count}項目を確認してください。` : "";
+    if (theme.id === "tsutsumi") coastal.feedback(form, validated, submitting);
+    if (theme.id === "hata") coast.recount(form);
     if (isAdded()) added.feedback(form);
     return count === 0;
   }
@@ -626,6 +636,7 @@ const practical = (() => {
       <label>状態を変更<select id="status-${c.id}">${statuses.map((label, i) => `<option value="${i}" ${i === (c.pendingStatus ?? c.status) ? "selected" : ""}>${label}</option>`).join("")}</select></label>
       <button class="primary" data-save="${c.id}">状態を反映</button>
     </div>`;
+    if (id === "hata") return coastal.officeRow(c, statusBadge(c.status), toggle, detail);
     if (isAdded()) {
       const own = added.row(c, id, toggle, detail);
       if (own) return own;
@@ -687,6 +698,8 @@ const practical = (() => {
   }
   function caseList(id, visible, rows) {
     const entries = (items) => items.map((c) => officeRow(c, id)).join("");
+    if (id === "hata") return entries(visible);
+    if (id === "tsutsumi") return coastal.monthly(visible, group => caseTable(entries(group)));
     if (isAdded()) return added.office(id, visible, rows, entries);
     if (theme.exploration) return studies.office(id, visible, rows, entries);
     if (id === "alley") return `<div class="trail">${entries(visible)}</div>`;
@@ -768,10 +781,14 @@ const practical = (() => {
         )
         .join("");
     if (id === "hedge") return `<div class="cases">${entries(visible)}</div>`;
-    return `<table><caption>相談申請の受付台帳</caption><thead><tr><th>受付番号</th><th>受付日</th><th>分野</th><th>担当・方法</th><th>状態</th><th>操作</th></tr></thead>${entries(visible)}</table>`;
+    return caseTable(entries(visible));
+  }
+  function caseTable(body) {
+    return `<table><caption>相談申請の受付台帳</caption><thead><tr><th>受付番号</th><th>受付日</th><th>分野</th><th>担当・方法</th><th>状態</th><th>操作</th></tr></thead>${body}</table>`;
   }
 
   function officeSummary(id, rows, found) {
+    if (theme.coast) return coastal.summary(id, rows);
     if (isAdded()) return added.summary(id, rows, found);
     if (id === "casebook") return studies.shelf();
     if (id === "alley") {
@@ -815,6 +832,7 @@ const practical = (() => {
     const rows = found.filter(
       (c) => filter.status === -1 || c.status === filter.status,
     );
+    if (id === "yuhi" && coast.reverse("office")) rows.reverse();
     const start = filter.page * pageSize;
     const visible = rows.slice(start, start + pageSize);
     const pages = Math.ceil(rows.length / pageSize);
@@ -874,8 +892,9 @@ const practical = (() => {
     };
   }
   function trend(rows) {
-    const series = months
-      .slice(-filter.period)
+    const axis = months.slice(-filter.period);
+    if (theme.id === "yuhi" && coast.reverse("dashboard")) axis.reverse();
+    const series = axis
       .map((m) => stats(rows.filter((c) => c.month === m)));
     const max = Math.max(...series.map((s) => s.total));
     return `<section class="trend"><h2>月別の受付と完了</h2>
@@ -885,9 +904,9 @@ const practical = (() => {
           (
             s,
             i,
-          ) => `<div class="column" role="img" aria-label="${7 - filter.period + i}月、受付${s.total}件、完了${s.counts[1]}件">
+          ) => `<div class="column" role="img" aria-label="${axis[i]}月、受付${s.total}件、完了${s.counts[1]}件">
         <div class="pair">${[s.total, s.counts[1]].map((n) => `<div style="--measure:${(n / max) * 100}%"><span>${n}</span></div>`).join("")}</div>
-        <strong>${7 - filter.period + i}月</strong></div>`,
+        <strong>${axis[i]}月</strong></div>`,
         )
         .join("")}
       </div></section>`;
@@ -1000,6 +1019,7 @@ const practical = (() => {
             .join("")}</tbody></table>
         </section>`,
     };
+    if (theme.coast) return coastal.dashboard(id, rows, total, parts);
     return isAdded()
       ? added.dashboard(id, parts)
       : Object.values(parts).join("");
@@ -1051,6 +1071,7 @@ const practical = (() => {
     updateFeedback(form);
     form.oninput = (event) => {
       const control = event.target;
+      if (control.hasAttribute("data-flag")) return;
       if (id === "casebook" && control.name === "field") {
         switchDraft(control.value);
         refresh("#request-field");
@@ -1060,6 +1081,16 @@ const practical = (() => {
         [draft.date, draft.time] = control.value.split("-");
         form.querySelector(".lit-choice").textContent = appointmentText();
       } else draft[control.name] = control.value.normalize("NFKC").trim();
+      if (id === "hata") {
+        const mark = form.querySelector(`[data-flag="field${control.name}"]`);
+        mark.checked = false;
+        coast.invalidate(mark.dataset.flag);
+        mark.dataset.version = displayValue(control.name);
+        if (control.name === "way") {
+          coast.invalidate("fielddevice");
+          coast.invalidate("fieldroom");
+        }
+      }
       if (id === "tree" && control.name === "field")
         form.querySelector("#assigned").textContent = assignment();
       if (control.name === "way") {
@@ -1073,7 +1104,7 @@ const practical = (() => {
     form.onsubmit = (event) => {
       event.preventDefault();
       validated = true;
-      if (!updateFeedback(form)) {
+      if (!updateFeedback(form, true)) {
         const priority =
           id === "watch" && form.querySelector("[data-return-field]");
         if (priority) form.elements[priority.dataset.returnField].focus();
@@ -1099,6 +1130,7 @@ const practical = (() => {
       root.querySelector("#saved").textContent = message;
       if (id === "market") rememberNotices(list);
       list.innerHTML = resultList(id);
+      if (id === "hata") coast.recount(list);
       if (focus) list.querySelector(focus).focus();
     }
     function clearPage() {
@@ -1119,6 +1151,7 @@ const practical = (() => {
       search.focus();
     };
     list.onchange = (event) => {
+      if (event.target.hasAttribute("data-flag")) return;
       const current = cases.find((c) => c.id === filter.selected);
       current.pendingStatus = Number(event.target.value);
       if (id === "casebook")
@@ -1140,7 +1173,12 @@ const practical = (() => {
       const button = event.target.closest("button");
       if (!button) return;
       const data = button.dataset;
-      if (data.keep) {
+      if (data.order === "office") {
+        if (button.getAttribute("aria-pressed") === "true") return;
+        coast.turn("office");
+        clearPage();
+        update('[data-order][aria-pressed="true"]');
+      } else if (data.keep) {
         const c = cases.find((row) => row.id === data.keep);
         if (studies.working.has(c)) studies.working.delete(c);
         else studies.working.add(c);
@@ -1266,7 +1304,10 @@ const practical = (() => {
     if (id === "lens") mountLenses();
     function refresh(selector) {
       render(screen, view, id);
-      screen.querySelector(selector).focus();
+      const target = screen.querySelector(selector);
+      const packet = target.closest(".packet");
+      if (packet) packet.open = true;
+      target.focus();
     }
     if (view === "dashboard" && id === "alley") {
       for (const section of root.querySelectorAll(
@@ -1281,12 +1322,19 @@ const practical = (() => {
     }
     if (view === "dashboard" && id === "watch")
       root.querySelector(".comparison h2").tabIndex = -1;
+    if (theme.coast) coast.bind(root);
     if (view === "apply") bindForm(root, id, refresh);
     if (view === "office") bindOffice(root, id);
     root.onclick = (event) => {
       const button = event.target.closest("button");
       if (!button) return;
       const data = button.dataset;
+      if (data.order && view !== "office") {
+        if (button.getAttribute("aria-pressed") === "true") return;
+        coast.turn(data.order);
+        refresh('[data-order][aria-pressed="true"]');
+        return;
+      }
       if (theme.exploration && studies.handle(data, refresh, view)) return;
       if (isAdded() && added.handle(data, refresh, view, id)) return;
       if (button.hasAttribute("data-paths")) {
@@ -1325,7 +1373,11 @@ const practical = (() => {
     };
   }
   function applyStatus(c, next) {
-    if (next !== c.status) c.previousStatus = c.status;
+    if (next !== c.status) {
+      c.previousStatus = c.status;
+      coast.invalidate("case"+c.id);
+      coast.invalidate("month"+c.month);
+    }
     c.status = next;
     delete c.pendingStatus;
   }

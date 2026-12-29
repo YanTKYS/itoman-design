@@ -1,6 +1,6 @@
-# 個別デザイン研究25案
+# 個別デザイン研究30案
 
-同じお知らせ3件と相談予約を題材に、糸満の風景や暮らしから、情報の並べ方や選択の手順を考えました。たとえば同じ大綱引でも、「綱の結び」は日付と記事を一列につなぎ、「大綱」は二つの予約条件を結ぶ操作に生かしています。最後の5案は、Kimi K3 の事前提案をもとに Opus が地域資料を確認し、設計・実装した分業による試作です。
+同じお知らせ3件と相談予約を題材に、糸満の風景や暮らしから、情報の並べ方や選択の手順を考えました。たとえば同じ大綱引でも、「綱の結び」は日付と記事を一列につなぎ、「大綱」は二つの予約条件を結ぶ操作に生かしています。21〜25番目の案は、Kimi K3 の事前提案をもとに Opus が地域資料を確認し、設計・実装した分業による試作です。
 
 案名から試作を開けます。詳しい意図と用途は[比較サイトの研究ノート](https://yantkys.github.io/itoman-design/#research)にあります。出典は着想の手掛かりで、画面は個人の創作です。[利用条件と対象外の素材](../README.md#ライセンス)もご確認ください。
 
@@ -31,6 +31,11 @@
 | [海ぶどうの房](https://yantkys.github.io/itoman-design/?design=ko-budo) | 海ぶどうの茎・房・粒 | 件名から日付・本文の一文ずつへ段階的に開き、選んだ粒を器に集めて確認 | Kimi K3（発案）／Opus（設計・実装） | [県「糸満圏域 総合水産基盤整備事業計画」](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/011/051/itomankeniki.pdf)、[琉球新報（市内の海ぶどう養殖業者）](https://ryukyushimpo.jp/news/entry-1068299.html) |
 | [与座の水車](https://yantkys.github.io/itoman-design/?design=ko-suisha) | 与座川の水車 | 内輪と外輪の放射状選択を頂点の水口にそろえ、一覧表示にも切り替え可能 | Kimi K3（発案）／Opus（設計・実装） | [琉球新報（与座地区のガイドツアー）](https://ryukyushimpo.jp/news/prentry-202165.html) |
 | [荒崎の先端](https://yantkys.github.io/itoman-design/?design=ko-arasaki) | 沖縄本島最南端にあたる荒崎の海岸線 | 海岸線のつまみで進み、未回答の地点で止まり、先端で手続きが終わる | Kimi K3（発案）／Opus（設計・実装） | [文化遺産オンライン（喜屋武海岸及び荒崎海岸）](https://online.bunka.go.jp/heritages/region/47/47210)、[県「沖縄戦跡国定公園」](https://www.pref.okinawa.jp/kurashikankyo/shizenseibutsu/1004705/1004711.html) |
+| [イノーの内と外](https://yantkys.github.io/itoman-design/?design=c-ino) | 米須山城海岸のリーフとイノー | 選んだ範囲と、そこから外れた量を並べる。 | Codex | [自然景勝地めぐりコース](https://www.city.itoman.lg.jp/site/kankou-navi/15693.html) |
+| [港の旗じるし](https://yantkys.github.io/itoman-design/?design=c-hata) | 旧正月の糸満漁港の大漁旗 | 一つずつ自分で点検し、業務の状態と分けて印を付ける。 | Codex | [海人のまちめぐりコース](https://www.city.itoman.lg.jp/site/kankou-navi/15728.html) |
+| [南山の石列](https://yantkys.github.io/itoman-design/?design=c-nanzan) | 南山城跡の石垣 | 一つの単位に一つの小片を割り当て、まとまりごとに数える。 | Codex | [歴史散策めぐりコース](https://www.city.itoman.lg.jp/site/kankou-navi/15698.html) |
+| [南浜の夕映え](https://yantkys.github.io/itoman-design/?design=c-yuhi) | 南浜公園の夕陽 | どちらの端から読むかを自分で決める。 | Codex | [自然景勝地めぐりコース](https://www.city.itoman.lg.jp/site/kankou-navi/15693.html) |
+| [糸満の包み](https://yantkys.github.io/itoman-design/?design=c-tsutsumi) | おにぎりを包む名物かまぼこ「ばくだん」 | 閉じても中身を判断できる要約を残す。 | Codex | [いとまんの特産品・名産品](https://www.city.itoman.lg.jp/site/kankou-navi/15968.html) |
 
 日日のこよみの曜日・旧暦は、架空のお知らせの日付を2026年とみなした参考表示です。
 
@@ -89,3 +94,62 @@ Issue #55 で、5案を統一デザインシステムの初期試作（市民向
 ## 追加7案の Agent Skills（Issue #65）
 
 実用画面の洗練（Issue #61）と目的別の選び方の更新（Issue #63）を経て、7案の設計原則と適用範囲を [独立した Skill](../README.md#agent-skills) にまとめました。全25案で[独立適用検証](./skill-validation.md)を終え、v0.2.0 で追加7案を配布対象に加えました（v0.1.0 は既存18案）。
+
+## Issue 99
+
+### 境界、点検、単位、順序、要約を比べる5案
+
+既存25案で扱ってきた条件解除、下書きの保持、複数の進捗比較、時系列、表示密度と照らし合わせ、同じ素材を飾りに使うだけでは試せない操作を選びました。上表の糸満市「いとまん観光なび」で地名・行事・名物との関係を確認しました。以下の設計名と操作の意味付けは Codex による創作で、資料の記述や市の推奨ではありません。図版は独自の幾何図形です。市の写真、図版、標章は使用していません。[出典・図版の利用条件](../README.md#mit-の対象外)を参照してください。
+
+個別研究では3件のお知らせと相談予約から試せます。統一案では同じ初期試作3画面と実用4画面に展開し、計30案・実用120画面になりました。下の見本は架空データでの表示例で、長い画面は上部を抜粋しました。
+
+#### イノーの内と外
+
+米須山城海岸のリーフとイノー遊びから、境界の両側を読む構成を考えました。「海ぶどうの房」が条件を一つずつ外すのに対し、こちらは条件を保ったまま対象外の規模を確かめます。個別研究では、開いた記事と閉じた記事の両方を数える構成です。
+
+- 検索漏れや集計範囲の点検に向きます。母数が不明な検索や、対象外の件数も非公開の業務には不向き。
+- 分野に含まれる記事と外れる記事を全6件から数えます。相談方法に応じて必要な欄と対象外の欄を分け、分岐前は未決定と示します。
+- 全96件から検索・分野・状態を通った件数とそれ以外を示します。集計期間の内外で受付と完了を数え、対象外ゼロも明記します。
+- [見本を開く](./images/coast/ino.webp) ・ [試作を操作する](https://yantkys.github.io/itoman-design/systems/?theme=ino&view=dashboard) ・ [設計指示](../skills/itoman-ino-ui/SKILL.md)
+
+#### 港の旗じるし
+
+糸満漁港で旧正月に漁船が掲げる大漁旗から、一件ごとに独立した印を着想しました。うみふぞーのように別の下書きを持たず、手元で見直した範囲を数えます。個別研究では、記事と予約条件を自分で点検する構成です。
+
+- 同じ一覧を一件ずつ読み合わせる作業に向きます。印は一時的で、承認記録や複数人の引き継ぎには使えません。
+- 表示中の記事ごとに点検し、分野を替えても印を保持します。欄の値を直すとその印を外し、条件が変わった欄は再点検します。
+- 今のページの点検数を示し、案件の状態を反映したらその印を外します。月単位で受付・完了を点検し、案件の更新月は再点検に戻します。
+- [見本を開く](./images/coast/hata.webp) ・ [試作を操作する](https://yantkys.github.io/itoman-design/systems/?theme=hata&view=office) ・ [設計指示](../skills/itoman-hata-ui/SKILL.md)
+
+#### 南山の石列
+
+南山城跡に残る石垣を手掛かりに、大きな塊を数えられる単位に分けました。三村のハーレーの共通目盛りと違い、一片が実際の一件に対応します。個別研究では、日付の小片から記事を開く構成です。
+
+- 少数の実数と状態の分布を読む一覧に向きます。件数が膨大な場合は一片ずつ追えません。割合の比較には不向きです。
+- 分野ごとの記事を一件一片にし、日付から直接開きます。一欄を一片として入力状況を示し、選んだ欄へ移ります。
+- 検索結果全体をページ別に積み、状態の分布を見てページを選びます。月別に一件一片で未処理・対応中・完了を示します。
+- [見本を開く](./images/coast/nanzan.webp) ・ [試作を操作する](https://yantkys.github.io/itoman-design/systems/?theme=nanzan&view=office) ・ [設計指示](../skills/itoman-nanzan-ui/SKILL.md)
+
+#### 南浜の夕映え
+
+南浜公園から眺める夕陽を一日の終点と見立て、終点からさかのぼる読み方を加えました。潮の輪郭の時系列を固定せず、読む向きを明示して切り替えます。個別研究では、最新と最古の記事のどちらからでも読める構成です。
+
+- 新着確認と経緯の追跡を行き来する作業に向きます。法定の順序や前提のある工程は反転できません。
+- 同じ分野の記事を新着順と古い順で読み替えます。相談内容と日時のどちらから選ぶかを入力途中でも替えられます。
+- 検索結果全体を受付日の順に並べ替え、先頭ページから読みます。期間を保って月別グラフを最新月側からも読めます。
+- [見本を開く](./images/coast/yuhi.webp) ・ [試作を操作する](https://yantkys.github.io/itoman-design/systems/?theme=yuhi&view=portal) ・ [設計指示](../skills/itoman-yuhi-ui/SKILL.md)
+
+#### 糸満の包み
+
+船上でも食べやすいようおにぎりをくるんだ糸満のかまぼこから、外側の要約と内側の明細を考えました。「西崎の結晶」で一覧全体の密度を替える操作と違い、必要なまとまりだけを開いて残せます。個別研究では、予約条件を畳んでも選んだ値を残す構成です。
+
+- 複数のまとまりから必要な明細を選ぶ画面に向きます。常に全項目の突き合わせが必要な業務では開閉が負担です。
+- 分野名・件数・最新日を残し、必要な記事群を開きます。入力値を要約に残し、不備のあるまとまりを確認時に開きます。
+- ページ内の月別件数と未完了数を残し、月ごとに台帳を開閉します。推移と分野別の表を独立して開き、総数は外側に保ちます。
+- [見本を開く](./images/coast/tsutsumi.webp) ・ [試作を操作する](https://yantkys.github.io/itoman-design/systems/?theme=tsutsumi&view=apply) ・ [設計指示](../skills/itoman-tsutsumi-ui/SKILL.md)
+
+#### 比較の方法
+
+9場面の開始条件を全案で共用します。記事からの申請と分野検索はポータル、入力不備・確認・変更は電子申請、未処理・検索は庁内業務、直近3か月と状態反映後はダッシュボードです。[記事の順序と要約](https://yantkys.github.io/itoman-design/?compare=yuhi,tsutsumi&scene=category#systems)、[点検とページ内訳](https://yantkys.github.io/itoman-design/?compare=hata,nanzan&scene=search#systems)、[集計範囲と進捗](https://yantkys.github.io/itoman-design/?compare=ino,glass&scene=updated#systems)を比較できます。点検印・開閉・順序の変更は比較URLに含めません。
+
+既存25案の独立適用検証に今回の5案は含まれません。記載した適性は設計上の見立てで、実機、支援技術での読み上げ、利用者による評価、他アプリへの適用は未検証です。

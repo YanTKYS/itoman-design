@@ -165,6 +165,36 @@ const selectionExamples = [
     tryIt:
       "担当を確認してから対応中へ変更し、絞り込みを解除して同じ受付を開き直します。",
   },
+  {
+    purpose: "read",
+    title: "記事を振り返る順番と範囲",
+    scene: "category",
+    candidates: [
+      ["yuhi", "古い記事から経緯をたどるなら。"],
+      ["tsutsumi", "分野の最新日を見て必要なまとまりだけ開くなら。"],
+    ],
+    tryIt: "すべての分野に戻し、古い順に切り替える操作と、分野ごとに開閉する操作を比べます。",
+  },
+  {
+    purpose: "list",
+    title: "検索結果を点検する",
+    scene: "search",
+    candidates: [
+      ["hata", "自分が点検した受付に一時的な印を残すなら。"],
+      ["nanzan", "状態の内訳から移動先のページを探すなら。"],
+    ],
+    tryIt: "一件に点検印を付けて別のページを開き、元に戻って印と状態の分布を見比べます。",
+  },
+  {
+    purpose: "compare",
+    title: "対象外の数と処理の割合",
+    scene: "updated",
+    candidates: [
+      ["ino", "集計から外れた期間の受付と完了も数えるなら。"],
+      ["glass", "対象期間の処理の進み具合を量で読むなら。"],
+    ],
+    tryIt: "集計期間を半年に広げ、期間外の件数と完了率の変化を見比べます。",
+  },
 ];
 
 function mountSelection(root, purposes, compare) {

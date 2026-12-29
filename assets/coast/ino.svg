@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
+  <path fill="#073e4b" d="M0 0h600v320H0z"/>
+  <path fill="#36aca3" d="M0 24Q240 221 600 27V320H0"/>
+  <path fill="#b2e6d4" d="M0 93Q200 170 317 146T600 65V320H0"/>
+  <path fill="#f9e5ba" d="M0 187Q100 220 308 198T600 115V320H0"/>
+  <path fill="#006765" d="M0 244Q260 341 600 181V320H0"/>
+  <path fill="none" stroke="#fff6cd" stroke-width="5" stroke-dasharray="7 13" d="M0 8Q235 194 600 9"/>
+  <g fill="#006765"><ellipse cx="183" cy="166" rx="42" ry="14"/><ellipse cx="370" cy="155" rx="18" ry="10"/><ellipse cx="411" cy="139" rx="12" ry="6"/></g>
+</svg>

@@ -5,6 +5,13 @@ const guidelines = {
   ...secondStudies.guides,
   ...kimiOpus.guides,
   ...revisit.guides,
+  ...Object.fromEntries(civicSystems.filter(s => s.coast).map(s => [s.id, {
+    source: s.source,
+    type: s.layout,
+    layout: s.principle + s.limit,
+    roles: s.observations.apply + s.observations.office,
+    uses: Object.values(s.observations),
+  }])),
   blue: {
     source: ["19766", "糸満市のシンボル・市の魚 タマン"],
     type: "ゴシック体。見出しは太く、入口と選択肢を左端でそろえます。8pxを単位に、選択肢は12px、別の工程は32px離します。",
@@ -123,10 +130,12 @@ themeToggle.onclick = () => {
 };
 if (practical.scenario) document.body.classList.add("in-pane");
 
-// 全案の説明欄に、その案の正式配布版 SKILL.md への入口を一つだけ示す。URL はカタログ（skillUrl）で決める。
+// 全案の説明欄に、その案の SKILL.md への入口を一つだけ示す。URL はカタログ（skillUrl）で決める。
 function skillNote() {
   const url = skillUrl(theme);
   if (!url) return "";
+  if (theme.development)
+    return `<p class="ko-pending">架空データによる試作。<a target="_blank" rel="noopener" href="${url}">開発版 Skill（${theme.skillFolder}）↗</a>　${skillRelease} には含まれません。</p>`;
   // 追加された版は、現在の配布タグとは別の歴史的な情報。
   const added = theme.addedIn ? `　${theme.addedIn} から配布対象です（v0.1.0 には含まれません）。` : "";
   return `<p class="ko-pending">架空データを使った研究用の試作です。<br><a target="_blank" rel="noopener" href="${url}">この案の Skill（${theme.skillFolder}）↗</a>　正式配布版 ${skillRelease} の SKILL.md を開きます。${added}</p>`;
@@ -182,7 +191,9 @@ function navigation() {
     <div><h2>${applied ? choices[view] + "の見どころ" : "市民と職員での使い分け"}</h2>
     <p>${applied ? theme.observations[view] : guide.roles}</p>
     <a data-view href="${destination(theme.id, view === "guide" ? "resident" : "guide")}">${view === "guide" ? "市民向けを試す" : "設計と部品を見る"} →</a></div>`;
-  screenRoot.className = addon
+  screenRoot.className = theme.coast
+    ? "coast " + theme.id
+    : addon
     ? addon.scope + " " + theme.id
     : theme.exploration
     ? "study exploration " + theme.id
@@ -255,6 +266,10 @@ function resident() {
   }
   const action =
     '<button class="primary" type="submit">予約内容を確認する <span aria-hidden="true">→</span></button>';
+  if (theme.coast)
+    return heading + `<form class="booking">${dateLine()}
+      ${selectBox("topic", "相談内容", services.map(s => s.name))}
+      ${selectBox("time", "希望時間", slots)}${action}</form>`;
   if (addon) return addon.booking(action);
   if (theme.exploration) return explorations.booking(action);
   if (secondStudy) return secondStudies.booking(action);
@@ -340,6 +355,9 @@ function visibleBookings() {
 }
 function staff() {
   const rows = visibleBookings();
+  if (theme.coast)
+    return banner("相談予約の管理", day + "　窓口受付分") +
+      `<div class="desk">${filters()}<section><h2 aria-live="polite">${states[state.filter] || "すべての予約"}　${rows.length}件</h2>${coast.staff(rows)}</section></div>`;
   if (addon) return addon.desk(rows);
   if (theme.exploration) return explorations.desk(rows);
   if (secondStudy) return secondStudies.desk(rows);
@@ -405,6 +423,8 @@ function renderScreen() {
     return;
   }
   screenRoot.innerHTML = { resident, staff, guide: guidePage }[view]();
+  if (theme.coast && view === "resident") coast.booking(screenRoot, theme.id);
+  if (theme.coast && view === "staff") coast.bind(screenRoot.querySelector(".desk"));
   if (theme.id === "lens") mountLenses();
   if (theme.id === "casebook") explorations.update();
 }
@@ -476,13 +496,23 @@ screenRoot.addEventListener("click", (event) => {
   if (Object.hasOwn(practical.views, view)) return;
   const button = event.target.closest("button");
   if (!button) return;
+  if (button.dataset.order === "staff") {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    coast.turn("staff");
+    renderScreen();
+    screenRoot.querySelector('[data-order][aria-pressed="true"]').focus();
+    return;
+  }
   if (addon?.handle(button)) return;
   if (theme.exploration && explorations.handle(button)) return;
   if (secondStudy && secondStudies.handle(button)) return;
   if (button.id === "edit") {
     state.reviewing = false;
     renderScreen();
-    screenRoot.querySelector("input:checked,select").focus();
+    const first = screenRoot.querySelector("input:checked,select");
+    const packet = first.closest(".packet");
+    if (packet) packet.open = true;
+    first.focus();
   } else if (button.hasAttribute("data-filter")) {
     state.filter = Number(button.dataset.filter);
     renderScreen();
