@@ -1,9 +1,15 @@
 # 変更履歴
 
-## [未公開]
+> v0.4.0 は配布準備中です。2026-12-30 は同版の準備日です。公開状況は [Releases](https://github.com/YanTKYS/itoman-design/releases) で確認できます。
 
-- [イノーの内と外、港の旗じるし、南山の石列、南浜の夕映え、糸満の包み](./docs/design-research.md#issue-99)を追加。個別研究30案・統一30案となり、実用120画面を同じ9場面で比較できます。
-- 目的別の判断例を18組に増やし、5案の独立した Agent Skills を追加しました。正式配布版 v0.3.0 は従来の25案です。
+## [0.4.0] - 2026-12-30
+
+[イノーの内と外、港の旗じるし、南山の石列、南浜の夕映え、糸満の包み](https://github.com/YanTKYS/itoman-design/blob/main/docs/design-research.md#issue-99)の5件を加え、全30案の Agent Skills を収録しました。糸満の風土に着想を得た個人の非公式研究です。
+
+- 各案の `metadata.version` は `0.4.0` です。既存25件の設計指示は v0.3.0 から変更していません。
+- Skill 専用 ZIP は30フォルダーの `SKILL.md` と MIT の `LICENSE`（計60ファイル）のみです。[図版や外部資料](https://github.com/YanTKYS/itoman-design#mit-の対象外)は含みません。
+- 比較サイトは個別研究30案・統一30案となり、実用120画面を同じ9場面で比較できます。目的別の判断例は18組です。
+- 追加5件は[既存25件の独立適用検証](https://github.com/YanTKYS/itoman-design/blob/main/docs/skill-validation.md)の対象外です。
 
 ## [0.3.0] - 2026-12-14
 

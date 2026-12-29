@@ -52,7 +52,10 @@
 
 ## Agent Skills
 
-各案の設計を、単独で使える `SKILL.md` にまとめました。**配布版の版番号は `v0.3.0`** です。正式配布版には先頭25案を収録しています。末尾の[追加5案](./docs/design-research.md#issue-99)は開発版で、各フォルダーから単独で参照できます。一覧の案名から設計画面と出典、Skill 名から設計指示を開けます。用途と制約は個人研究での見立てです。
+各案の設計を、単独で使える `SKILL.md` にまとめました。一覧の案名から設計画面と出典、Skill 名からこのブランチの設計指示を開けます。用途と制約は個人研究での見立てです。
+
+- **公開済み**　[Releases](https://github.com/YanTKYS/itoman-design/releases) で取得できる `v0.3.0` は先頭25案です。
+- **準備中**　次の配布版の版番号は `v0.4.0` です。末尾の[追加5案](./docs/design-research.md#issue-99)を含む全30案の `metadata.version` を `0.4.0` にそろえました。公開前に追加5案を試す場合は、一覧から対象のファイルを開き、[コミットを固定](./docs/guide.md#固定版を直接参照する)してください。
 
 <details>
 <summary><strong>全30案の用途・制約・Skill を見る</strong></summary>
@@ -92,7 +95,7 @@
 
 </details>
 
-**[青紋の固定版](https://github.com/YanTKYS/itoman-design/blob/v0.3.0/skills/itoman-seimon-ui/SKILL.md)を直接参照する例**　フォルダーのコピーは不要です。配布タグやコミットで固定した URL と適用範囲を一緒に指定します。
+**[青紋の固定版（公開済み v0.3.0）](https://github.com/YanTKYS/itoman-design/blob/v0.3.0/skills/itoman-seimon-ui/SKILL.md)を直接参照する例**　フォルダーのコピーは不要です。配布タグやコミットで固定した URL と適用範囲を一緒に指定します。
 
 ```text
 登録フォームに次の青紋を適用してください。
@@ -101,7 +104,9 @@ https://github.com/YanTKYS/itoman-design/blob/v0.3.0/skills/itoman-seimon-ui/SKI
 既存の保存処理と入力検証は維持してください。
 ```
 
-繰り返し使う場合は、[Releases](https://github.com/YanTKYS/itoman-design/releases) の Skill 専用 ZIP から必要なフォルダーを `LICENSE` ごとコピーします。[Claude Code・Codex への導入と更新](./docs/guide.md#skill-の導入と更新) · [ZIP の作成と確認](./docs/guide.md#skill-専用-zip-の作成)
+`v0.4.0` の公開を [Releases](https://github.com/YanTKYS/itoman-design/releases) で確認したら、例の `/blob/v0.3.0/` を `/blob/v0.4.0/` に差し替えて30案の配布版を参照できます。
+
+繰り返し使う場合は、公開済みの Skill 専用 ZIP から必要なフォルダーを `LICENSE` ごとコピーします。[Claude Code・Codex への導入と更新](./docs/guide.md#skill-の導入と更新) · [ZIP の作成と確認](./docs/guide.md#skill-専用-zip-の作成)
 
 ## 検証結果
 
