@@ -1,0 +1,384 @@
+/* 追加5案の個別研究・初期試作・実用画面 */
+.coast.ino {
+  --key: #006765;
+  --text: #113943;
+  --wash: #e1f5ef;
+  --radius: 12px;
+}
+.coast.hata {
+  --key: #9e2542;
+  --text: #272946;
+  --wash: #fff0e9;
+  --radius: 4px;
+}
+.coast.nanzan {
+  --key: #654425;
+  --text: #302b25;
+  --wash: #f4eedf;
+  --radius: 2px;
+}
+.coast.yuhi {
+  --key: #963616;
+  --text: #382634;
+  --wash: #fff0df;
+  --radius: 9px;
+}
+.coast.tsutsumi {
+  --key: #593676;
+  --text: #332540;
+  --wash: #f4eef9;
+  --radius: 18px;
+}
+.coast {
+  --page: #fffefc;
+  --secondary: #427397;
+  --surface: white;
+  --control: 6px;
+  --line: color-mix(in srgb, var(--key) 27%, white);
+  --accent: var(--key);
+  --pale: var(--wash);
+  color: var(--text);
+  accent-color: var(--key);
+  overflow-wrap: anywhere;
+}
+.coast :is(.banner, .designintro) {
+  background: var(--wash);
+  color: var(--text);
+}
+.coast .banner img {
+  width: 34%;
+  object-fit: cover;
+  align-self: stretch;
+  min-height: 136px;
+}
+.coast .banner > div {
+  flex: 1;
+}
+.coast .banner h1 {
+  color: var(--key);
+}
+.coast :is(.booking, .desk) {
+  padding: var(--space);
+}
+.coast .booking {
+  max-width: 640px;
+  margin: auto;
+  display: grid;
+  gap: 20px;
+}
+.coast .booking select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid var(--key);
+  border-radius: 5px;
+}
+.coast .notices details {
+  border-bottom: 1px solid var(--line);
+  padding-block: 14px;
+}
+.coast .notices p {
+  padding: 12px 0;
+}
+.coast :is(.portal-layout, .form-blocks) {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+}
+.coast.ino .portal-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+}
+.coast .form-blocks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+.coast #request fieldset {
+  border-top: 3px solid var(--key);
+  padding-top: 14px;
+}
+.coast #request legend {
+  padding-right: 12px;
+  margin: 0;
+  color: var(--key);
+}
+.coast .form-row {
+  position: relative;
+}
+.coast .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0;
+}
+.coast .filters button {
+  flex: auto;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  border-radius: var(--control);
+}
+.coast .filters [aria-pressed="true"] {
+  color: white;
+  background: var(--key);
+}
+.coast .metrics > div {
+  background: var(--wash);
+  border-radius: var(--radius);
+}
+.coast .metrics dd {
+  color: var(--key);
+}
+.coast .graphs > section {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.coast .categories {
+  margin-bottom: 16px;
+}
+.coast :is(.reading, .course, .courses, .flag-case) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px;
+}
+.coast :is(.reading, .course, .courses) button {
+  color: var(--key);
+  background: var(--surface);
+  border: 1px solid;
+  border-radius: var(--control);
+  min-height: 44px;
+  padding: 9px 14px;
+  font-weight: 700;
+}
+.coast :is(.reading, .course, .courses) button:hover {
+  background: var(--wash);
+}
+.coast .reading [aria-pressed="true"] {
+  color: white;
+  background: var(--key);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.coast .reading [aria-pressed="true"]:hover {
+  background: var(--text);
+}
+.coast .boundary {
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 16px 0;
+  background: var(--wash);
+}
+.coast .boundary > * {
+  flex: 1 1 11em;
+  padding: 16px;
+}
+.coast .boundary strong {
+  color: white;
+  background: var(--key);
+  border-inline-end: 4px double white;
+}
+.coast .check-total {
+  padding: 12px 16px;
+  background: var(--wash);
+  border-left: 5px solid var(--key);
+  margin-block: 14px;
+  font-size: 14px;
+}
+.coast .check-total strong {
+  font-size: 18px;
+  color: var(--key);
+}
+.coast label.check-flag {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  color: var(--key);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 4px 8px;
+  margin: 0;
+}
+.coast .check-flag input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.coast .check-flag:has(:checked) {
+  background: var(--wash);
+}
+.coast .flag-post {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+}
+.coast .flag-case {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  gap: 12px;
+}
+.coast .flag-case > button {
+  margin-left: auto;
+}
+.coast .flag-case :is(.case-detail, .detail) {
+  flex-basis: 100%;
+}
+.coast .course {
+  padding: 10px;
+  margin: 0 0 6px;
+  background: var(--wash);
+}
+.coast .course strong {
+  margin-right: auto;
+}
+.coast .course button {
+  flex: 1 0 6em;
+}
+.coast .course small {
+  display: block;
+  font-weight: 500;
+}
+.coast .courses button {
+  flex: 1 1 15em;
+  text-align: left;
+  padding: 8px;
+}
+.coast .courses [aria-current] {
+  background: var(--wash);
+  box-shadow: inset 0 0 0 2px var(--key);
+}
+.coast .stones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-block: 4px;
+}
+.coast .stones i {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 20px;
+  font: 700 13px system-ui;
+  border: 1px solid var(--key);
+}
+.coast .stone-key {
+  font-size: 14px;
+  margin: 16px 0 10px;
+}
+.coast .packet fieldset legend {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.coast .stone-0 {
+  background: white;
+}
+.coast .stone-1 {
+  background: var(--key);
+  color: white;
+}
+.coast .stone-2 {
+  background: #ffd18c;
+}
+.coast .packet {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: white;
+  padding: 0 16px 14px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+.coast .packet:not([open]) {
+  padding-bottom: 0;
+}
+.coast .packet > summary {
+  color: var(--key);
+  padding: 14px 18px;
+  margin: 0 -16px;
+  background: var(--wash);
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.coast .packet[open] > summary {
+  margin-bottom: 14px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.coast .values {
+  display: block;
+  margin-top: 5px;
+  font-weight: 500;
+}
+.coast .practical .post-title {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 6px 12px;
+  align-items: center;
+}
+.coast .post-title small {
+  justify-self: start;
+}
+.coast .post-title strong {
+  grid-row: 2;
+  grid-column: 1/3;
+}
+.coast .post-title b {
+  grid-column: 3;
+  grid-row: 1/3;
+}
+.coast .booking-tools:empty {
+  display: none;
+}
+@media (max-width: 920px) {
+  .coast .portal-layout,
+  .coast.ino .portal-layout,
+  .coast .form-blocks,
+  .coast .flag-post {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .coast .flag-post > label {
+    justify-self: start;
+  }
+  .coast .packet .graphs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .coast .banner img {
+    width: 24%;
+    min-height: 0;
+  }
+  .coast .banner > div {
+    padding: 18px 12px;
+  }
+  .coast .practical .work-area {
+    padding: 12px;
+  }
+  .coast .form-blocks {
+    gap: 12px;
+  }
+  .coast .filters button {
+    padding: 10px;
+  }
+  .coast .packet {
+    padding-inline: 9px;
+  }
+  .coast .packet > summary {
+    margin-inline: -9px;
+  }
+  .coast .reading button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+  .coast :is(.services, .booking, .metrics, .graphs) > * {
+    min-width: 0;
+  }
+}

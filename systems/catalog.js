@@ -1,10 +1,10 @@
 // 一覧と比較画面の両方で使う、統一デザインシステムの概要
 // 正式配布版のタグ。公開済みのタグだけを指定する。更新手順は docs/repository-settings.md を参照。
 const skillRelease = "v0.3.0";
-// 案の正式配布版 SKILL.md の URL。未配布（skill: false）や対応するフォルダーがない案は空文字を返す。
+// 案の SKILL.md の URL。未配布（skill: false）や対応するフォルダーがない案は空文字を返す。
 function skillUrl(design) {
   if (design.skill === false || !design.skillFolder) return "";
-  return `https://github.com/YanTKYS/itoman-design/blob/${skillRelease}/skills/${design.skillFolder}/SKILL.md`;
+  return `https://github.com/YanTKYS/itoman-design/blob/${design.development ? "main" : skillRelease}/skills/${design.skillFolder}/SKILL.md`;
 }
 const civicSystems = [
   {
@@ -720,5 +720,190 @@ const civicSystems = [
     use: "複数の窓口の条件や処理状況の比較",
     limit: "比較対象が多いと同時に見渡せない。段階の並びは試作の見立て。",
     palette: ["#a3282c", "#1d2a3a", "#eef3f8", "#1f4e8c"],
+  },
+  {
+    id: "ino",
+    name: "イノーの内と外",
+    en: "Reef Boundary",
+    original: "c-ino",
+    image: "../assets/coast/ino.svg",
+    coast: true,
+    skillFolder: "itoman-ino-ui",
+    development: true,
+    source: [
+      "15693",
+      "自然景勝地めぐりコース"
+    ],
+    motif: "米須山城海岸のリーフとイノー",
+    purposes: [
+      "compare",
+      "change"
+    ],
+    principle: "選んだ範囲と、そこから外れた量を並べる。",
+    overview: "米須山城海岸のリーフとイノー遊びから、境界の両側を読む構成を考えました。「海ぶどうの房」が条件を一つずつ外すのに対し、こちらは条件を保ったまま対象外の規模を確かめます。",
+    use: "検索漏れや集計範囲の点検",
+    limit: "母数が不明な検索や、対象外の件数も非公開の業務には不向き。",
+    palette: [
+      "#006765",
+      "#113943",
+      "#e1f5ef",
+      "#f2ae57"
+    ],
+    layout: "太字の数値を左右の面に置き、境に太い線を引きます。狭幅では対象を先に積みます。",
+    suite: "選んだ範囲と、そこから外れた量を並べる。 検索漏れや集計範囲の点検に。",
+    observations: {
+      portal: "分野に含まれる記事と外れる記事を全6件から数えます。",
+      apply: "相談方法に応じて必要な欄と対象外の欄を分け、分岐前は未決定と示します。",
+      office: "全96件から検索・分野・状態を通った件数とそれ以外を示します。",
+      dashboard: "集計期間の内外で受付と完了を数え、対象外ゼロも明記します。"
+    }
+  },
+  {
+    id: "hata",
+    name: "港の旗じるし",
+    en: "Harbour Flags",
+    original: "c-hata",
+    image: "../assets/coast/hata.svg",
+    coast: true,
+    skillFolder: "itoman-hata-ui",
+    development: true,
+    source: [
+      "15728",
+      "海人のまちめぐりコース"
+    ],
+    motif: "旧正月の糸満漁港の大漁旗",
+    purposes: [
+      "list",
+      "resume"
+    ],
+    principle: "一つずつ自分で点検し、業務の状態と分けて印を付ける。",
+    overview: "糸満漁港で旧正月に漁船が掲げる大漁旗から、一件ごとに独立した印を着想しました。うみふぞーのように別の下書きを持たず、手元で見直した範囲を数えます。",
+    use: "同じ一覧を一件ずつ読み合わせる作業",
+    limit: "印は一時的で、承認記録や複数人の引き継ぎには使えません。",
+    palette: [
+      "#9e2542",
+      "#272946",
+      "#fff0e9",
+      "#f3b540"
+    ],
+    layout: "見出しの下に点検数を太字で置き、各対象のすぐ隣に文字付きの印を配置します。",
+    suite: "一つずつ自分で点検し、業務の状態と分けて印を付ける。 同じ一覧を一件ずつ読み合わせる作業に。",
+    observations: {
+      portal: "表示中の記事ごとに点検し、分野を替えても印を保持します。",
+      apply: "欄の値を直すとその印を外し、条件が変わった欄は再点検します。",
+      office: "今のページの点検数を示し、案件の状態を反映したらその印を外します。",
+      dashboard: "月単位で受付・完了を点検し、案件の更新月は再点検に戻します。"
+    }
+  },
+  {
+    id: "nanzan",
+    name: "南山の石列",
+    en: "Stone Courses",
+    original: "c-nanzan",
+    image: "../assets/coast/nanzan.svg",
+    coast: true,
+    skillFolder: "itoman-nanzan-ui",
+    development: true,
+    source: [
+      "15698",
+      "歴史散策めぐりコース"
+    ],
+    motif: "南山城跡の石垣",
+    purposes: [
+      "progress",
+      "list"
+    ],
+    principle: "一つの単位に一つの小片を割り当て、まとまりごとに数える。",
+    overview: "南山城跡に残る石垣を手掛かりに、大きな塊を数えられる単位に分けました。三村のハーレーの共通目盛りと違い、一片が実際の一件に対応します。",
+    use: "少数の実数と状態の分布を読む一覧",
+    limit: "件数が膨大な場合は一片ずつ追えません。割合の比較には不向きです。",
+    palette: [
+      "#654425",
+      "#302b25",
+      "#f4eedf",
+      "#dc8b39"
+    ],
+    layout: "同じ寸法の小片を短い間隔で並べ、まとまりの間は広く空けます。内訳は文字でも併記します。",
+    suite: "一つの単位に一つの小片を割り当て、まとまりごとに数える。 少数の実数と状態の分布を読む一覧に。",
+    observations: {
+      portal: "分野ごとの記事を一件一片にし、日付から直接開きます。",
+      apply: "一欄を一片として入力状況を示し、選んだ欄へ移ります。",
+      office: "検索結果全体をページ別に積み、状態の分布を見てページを選びます。",
+      dashboard: "月別に一件一片で未処理・対応中・完了を示します。"
+    }
+  },
+  {
+    id: "yuhi",
+    name: "南浜の夕映え",
+    en: "Sunset Order",
+    original: "c-yuhi",
+    image: "../assets/coast/yuhi.svg",
+    coast: true,
+    skillFolder: "itoman-yuhi-ui",
+    development: true,
+    source: [
+      "15693",
+      "自然景勝地めぐりコース"
+    ],
+    motif: "南浜公園の夕陽",
+    purposes: [
+      "read",
+      "input"
+    ],
+    principle: "どちらの端から読むかを自分で決める。",
+    overview: "南浜公園から眺める夕陽を一日の終点と見立て、終点からさかのぼる読み方を加えました。潮の輪郭の時系列を固定せず、読む向きを明示して切り替えます。",
+    use: "新着確認と経緯の追跡を行き来する作業",
+    limit: "法定の順序や前提のある工程は反転できません。",
+    palette: [
+      "#963616",
+      "#382634",
+      "#fff0df",
+      "#eb9148"
+    ],
+    layout: "両端の名前を太字の切替ボタンに並べます。選んだ始点を下線と文字で示し、本文は一方向に流します。",
+    suite: "どちらの端から読むかを自分で決める。 新着確認と経緯の追跡を行き来する作業に。",
+    observations: {
+      portal: "同じ分野の記事を新着順と古い順で読み替えます。",
+      apply: "相談内容と日時のどちらから選ぶかを入力途中でも替えられます。",
+      office: "検索結果全体を受付日の順に並べ替え、先頭ページから読みます。",
+      dashboard: "期間を保って月別グラフを最新月側からも読めます。"
+    }
+  },
+  {
+    id: "tsutsumi",
+    name: "糸満の包み",
+    en: "Wrapped Summaries",
+    original: "c-tsutsumi",
+    image: "../assets/coast/tsutsumi.svg",
+    coast: true,
+    skillFolder: "itoman-tsutsumi-ui",
+    development: true,
+    source: [
+      "15968",
+      "いとまんの特産品・名産品"
+    ],
+    motif: "おにぎりを包む名物かまぼこ「ばくだん」",
+    purposes: [
+      "read",
+      "input"
+    ],
+    principle: "閉じても中身を判断できる要約を残す。",
+    overview: "船上でも食べやすいようおにぎりをくるんだ糸満のかまぼこから、外側の要約と内側の明細を考えました。「西崎の結晶」で一覧全体の密度を替える操作と違い、必要なまとまりだけを開いて残せます。",
+    use: "複数のまとまりから必要な明細を選ぶ画面",
+    limit: "常に全項目の突き合わせが必要な業務では開閉が負担です。",
+    palette: [
+      "#593676",
+      "#332540",
+      "#f4eef9",
+      "#ecaa79"
+    ],
+    layout: "太い要約と内側の明細を同じ輪郭で囲みます。見出しの余白を広くし、開閉記号を残します。",
+    suite: "閉じても中身を判断できる要約を残す。 複数のまとまりから必要な明細を選ぶ画面に。",
+    observations: {
+      portal: "分野名・件数・最新日を残し、必要な記事群を開きます。",
+      apply: "入力値を要約に残し、不備のあるまとまりを確認時に開きます。",
+      office: "ページ内の月別件数と未完了数を残し、月ごとに台帳を開閉します。",
+      dashboard: "推移と分野別の表を独立して開き、総数は外側に保ちます。"
+    }
   },
 ];

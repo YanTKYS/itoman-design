@@ -29,7 +29,7 @@ class FrontmatterLoader(yaml.SafeLoader):
 
 
 def catalog_names():
-    """配布済みの案（id → 名称）と、skill: false で未配布と明示した案の id を返す。"""
+    """Skill がある案（id → 名称・フォルダー）と、skill: false で未配布と明示した案の id を返す。"""
     # 静的な配列だけを読み、検証対象の JavaScript を実行しない。
     source = (ROOT / "systems/catalog.js").read_text(encoding="utf-8")
     array = source.partition("const civicSystems =")[2].strip().removesuffix(";")
@@ -40,12 +40,12 @@ def catalog_names():
         key = design["id"]
         if key in names or key in pending:
             raise ValueError(f"catalog.js の id が重複: {key}")
-        # 既定は配布済み。未配布は明示した場合だけ認め、値の誤記は通さない。
+        # 開発版も検査する。未配布は明示した場合だけ認め、値の誤記は通さない。
         released = design.get("skill", True)
         if not isinstance(released, bool):
             raise ValueError(f"catalog.js の skill は true か false で指定してください: {key}")
         if released:
-            names[key] = design["name"]
+            names[key] = (design["name"], design["skillFolder"])
         else:
             pending.add(key)
     return names, pending
@@ -153,7 +153,8 @@ def validate():
             raise ValueError(f"{src.name}: design-id {key} はカタログで未配布（skill: false）です")
         if key in owners:
             raise ValueError(f"design-id {key} が重複: {owners[key]}, {src.name}")
-        if key not in catalog or listed[src.name] != (key, catalog[key]):
+        listed_key, name = listed[src.name]
+        if listed_key != key or catalog.get(key) != (name, src.name):
             raise ValueError(f"{src.name}: design-id {key}、カタログ、README.md の対応が不正です")
         owners[key] = src.name
         versions.setdefault(version, []).append(src.name)
