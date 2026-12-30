@@ -137,7 +137,7 @@ function skillNote() {
   if (theme.development)
     return `<p class="ko-pending">架空データによる試作。<a target="_blank" rel="noopener" href="${url}">開発版 Skill（${theme.skillFolder}）↗</a>　${skillRelease} には含まれません。</p>`;
   // 追加された版は、現在の配布タグとは別の歴史的な情報。
-  const added = theme.addedIn ? `　${theme.addedIn} から配布対象です（v0.1.0 には含まれません）。` : "";
+  const added = theme.addedIn ? `　この案は ${theme.addedIn} から配布しています。` : "";
   return `<p class="ko-pending">架空データを使った研究用の試作です。<br><a target="_blank" rel="noopener" href="${url}">この案の Skill（${theme.skillFolder}）↗</a>　正式配布版 ${skillRelease} の SKILL.md を開きます。${added}</p>`;
 }
 
