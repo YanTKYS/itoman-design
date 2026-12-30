@@ -33,13 +33,10 @@ def release_notes(version):
 
 def prepare(output):
     folders = sorted(Path("skills").iterdir())
-    # validate-skills.py が形式・全案の版一致・フォルダー構成を検証済み。
+    # validate-skills.py が形式・全案とカタログの版一致・フォルダー構成を検証済み。
     skill = (folders[0] / "SKILL.md").read_text(encoding="utf-8")
     version = yaml.safe_load(skill.split("\n---\n", 1)[0])["metadata"]["version"]
     tag = f"v{version}"
-    readme = Path("README.md").read_text(encoding="utf-8")
-    if re.findall(r"配布版の版番号は `([^`]+)`", readme) != [tag]:
-        sys.exit(f"README.md の配布版の版番号を {tag} に合わせてください")
     notes = release_notes(version)
 
     files = [folder / name for folder in folders for name in ("SKILL.md", "LICENSE")]
