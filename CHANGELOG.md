@@ -1,6 +1,8 @@
 # 変更履歴
 
-> v0.4.0 は配布準備中です。2026-12-30 は同版の準備日です。公開状況は [Releases](https://github.com/YanTKYS/itoman-design/releases) で確認できます。
+## 比較サイトの更新 - 2026-12-30
+
+- 比較サイトの全30案から、[正式配布版 v0.4.0](https://github.com/YanTKYS/itoman-design/releases/tag/v0.4.0) の各 `SKILL.md` を直接開けるようにしました。README と導入ガイドの参照例・取得手順も同じ版に更新しました。
 
 ## [0.4.0] - 2026-12-30
 

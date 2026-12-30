@@ -1,6 +1,6 @@
 # GitHub の表示設定とリリース（管理者向け）
 
-About と Social preview は管理者が GitHub の設定画面で更新します。マージだけでは変わりません。v0.4.0 は配布準備中です。[正式リリース](#正式リリース)の手順で全30件の公開を確認してから、以下の説明と画像を反映してください。
+About と Social preview は管理者が GitHub の設定画面で更新します。マージだけでは変わりません。[v0.4.0](https://github.com/YanTKYS/itoman-design/releases/tag/v0.4.0) で全30件を正式配布しています。以下の説明と画像を設定画面で確認してください。
 
 ## About
 
@@ -24,6 +24,6 @@ About と Social preview は管理者が GitHub の設定画面で更新しま�
 2. GitHub の **Actions → Release skills → Run workflow** で **main** を選んで実行します。実行時のコミットに対して検証と ZIP 作成を行い、同名タグ・Release（ドラフトを含む）がなければタグを作成し、ドラフトに ZIP を添付して公開します。push だけでは公開されません。
 3. [Tags](https://github.com/YanTKYS/itoman-design/tags) の対象コミットが実行時の SHA と一致すること、[Releases](https://github.com/YanTKYS/itoman-design/releases) のタイトル・本文を確認します。添付の `itoman-design-skills-vX.Y.Z.zip` をダウンロードし、[ZIP の一覧確認](./guide.md#skill-専用-zip-の作成)で各案の `SKILL.md` と `LICENSE` だけが入っていることを確認します。
 
-4. Release の公開とタグの存在を確認してから、別の PR で `systems/catalog.js` 冒頭の `skillRelease` を新しいタグに更新します。その版に初めて収録された案は同時に `development: true` を外します。比較サイトの各案のリンクとギャラリーの版表記を確認し、README・使い方の固定参照と取得例、開発版・準備中の案内も更新します。公開前のタグを指定するとリンク切れになるため、手順 1 のリリース準備の PR では公開済みのタグを維持します。
+4. Release の公開とタグの存在を確認してから、別の PR で `systems/catalog.js` 冒頭の `skillRelease` を新しいタグに更新します。その版に初めて収録された案は `development: true` を外し、`addedIn` に初回の配布タグを記録します。比較サイトの各案のリンクとギャラリーの版表記を確認し、README・使い方の固定参照と取得例、開発版・準備中の案内も更新します。公開前のタグを指定するとリンク切れになるため、手順 1 のリリース準備の PR では公開済みのタグを維持します。
 
 失敗時は Actions の失敗ステップのログと Tags・Releases のドラフトや添付を確認してください。途中で作成されたタグやドラフトは残ります。同名のものがあると再実行も停止するため、状態を確認してから管理者が対応を判断します。

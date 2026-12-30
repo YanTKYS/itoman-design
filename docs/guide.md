@@ -25,7 +25,7 @@
 
 ### 版の選び方
 
-公開済みの v0.1.0 は一覧の先頭18案、v0.2.0 と v0.3.0 は美々の水平線〜三村のハーレーを加えた25案を収録しています。**全30案の v0.4.0 は配布準備中です。** 末尾の5案は v0.3.0 のタグ・ZIP には入っていません。
+**[正式配布版 v0.4.0](https://github.com/YanTKYS/itoman-design/releases/tag/v0.4.0) は全30案**を収録しています。v0.1.0 は一覧の先頭18案、v0.2.0 と v0.3.0 は美々の水平線〜三村のハーレーを加えた25案です。末尾の5案は v0.4.0 から利用できます。
 
 正式配布時は対象の全案で共通の版を使い、タグ `vX.Y.Z` と各 `SKILL.md` の `metadata.version`（`X.Y.Z`）をそろえます。配布版は [Releases](https://github.com/YanTKYS/itoman-design/releases) から入手します。コピー後も取得版を確認できますが、版番号だけでは独自変更や更新の有無は分かりません。タグ以外から取得した場合はコミット SHA も控えてください。
 
@@ -33,14 +33,14 @@
 
 フォルダーのコピーは不要です。[一覧](../README.md#agent-skills)で選んだ `SKILL.md` を GitHub で開き、`y` キーでコミットを固定した URL にして、適用範囲と一緒に指定します。ブランチ選択メニューの「Tags」で配布版を選んでから、対象の `SKILL.md` を開く方法もあります。
 
-たとえば「港の旗じるし」は `skills/itoman-hata-ui/SKILL.md` です。公開前はコミットを固定し、v0.4.0 の公開後は「Tags」で `v0.4.0` を選んでから同じファイルを開けます。
+比較サイトでは各案の「設計と部品」にある「この案の Skill」から正式配布版を直接開けます。たとえば[港の旗じるしの設計画面](https://yantkys.github.io/itoman-design/systems/?theme=hata&view=guide)からは [v0.4.0 の itoman-hata-ui](https://github.com/YanTKYS/itoman-design/blob/v0.4.0/skills/itoman-hata-ui/SKILL.md) に移動します。
 
 ### フォルダーをコピーする
 
 リポジトリまたは展開した Skill 専用 ZIP の `skills/` から、使う案を `LICENSE` ごとコピーします。初回導入では対象プロジェクトのルートから一時ディレクトリに取得し、表示されたコミット SHA を控えます（Bash）。
 
 ```sh
-tag=v0.3.0  # 公開済みの25案。全30案は公開確認後に tag=v0.4.0 を指定
+tag=v0.4.0
 src=$(mktemp -d)
 git clone --depth 1 --branch "$tag" https://github.com/YanTKYS/itoman-design.git "$src"
 git -C "$src" rev-parse HEAD
@@ -72,26 +72,26 @@ cp -R "$src/skills/itoman-seimon-ui" .agents/skills/
 
 ### Skill 専用 ZIP の作成
 
-ダウンロード済みの ZIP は、保存先で `unzip -Z1 itoman-design-skills-v0.3.0.zip` のように指定して一覧を確認できます。ファイル名は取得した版に合わせてください。
+ダウンロード済みの ZIP は、保存先で `unzip -Z1 itoman-design-skills-v0.4.0.zip` のように指定して一覧を確認できます。ファイル名は取得した版に合わせてください。
 
 配布版の ZIP を手元で作る場合は、公開済みの対象タグをチェックアウトし、リポジトリ直下で次を実行します。出力先はリポジトリの外です。一覧ではディレクトリを除きます。
 
 ```sh
-tag=v0.3.0  # 公開確認後に全30案を取得した場合は tag=v0.4.0
+tag=v0.4.0
 git archive --format=zip --output="../itoman-design-skills-$tag.zip" "refs/tags/$tag" \
   'skills/itoman-*-ui/SKILL.md' 'skills/itoman-*-ui/LICENSE'
 unzip -Z1 "../itoman-design-skills-$tag.zip" | grep -v '/$'
 ```
 
-各フォルダーに `SKILL.md` と `LICENSE` が1件ずつあることを確認します。v0.1.0 は18フォルダー・36ファイル、v0.2.0 と v0.3.0 は25フォルダー・50ファイルです。準備中の `itoman-design-skills-v0.4.0.zip` は30フォルダー・60ファイルです。各フォルダーは単独で取り出せます。GitHub が自動生成する **Source code** はリポジトリ全体のアーカイブで、[MIT の対象外](../README.md#mit-の対象外)の図版も含みます。
+各フォルダーに `SKILL.md` と `LICENSE` が1件ずつあることを確認します。v0.1.0 は18フォルダー・36ファイル、v0.2.0 と v0.3.0 は25フォルダー・50ファイルです。[itoman-design-skills-v0.4.0.zip](https://github.com/YanTKYS/itoman-design/releases/download/v0.4.0/itoman-design-skills-v0.4.0.zip) は30フォルダー・60ファイルです。各フォルダーは単独で取り出せます。GitHub が自動生成する **Source code** はリポジトリ全体のアーカイブで、[MIT の対象外](../README.md#mit-の対象外)の図版も含みます。
 
-配布準備中はタグを作らず、変更をコミットした作業ツリーで[検査用の依存関係](#開発と検査)を用意してから、次の手順で Release skills と同じ ZIP とリリース本文を確認できます。`prepare-release.py` は `HEAD` から ZIP を作り、検査したファイルと照合します。公開操作は行いません。
+次のリリースを準備する開発者は、変更をコミットした作業ツリーで[検査用の依存関係](#開発と検査)を用意してから、次の手順で Release skills と同じ ZIP とリリース本文を確認できます。`prepare-release.py` は `HEAD` から ZIP を作り、検査したファイルと照合します。公開操作は行いません。
 
 ```sh
 out=$(mktemp -d)
 python3 scripts/validate-skills.py &&
-  python3 scripts/prepare-release.py "$out" &&
-  unzip -Z1 "$out/itoman-design-skills-v0.4.0.zip" | grep -v '/$'
+  tag=$(python3 scripts/prepare-release.py "$out") &&
+  unzip -Z1 "$out/itoman-design-skills-$tag.zip" | grep -v '/$'
 cat "$out/notes.md"
 ```
 

@@ -1,6 +1,6 @@
 // 一覧と比較画面の両方で使う、統一デザインシステムの概要
 // 正式配布版のタグ。公開済みのタグだけを指定する。更新手順は docs/repository-settings.md を参照。
-const skillRelease = "v0.3.0";
+const skillRelease = "v0.4.0";
 // 案の SKILL.md の URL。未配布（skill: false）や対応するフォルダーがない案は空文字を返す。
 function skillUrl(design) {
   if (design.skill === false || !design.skillFolder) return "";
@@ -729,7 +729,7 @@ const civicSystems = [
     image: "../assets/coast/ino.svg",
     coast: true,
     skillFolder: "itoman-ino-ui",
-    development: true,
+    addedIn: "v0.4.0",
     source: [
       "15693",
       "自然景勝地めぐりコース"
@@ -766,7 +766,7 @@ const civicSystems = [
     image: "../assets/coast/hata.svg",
     coast: true,
     skillFolder: "itoman-hata-ui",
-    development: true,
+    addedIn: "v0.4.0",
     source: [
       "15728",
       "海人のまちめぐりコース"
@@ -803,7 +803,7 @@ const civicSystems = [
     image: "../assets/coast/nanzan.svg",
     coast: true,
     skillFolder: "itoman-nanzan-ui",
-    development: true,
+    addedIn: "v0.4.0",
     source: [
       "15698",
       "歴史散策めぐりコース"
@@ -840,7 +840,7 @@ const civicSystems = [
     image: "../assets/coast/yuhi.svg",
     coast: true,
     skillFolder: "itoman-yuhi-ui",
-    development: true,
+    addedIn: "v0.4.0",
     source: [
       "15693",
       "自然景勝地めぐりコース"
@@ -877,7 +877,7 @@ const civicSystems = [
     image: "../assets/coast/tsutsumi.svg",
     coast: true,
     skillFolder: "itoman-tsutsumi-ui",
-    development: true,
+    addedIn: "v0.4.0",
     source: [
       "15968",
       "いとまんの特産品・名産品"
