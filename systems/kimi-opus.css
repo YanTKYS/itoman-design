@@ -621,7 +621,7 @@
   right: 16px;
   color: var(--key);
 }
-.bd-bunch [aria-expanded="true"]::after {
+.bd-bunch > :is(h2, h3) > button[aria-expanded="true"]::after {
   content: "−";
 }
 .bd-bunch > :is(h2, h3) > button small {
@@ -1087,7 +1087,7 @@
   --line: #c9d2cc;
   --radius: 4px;
   --control: 4px;
-  --cape: #c4572a;
+  --cape: #b0461c;
 }
 .arasaki h1,
 .arasaki h2,

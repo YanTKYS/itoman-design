@@ -299,6 +299,17 @@ details[open] p {
   padding: 20px 0;
   font-size: 14px;
 }
+#switch-list {
+  display: contents;
+}
+.switch-toggle {
+  display: none;
+}
+.by-coast,
+.card[data-by="coast"] .art span {
+  background: #6b4a12;
+  color: white;
+}
 .switcher nav {
   flex-wrap: wrap;
   gap: 4px;
@@ -590,6 +601,27 @@ button {
   }
   .switcher {
     gap: 7px;
+  }
+  /* Astra 6.3 の個別案は、切替全体を details に収めている。 */
+  :not(.compare) > .switcher > .switch-toggle {
+    display: block;
+    margin-left: auto;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+  }
+  .switch-toggle::after {
+    content: "　＋";
+  }
+  .switch-toggle[aria-expanded="true"]::after {
+    content: "　−";
+  }
+  :not(.compare) > .switcher > [aria-expanded="false"] + #switch-list {
+    display: none;
   }
   .switcher nav a {
     padding: 6px;

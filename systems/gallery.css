@@ -781,8 +781,11 @@ html:has(#pair[open]) {
   gap: 6px 10px;
   padding: 0 14px;
 }
-.share details {
+.share details[open] {
   flex-basis: 100%;
+}
+.usage-detail {
+  display: none;
 }
 .share summary {
   color: var(--accent);
@@ -810,5 +813,12 @@ html:has(#pair[open]) {
 @media (max-width: 960px) {
   .share {
     padding-inline: 8px;
+  }
+  /* 操作の補足は「使い方と共有される範囲」の中で読む。 */
+  .instructions .usage {
+    display: none;
+  }
+  .usage-detail {
+    display: block;
   }
 }

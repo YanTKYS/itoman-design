@@ -274,6 +274,8 @@ function openComparison(dialog, pair, initial = scenarios[0], how = "push") {
   let current = initial;
   let side = 0;
   let expanded = false;
+  const usage =
+    "各案は独立して操作できます。画面・場面の変更で両案をリセット。通常画面は別タブで初期状態から開きます。";
   dialog.innerHTML = `
     <div class="pair-head">
       <h2 id="pair-title">実用画面を比べる</h2>
@@ -293,15 +295,16 @@ function openComparison(dialog, pair, initial = scenarios[0], how = "push") {
     </div>
     <div class="instructions">
       <p aria-live="polite"><b>開始条件（架空）　</b><span id="scene-description"></span></p>
-      <p>各案は独立して操作できます。画面・場面の変更で両案をリセット。通常画面は別タブで初期状態から開きます。</p>
+      <p class="usage">${usage}</p>
     </div>
     <div class="share">
       <button type="button" id="copy-url">比較URLをコピー</button>
       <span id="copy-status" role="status"></span>
-      <details id="share-detail"><summary>URLと共有される範囲</summary>
+      <details id="share-detail"><summary>使い方と共有される範囲</summary>
         <label for="share-url">比較URL</label>
         <input id="share-url" readonly>
         <p>共有されるのは2案（左右の順）と場面だけです。入力値・操作の途中経過・片側の拡大は含まれず、URLを開くと開始条件から表示します。</p>
+        <p class="usage-detail">${usage}</p>
       </details>
     </div>
     <div class="side-choice" role="group" aria-label="表示する候補">

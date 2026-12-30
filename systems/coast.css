@@ -267,6 +267,9 @@
   font: 700 13px system-ui;
   border: 1px solid var(--key);
 }
+.coast .fold {
+  display: none;
+}
 .coast .stone-key {
   font-size: 14px;
   margin: 16px 0 10px;
@@ -352,6 +355,35 @@
   }
 }
 @media (max-width: 560px) {
+  .coast .fold {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    margin-block: 12px;
+    padding: 8px 14px;
+    color: var(--key);
+    background: var(--wash);
+    border: 1px solid;
+    border-radius: var(--control);
+    font-weight: 700;
+    text-align: left;
+  }
+  .coast .fold small {
+    display: block;
+    font-weight: 500;
+  }
+  .coast .fold::after {
+    content: "＋";
+  }
+  .coast .fold[aria-expanded="true"]::after {
+    content: "−";
+  }
+  .coast .fold[aria-expanded="false"] + * {
+    display: none;
+  }
   .coast .banner img {
     width: 24%;
     min-height: 0;

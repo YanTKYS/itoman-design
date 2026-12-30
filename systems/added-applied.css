@@ -99,6 +99,10 @@
   background: var(--sea);
   font-weight: 700;
 }
+/* 端まで敷く面の負の余白と、親の余白をそろえる。 */
+.bibi :is(.apply, .dashboard) .work-area {
+  padding: var(--space);
+}
 .bibi .apply .form-guide {
   grid-column: 1/-1;
   margin: calc(var(--space) * -1) calc(var(--space) * -1) 28px;
@@ -1115,10 +1119,10 @@
 }
 .ky-cal td.is-out button b,
 .ky-cal td.is-out .ky-num {
-  color: #8f8287;
+  color: #6d6267;
 }
 .ky-cal td.is-none small {
-  color: #8f8287;
+  color: #6d6267;
 }
 .ky-cal .ky-week-sum {
   font-size: 13px;
