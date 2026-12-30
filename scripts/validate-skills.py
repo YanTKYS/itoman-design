@@ -51,6 +51,14 @@ def catalog_names():
     return names, pending
 
 
+def catalog_release():
+    source = (ROOT / "systems/catalog.js").read_text(encoding="utf-8")
+    found = re.findall(r'^const skillRelease = "([^"]*)";$', source, re.M)
+    if len(found) != 1:
+        raise ValueError("catalog.js の skillRelease を1件だけ指定してください")
+    return found[0]
+
+
 def readme_skills():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     section = re.search(r"^## Agent Skills\s*$(.*?)(?=^##+ |\Z)", text, re.M | re.S)
@@ -163,6 +171,9 @@ def validate():
         raise ValueError(f"対応する Skill がありません: {sorted(catalog.keys() - owners.keys())}")
     if len(versions) != 1:
         raise ValueError(f"metadata.version が統一されていません: {versions}")
+    release = catalog_release()
+    if release != f"v{next(iter(versions))}":
+        raise ValueError(f"catalog.js の skillRelease {release} と metadata.version {next(iter(versions))} が一致しません")
     note = f"（未配布 {len(pending)}案）" if pending else ""
     print(f"OK: {len(owners)} Skills / version {next(iter(versions))} / LICENSE / README / catalog{note}")
 

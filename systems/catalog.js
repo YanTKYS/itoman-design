@@ -1,6 +1,6 @@
 // 一覧と比較画面の両方で使う、統一デザインシステムの概要
-// 正式配布版のタグ。公開済みのタグだけを指定する。更新手順は docs/repository-settings.md を参照。
-const skillRelease = "v0.4.0";
+// 配布版のタグ。全 Skill の metadata.version とそろえる。手順は docs/repository-settings.md を参照。
+const skillRelease = "v0.4.1";
 // 案の SKILL.md の URL。未配布（skill: false）や対応するフォルダーがない案は空文字を返す。
 function skillUrl(design) {
   if (design.skill === false || !design.skillFolder) return "";

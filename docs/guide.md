@@ -25,7 +25,7 @@
 
 ### 版の選び方
 
-**[正式配布版 v0.4.0](https://github.com/YanTKYS/itoman-design/releases/tag/v0.4.0) は全30案**を収録しています。v0.1.0 は一覧の先頭18案、v0.2.0 と v0.3.0 は美々の水平線〜三村のハーレーを加えた25案です。末尾の5案は v0.4.0 から利用できます。
+**[最新の正式配布版](https://github.com/YanTKYS/itoman-design/releases/latest)は全30案**を収録しています。v0.1.0 は一覧の先頭18案、v0.2.0 と v0.3.0 は美々の水平線〜三村のハーレーを加えた25案です。末尾の5案は v0.4.0 から利用できます。
 
 正式配布時は対象の全案で共通の版を使い、タグ `vX.Y.Z` と各 `SKILL.md` の `metadata.version`（`X.Y.Z`）をそろえます。配布版は [Releases](https://github.com/YanTKYS/itoman-design/releases) から入手します。コピー後も取得版を確認できますが、版番号だけでは独自変更や更新の有無は分かりません。タグ以外から取得した場合はコミット SHA も控えてください。
 
@@ -33,7 +33,7 @@
 
 フォルダーのコピーは不要です。[一覧](../README.md#agent-skills)で選んだ `SKILL.md` を GitHub で開き、`y` キーでコミットを固定した URL にして、適用範囲と一緒に指定します。ブランチ選択メニューの「Tags」で配布版を選んでから、対象の `SKILL.md` を開く方法もあります。
 
-比較サイトでは各案の「設計と部品」にある「この案の Skill」から正式配布版を直接開けます。たとえば[港の旗じるしの設計画面](https://yantkys.github.io/itoman-design/systems/?theme=hata&view=guide)からは [v0.4.0 の itoman-hata-ui](https://github.com/YanTKYS/itoman-design/blob/v0.4.0/skills/itoman-hata-ui/SKILL.md) に移動します。
+比較サイトでは各案の「設計と部品」にある「この案の Skill」から正式配布版を直接開けます。たとえば[港の旗じるしの設計画面](https://yantkys.github.io/itoman-design/systems/?theme=hata&view=guide)からは、`itoman-hata-ui` の `SKILL.md` に移動します。開く版は画面に表示しています。
 
 ### フォルダーをコピーする
 
@@ -46,7 +46,7 @@ git clone --depth 1 --branch "$tag" https://github.com/YanTKYS/itoman-design.git
 git -C "$src" rev-parse HEAD
 ```
 
-`--branch` には [Releases](https://github.com/YanTKYS/itoman-design/releases) に表示されている配布版のタグを指定します。過去の版を取得する場合も同様に読み替えます。[Releases](https://github.com/YanTKYS/itoman-design/releases) の Skill 専用 ZIP を使う場合は、上の clone の代わりに ZIP を展開し、`src` に展開先の `skills/` があるディレクトリを指定します。
+`v0.4.0` は例です。`tag` には、[Releases](https://github.com/YanTKYS/itoman-design/releases) に表示されている配布版のタグを指定します。[Releases](https://github.com/YanTKYS/itoman-design/releases) の Skill 専用 ZIP を使う場合は、上の clone の代わりに ZIP を展開し、`src` に展開先の `skills/` があるディレクトリを指定します。
 
 青紋のコピー例です。利用するツールの方だけ実行します。
 
@@ -83,7 +83,7 @@ git archive --format=zip --output="../itoman-design-skills-$tag.zip" "refs/tags/
 unzip -Z1 "../itoman-design-skills-$tag.zip" | grep -v '/$'
 ```
 
-各フォルダーに `SKILL.md` と `LICENSE` が1件ずつあることを確認します。v0.1.0 は18フォルダー・36ファイル、v0.2.0 と v0.3.0 は25フォルダー・50ファイルです。[itoman-design-skills-v0.4.0.zip](https://github.com/YanTKYS/itoman-design/releases/download/v0.4.0/itoman-design-skills-v0.4.0.zip) は30フォルダー・60ファイルです。各フォルダーは単独で取り出せます。GitHub が自動生成する **Source code** はリポジトリ全体のアーカイブで、[MIT の対象外](../README.md#mit-の対象外)の図版も含みます。
+各フォルダーに `SKILL.md` と `LICENSE` が1件ずつあることを確認します。v0.1.0 は18フォルダー・36ファイル、v0.2.0 と v0.3.0 は25フォルダー・50ファイルです。v0.4.0 以降は30フォルダー・60ファイルです。各フォルダーは単独で取り出せます。GitHub が自動生成する **Source code** はリポジトリ全体のアーカイブで、[MIT の対象外](../README.md#mit-の対象外)の図版も含みます。
 
 次のリリースを準備する開発者は、変更をコミットした作業ツリーで[検査用の依存関係](#開発と検査)を用意してから、次の手順で Release skills と同じ ZIP とリリース本文を確認できます。`prepare-release.py` は `HEAD` から ZIP を作り、検査したファイルと照合します。公開操作は行いません。
 
@@ -99,9 +99,9 @@ cat "$out/notes.md"
 
 共通の入口は `index.html` です。`app.js`・`style.css` は共通部分と個別5案を含み、残る25案は `individual/` にあります。統一案は `systems/`、共有図版は `assets/`、各 Skill は `skills/` にあります。
 
-リポジトリ直下で `python3 -m http.server 3000` を実行し、ブラウザで `http://localhost:3000/` を開きます。ビルドや依存パッケージは不要です。GitHub Pages ではこのディレクトリをそのまま配信できます。
+リポジトリ直下で `python3 -m http.server 3000` を実行し、ブラウザで `http://localhost:3000/` を開きます。ビルドや依存パッケージは不要です。公開サイトには、`index.html`・`app.js`・`style.css`・`LICENSE` と `assets/`・`individual/`・`systems/` だけを載せます。サイトで使うファイルをほかの場所に加えるときは、[サイトを公開](../.github/workflows/pages.yml)の一覧にも追加します。
 
-PR 作成・更新時と `main` への push 時に GitHub Actions で各 Skill の形式・版・ライセンス・参照先と一覧の対応を検査します。見た目・操作性・自動起動は検査しません。現在は `systems/catalog.js` の全30案が検査対象です。検査は配布前の main の変更にも実行され、合格しても正式配布にはなりません。手元ではリポジトリ直下で実行できます（Python 3.12）。
+PR 作成・更新時と `main` への push 時に GitHub Actions で各 Skill の形式・版・ライセンス・参照先と、一覧やカタログの版との対応を検査します。見た目・操作性・自動起動は検査しません。現在は `systems/catalog.js` の全30案が検査対象です。検査は配布前の main の変更にも実行され、合格しても正式配布にはなりません。手元ではリポジトリ直下で実行できます（Python 3.12）。
 
 ```sh
 python3 -m pip install -r scripts/requirements.txt
@@ -110,4 +110,4 @@ python3 scripts/validate-skills.py
 
 ブラウザでの回帰検査は、別途 Node.js と Playwright の Chromium を利用できる開発環境で、サーバー起動中に `node scripts/check-coast.cjs` を実行します。システムの Chromium を使う場合は `CHROMIUM=/usr/bin/chromium` を指定します。追加5案で入力の修正、状態反映、比較URLなどを操作し、既存25案は実用画面の描画を検査します。サイトの実行や Skill 検査には不要です。
 
-正式な配布の手順は[GitHub の表示設定とリリース](./repository-settings.md#正式リリース)を参照してください。
+正式な配布とサイト公開の手順は[GitHub の表示設定とリリース](./repository-settings.md#正式リリース)を参照してください。
