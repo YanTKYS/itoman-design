@@ -48,6 +48,12 @@ async function run(p) {
       console.log(width, id);
       await p.goto(base + "?design=c-" + id);
       await fits(p);
+      if (width === 320) {
+        assert(await p.isHidden("#switch-list"));
+        await key(".switch-toggle");
+      }
+      assert(await p.isVisible("#switch-list nav a"));
+      await fits(p);
       assert.equal(await p.locator(".notices details").count(), 3);
       await p.selectOption("#topic", { index: 1 });
       await p.selectOption("#slot", { index: 2 });
@@ -107,6 +113,11 @@ async function run(p) {
       await fits(p);
       if (id === "nanzan") {
         assert.equal(await p.locator(".stones i").count(), 96);
+        if (width === 320) {
+          assert(await p.isHidden(".courses"));
+          await key("[data-fold]");
+        }
+        assert(await p.isVisible(".courses"));
         await key('[data-jump="7"]');
         assert.match(await p.innerText("#found"), /85〜96/);
       }

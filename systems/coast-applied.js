@@ -14,7 +14,8 @@ function createCoastApplied({
   displayValue,
   formGroups,
 }) {
-  const { split, range, order, reverse, wrap, flag, counter, stones } = coast;
+  const { split, range, order, reverse, wrap, fold, flag, counter, stones, tally } =
+    coast;
   function portal(id, { articles, paths, categories, heading }) {
     const active = posts.map((_, i) => i).filter((i) => articles[i]);
     let tools = "";
@@ -112,13 +113,22 @@ function createCoastApplied({
     if (id === "yuhi")
       return order("office", ["受付が新しい順", "受付が古い順"]);
     if (id !== "nanzan" || !rows.length) return "";
-    return `<p class="stone-key">1片は受付1件。○ 未処理　✓ 完了　△ 対応中</p><nav class="courses" aria-label="状態の内訳からページを選ぶ">
-      ${Array.from(
-        { length: Math.ceil(rows.length / pageSize) },
-        (_, i) =>
-          `<button data-jump="${i}" ${i === filter.page ? 'aria-current="page"' : ""}>
-          ${i + 1}頁 ${stones(rows.slice(i * pageSize, (i + 1) * pageSize), statuses)}</button>`,
-      ).join("")}</nav>`;
+    const pages = Array.from(
+      { length: Math.ceil(rows.length / pageSize) },
+      (_, i) => rows.slice(i * pageSize, (i + 1) * pageSize),
+    );
+    return fold(
+      "courses",
+      `<span>${filter.page + 1}頁 ／ 全${pages.length}頁<small>${tally(pages[filter.page], statuses)}</small></span>`,
+      `<p class="stone-key">1片は受付1件。○ 未処理　✓ 完了　△ 対応中</p><nav class="courses" aria-label="状態の内訳からページを選ぶ">
+      ${pages
+        .map(
+          (page, i) =>
+            `<button data-jump="${i}" ${i === filter.page ? 'aria-current="page"' : ""}>
+          ${i + 1}頁 ${stones(page, statuses)}</button>`,
+        )
+        .join("")}</nav>`,
+    );
   }
   function officeRow(c, badge, toggle, detail) {
     return `<article class="flag-case">${flag("case" + c.id, c.id, String(c.status))}

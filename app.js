@@ -111,7 +111,7 @@ const researchNote = (c) =>
       ? `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><ul>${c.sources.map((k) => `<li><a href="${window.OPUS.sources[k].url}">${window.OPUS.sources[k].label} ↗</a></li>`).join("")}</ul></details>`
       : `<details><summary>${c.name}の設計と出典</summary><p>${c.idea} ${c.use}</p><a href="${source(c)}">糸満市「${c.doc}」 ↗</a></details>`;
 const switcher = (c) =>
-  `<div class="switcher"><a href="./#collection">← 一覧</a>${groups.map((g) => `<nav aria-label="${g.by} の意匠を切り替える">${badge(g)}${g.items.map((x) => `<a href="${link(x)}" ${x === c ? 'aria-current="page"' : ""}>${x.name}</a>`).join("")}</nav>`).join("")}</div>`;
+  `<div class="switcher"><a href="./#collection">← 一覧</a><button type="button" class="switch-toggle" aria-expanded="false" aria-controls="switch-list">意匠を切り替える</button><div id="switch-list">${groups.map((g) => `<nav aria-label="${g.by} の意匠を切り替える">${badge(g)}${g.items.map((x) => `<a href="${link(x)}" ${x === c ? 'aria-current="page"' : ""}>${x.name}</a>`).join("")}</nav>`).join("")}</div></div>`;
 function gallery() {
   main.innerHTML = `<section class="hero"><div class="intro"><p class="eyebrow"><i></i> ITOMAN DESIGN STUDIES</p><h1>糸満の風土を、<br>画面のかたちに。</h1><p class="lead">糸満の海と暮らしから着想した行政UIのデザイン研究。<br>目的から${civicSystems.length}案を探し、同じ場面で2案の実用画面を比べられます。</p><div class="study-links"><a class="cta" href="#systems">統一${civicSystems.length}案を探す・比べる <span>↓</span></a><a href="#collection">個別デザイン研究 ${all.length}案 ↓</a></div></div><figure class="cover"><img src="./assets/uminchu.webp" alt="深い青緑の海に帆を張る二艘の舟と黄土色の太陽を描いた版画風の図案"><figcaption><span>図版 01　海人の航路</span><small>ITOMAN, OKINAWA</small></figcaption></figure></section>
  <section id="systems" aria-labelledby="systems-title"></section>
@@ -165,5 +165,12 @@ else {
   gallery();
   mountGallery(document.querySelector("#systems"));
 }
+main.addEventListener("click", (e) => {
+  const toggle = e.target.closest(".switch-toggle");
+  toggle?.setAttribute(
+    "aria-expanded",
+    toggle.getAttribute("aria-expanded") !== "true",
+  );
+});
 if (location.hash)
   document.getElementById(location.hash.slice(1))?.scrollIntoView();

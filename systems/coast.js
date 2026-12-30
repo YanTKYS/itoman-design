@@ -26,6 +26,11 @@ const coast = (() => {
     return `<details class="packet" data-packet="${key}" ${(expanded.get(key) ?? initial) ? "open" : ""}>
       <summary>${label}</summary>${contents}</details>`;
   }
+  // 狭幅だけでたたむ。広幅ではボタンを隠し、中身を常に表示する。
+  function fold(key, label, contents) {
+    return `<button type="button" class="fold" data-fold="${key}" aria-expanded="${expanded.get(key) ?? false}" aria-controls="fold-${key}">${label}</button>
+      <div id="fold-${key}">${contents}</div>`;
+  }
   function flag(key, label, value = key, text = "点検済み") {
     if (checked.get(key) !== value) checked.delete(key);
     return `<label class="check-flag"><input type="checkbox" data-flag="${key}" data-version="${value}"
@@ -40,19 +45,27 @@ const coast = (() => {
   }
 
   // 一件一片。装飾の並びと同じデータから読み上げ用の内訳を作る。
+  const tally = (rows, labels) =>
+    labels
+      .map((name, i) => name + rows.filter((r) => r.status === i).length)
+      .join("　");
   function stones(rows, labels) {
-    const counts = labels.map(
-      (name, i) => name + rows.filter((r) => r.status === i).length,
-    );
     return `<span class="stones" aria-hidden="true">${rows
       .map(
         (r) => `<i class="stone-${r.status}">${["○", "✓", "△"][r.status]}</i>`,
       )
       .join("")}</span>
-      <small>${counts.join("　")}</small>`;
+      <small>${tally(rows, labels)}</small>`;
   }
   function bind(root) {
     recount(root);
+    root.addEventListener("click", (e) => {
+      const button = e.target.closest("[data-fold]");
+      if (!button) return;
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", open);
+      expanded.set(button.dataset.fold, open);
+    });
     root.addEventListener("change", (e) => {
       const { flag, version } = e.target.dataset;
       if (!flag) return;
@@ -179,10 +192,12 @@ const coast = (() => {
     reverse,
     turn,
     wrap,
+    fold,
     flag,
     counter,
     recount,
     stones,
+    tally,
     bind,
     booking,
     staff,
