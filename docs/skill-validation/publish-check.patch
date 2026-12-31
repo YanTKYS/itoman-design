@@ -1,0 +1,94 @@
+diff --git a/publish-check/app/main.js b/publish-check/app/main.js
+index 5e178c0..908ca7a 100644
+--- a/publish-check/app/main.js
++++ b/publish-check/app/main.js
+@@ -39,6 +39,15 @@ function inspect(file, progress) {
+ }
+ 
+ const FAIL = { broken: '解析失敗', encrypted: '暗号化', unsupported: '非対応', limit: '上限超過', stopped: '未検査' };
++/** 元のファイルで確かめた、という自分用の印。検査の結果とは別に持ち、どこにも保存しない */
++const mark = (name) => el('label', { className: 'mark' }, el('input', { type: 'checkbox', ariaLabel: `${name}を元のファイルで確認済みにする` }), '元のファイルで確認済み');
++function recount() {
++  const tell = (root) => { const all = [...root.querySelectorAll('.mark input')]; return [all.filter((i) => i.checked).length, all.length]; };
++  const [done, total] = tell($('results'));
++  $('marks').hidden = !total;
++  $('marks').firstChild.textContent = `確認済みの印 ${done}／${total}か所`;
++  for (const d of $('results').children) { const [n, all] = tell(d); d.querySelector('.marks').textContent = all ? `印 ${n}／${all}` : ''; }
++}
+ const badge = (cls, text) => el('span', { className: `badge ${cls}`, textContent: text });
+ 
+ /** 結果の区分。検査できない部分があるファイルは「該当なし」にしない */
+@@ -58,16 +67,16 @@ function show(file, r, ms) {
+   const badges = verdict(r);
+   const body = el('div', { className: 'body' });
+   if (error) {
+-    body.append(el('p', {}, el('strong', { textContent: error.message })), el('p', { textContent: error.kind === 'encrypted' ? 'パスワードを外したファイルで検査するか、作成したソフトで直接確認してください。' : 'このファイルは確認できていません。作成したソフトで直接確認してください。' }));
++    body.append(el('p', {}, el('strong', { textContent: error.message })), el('p', { textContent: error.kind === 'encrypted' ? 'パスワードを外したファイルで検査するか、作成したソフトで直接確認してください。' : 'このファイルは確認できていません。作成したソフトで直接確認してください。' }), mark(`${file.name} 全体`));
+   } else {
+     const kind = KINDS[result.kind];
+     if (result.gaps.length) {
+-      body.append(el('h2', { textContent: '検査できなかった部分' }), el('div', { className: 'gaps' }, el('ul', {}, ...result.gaps.map((g) => el('li', { textContent: `${g.where}：${g.reason}（${g.items.length === kind.items.length ? 'すべての項目' : g.items.map((i) => ITEMS[i].label).join('、')}）` }))), el('p', { textContent: 'この部分は確認できていません。作成したソフトで直接確認してください。' })));
++      body.append(el('h2', { textContent: '検査できなかった部分' }), el('div', { className: 'gaps' }, el('ul', {}, ...result.gaps.map((g) => el('li', { textContent: `${g.where}：${g.reason}（${g.items.length === kind.items.length ? 'すべての項目' : g.items.map((i) => ITEMS[i].label).join('、')}）` }))), el('p', { textContent: 'この部分は確認できていません。作成したソフトで直接確認してください。' }), mark(`${file.name} の検査できなかった部分`)));
+     }
+     const found = kind.items.filter((i) => result.findings.some((f) => f.item === i)).sort((a, b) => (ITEMS[a].level === 'note') - (ITEMS[b].level === 'note'));
+     if (found.length) {
+       body.append(el('h2', { textContent: '見つかったもの' }), el('table', {}, el('thead', {}, el('tr', {}, ...['項目', '場所', '確認方法'].map((t) => el('th', { scope: 'col', textContent: t })))), el('tbody', {}, ...found.map((i) => {
+-        const row = el('tr', {}, el('th', { scope: 'row' }, ITEMS[i].label, ' ', ITEMS[i].level === 'check' ? badge('check', '要確認') : badge('memo', '念のため')), el('td', {}, el('ul', {}, ...result.findings.filter((f) => f.item === i).map((f) => el('li', { textContent: f.note ? `${f.where}：${f.note}` : f.where })))), el('td', { textContent: ITEMS[i].how }));
++        const row = el('tr', {}, el('th', { scope: 'row' }, ITEMS[i].label, ' ', ITEMS[i].level === 'check' ? badge('check', '要確認') : badge('memo', '念のため')), el('td', {}, el('ul', {}, ...result.findings.filter((f) => f.item === i).map((f) => el('li', { textContent: f.note ? `${f.where}：${f.note}` : f.where })))), el('td', {}, ITEMS[i].how, ...(ITEMS[i].level === 'check' ? [mark(`${file.name} の${ITEMS[i].label}`)] : [])));
+         row.dataset.item = i;
+         return row;
+       }))));
+@@ -76,10 +85,11 @@ function show(file, r, ms) {
+     const none = kind.items.filter((i) => !found.includes(i) && !failed.has(i));
+     if (none.length) body.append(el('h2', { textContent: '検査して該当がなかった項目' }), el('p', { textContent: none.map((i) => ITEMS[i].label).join('、') }));
+   }
+-  const d = el('details', { open: badges.some(([c]) => c === 'check' || c === 'stop') }, el('summary', {}, ...badges.map(([c, t]) => badge(c, t)), el('span', { className: 'name', textContent: file.name }), el('span', { className: 'hint', textContent: `${result ? `${KINDS[result.kind].label}・` : ''}${(ms / 1000).toFixed(1)}秒` })), body);
++  const d = el('details', { open: badges.some(([c]) => c === 'check' || c === 'stop') }, el('summary', {}, ...badges.map(([c, t]) => badge(c, t)), el('span', { className: 'name', textContent: file.name }), el('span', { className: 'hint', textContent: `${result ? `${KINDS[result.kind].label}・` : ''}${(ms / 1000).toFixed(1)}秒` }), el('span', { className: 'hint marks' })), body);
+   d.dataset.file = file.name;
+   d.dataset.result = JSON.stringify({ status: badges.map(([c]) => c), error: error?.kind, items: result ? [...new Set(result.findings.map((f) => f.item))] : [], gaps: result?.gaps.length ?? 0, ms: Math.round(ms) });
+   $('results').append(d);
++  recount();
+ }
+ 
+ let busy = false;
+@@ -89,6 +99,7 @@ async function run(files) {
+   let stopped = false;
+   for (const id of ['pick', 'sample']) $(id).disabled = true;
+   $('results').replaceChildren();
++  recount();
+   $('run').hidden = false;
+   $('bar').max = files.length;
+   $('stop').onclick = () => { stopped = true; cancel?.(); };
+@@ -110,6 +121,7 @@ async function run(files) {
+   busy = false;
+ }
+ 
++$('results').onchange = recount;
+ $('pick').onclick = () => $('file').click();
+ $('file').onchange = () => { const files = [...$('file').files]; $('file').value = ''; run(files); };
+ $('sample').onclick = async () => {
+diff --git a/publish-check/index.html b/publish-check/index.html
+index 9ccbc86..71bfc93 100644
+--- a/publish-check/index.html
++++ b/publish-check/index.html
+@@ -27,6 +27,7 @@
+       <button type="button" id="stop">中止</button>
+     </div>
+     <p id="status" role="status" aria-live="polite"></p>
++    <p id="marks" hidden><strong></strong><span class="hint">自分用の印です。結果や公開の可否には影響しません。検査し直すか、画面を閉じると消えます。</span></p>
+     <div id="results"></div>
+   </main>
+   <script type="module" src="app/main.js"></script>
+diff --git a/publish-check/style.css b/publish-check/style.css
+index e070dc3..17cd9a5 100644
+--- a/publish-check/style.css
++++ b/publish-check/style.css
+@@ -37,4 +37,8 @@ tbody th .badge { font-weight: normal; }
+ td ul { margin: 0; padding: 0; list-style: none; max-height: 16em; overflow: auto; }
+ .gaps { padding: 6px 12px; background: #f7efe2; border: 1px solid #d9b77f; border-radius: 6px; }
+ .gaps ul { margin: 0; padding-left: 1.3em; }
++#marks { padding: 6px 12px; background: #fff; border-left: 4px solid var(--accent); }
++#marks strong { margin-right: 10px; font-size: 1.05rem; }
++.mark { display: flex; gap: 8px; align-items: center; width: fit-content; min-height: 32px; margin-top: 4px; font-weight: bold; cursor: pointer; }
++.mark input { width: 18px; height: 18px; margin: 0; }
+ @media (max-width: 700px) { table, tbody, tr, th, td { display: block; width: 100% !important; } thead { display: none; } th { border: 0; } }

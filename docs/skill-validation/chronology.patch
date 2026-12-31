@@ -1,0 +1,30 @@
+diff --git a/chronology/app/main.js b/chronology/app/main.js
+index 716fd6f..8d7ce67 100644
+--- a/chronology/app/main.js
++++ b/chronology/app/main.js
+@@ -103,7 +103,8 @@ function renderFilter() {
+ }
+ function renderCount() {
+   const { p, view, sel } = state;
+-  const parts = [`<b>${sel.rows.length}件</b>を表示（全${sel.total}件${sel.excluded ? `、<b class="warn">除外${sel.excluded}件</b>` : ''}）`];
++  // 読み上げは従来の1文のまま。見た目は、全件の直後に表示と除外を並べる
++  const parts = [`<span class="sr">${sel.rows.length}件を表示（全${sel.total}件${sel.excluded ? `、除外${sel.excluded}件` : ''}）</span><span class="inout" aria-hidden="true"><span>全${sel.total}件</span><b>表示 ${sel.rows.length}件</b><b class="rest">除外 ${sel.excluded}件</b></span>`];
+   if (sel.undated) parts.push(`日付不明のため除外 ${sel.undated}件`);
+   if (sel.cancelled) parts.push(`取消のため除外 ${sel.cancelled}件`);
+   if (sel.noTime) parts.push(`<span class="warn">${AXIS_NAME[view.axis]}の日付か時刻が不明 ${sel.noTime}件</span>`);
+diff --git a/chronology/style.css b/chronology/style.css
+index 67694ef..553d21f 100644
+--- a/chronology/style.css
++++ b/chronology/style.css
+@@ -57,6 +57,11 @@ label { white-space: nowrap; }
+ #filter.on { background: #fdf0d5; outline: 1px solid #e0b95a; }
+ #count { font-size: 0.92rem; }
+ #count b { font-size: 1.05rem; }
++.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
++.inout { display: inline-flex; align-items: center; background: #fff; border: 1px solid #8d97a4; border-radius: 5px; overflow: hidden; }
++.inout > * { padding: 1px 10px; white-space: nowrap; }
++.inout b { color: #fff; background: #24517f; }
++.inout b.rest { color: var(--fg); background: #fff; border-left: 4px double #24517f; }
+ #picked { padding: 5px 10px; background: #e2ecfc; border-radius: 6px; }
+ #diagram-tools { font-size: 0.92rem; }
+ 
