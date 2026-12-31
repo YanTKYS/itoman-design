@@ -1,12 +1,12 @@
 #!/bin/bash
 # 固定コミットから、適用前（before）と適用後（after）の作業コピーを作る。対象リポジトリは変更しない。
+# 依存は作業フォルダーの deps/ に入れる。check.cjs からは NODE_PATH で参照する。
 # 使い方: bash setup.sh <poc-lab のクローン> <proxypac のクローン> <作業フォルダー>
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); poc=$(cd "$1" && pwd); pac=$(cd "$2" && pwd)
 mkdir -p "$3/shots"; cd "$3"
-version=$(node -p "require('playwright/package.json').version")
 npm install --prefix deps --no-audit --no-fund --ignore-scripts \
-  "@playwright/test@$version" fflate@0.8.4 exifr@7.1.3 pdfjs-dist@4.10.38
+  @playwright/test@1.63.0 fflate@0.8.4 exifr@7.1.3 pdfjs-dist@4.10.38
 for v in before after; do
   mkdir -p $v/poc-lab $v/proxypac
   git -C "$poc" archive 9e18f3f6acedcfd146c12d478d6c15b27964b3fb playwright.config.js package.json scripts \

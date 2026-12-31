@@ -1,5 +1,5 @@
 // 適用前後を同じ操作・架空データで比べる。先に setup.sh と、4181・4182番での配信が必要。
-// 使い方: node check.cjs <作業フォルダー> <画像の出力先>
+// 使い方: NODE_PATH=<作業フォルダー>/deps/node_modules node check.cjs <作業フォルダー> <画像の出力先>
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const path = require("node:path");
