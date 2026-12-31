@@ -1,0 +1,175 @@
+diff --git a/iProxypac.html b/iProxypac.html
+index 453dcc1..27b0e36 100644
+--- a/iProxypac.html
++++ b/iProxypac.html
+@@ -356,6 +356,16 @@ dialog::backdrop { background: rgba(24, 52, 77, 0.6); }
+     background: var(--ns-indigo); color: var(--ns-paper); border-radius: var(--ns-cut); font-size: 15px;
+ }
+ .form-section > .lead { margin-bottom: 12px; color: var(--ns-ink); }
++.wrap > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; min-height: 36px; cursor: pointer; list-style: none; }
++.wrap > summary::-webkit-details-marker { display: none; }
++.wrap > summary::before { content: "＋"; font-weight: 700; }
++.wrap[open] > summary::before { content: "－"; }
++.wrap[open] > summary { margin-bottom: 8px; }
++.wrap > summary h3 { padding: 1px 14px 2px; background: var(--ns-indigo); color: var(--ns-paper); border-radius: var(--ns-cut); font-size: 15px; }
++.wrap-sum { flex: 1 1 240px; font-size: 14px; overflow-wrap: anywhere; }
++.wrap .wrap-error { color: var(--ns-error); font-weight: 700; }
++.wrap > .lead { margin-bottom: 12px; color: var(--ns-ink); }
++.wrap [aria-invalid="true"] { border: 3px solid var(--ns-error); }
+ .rule-group { margin-bottom: 16px; }
+ 
+ /* 条件・テストURLの入力行（見出し行と列位置を揃え、削除ボタンは常に行末に置く） */
+@@ -401,6 +411,7 @@ dialog::backdrop { background: rgba(24, 52, 77, 0.6); }
+     .dialog-head { padding-left: 20px; padding-right: 16px; }
+     .dialog-body, .dialog-foot { padding-left: 16px; padding-right: 16px; }
+     .form-section { padding: 14px 14px 16px; }
++    .wrap-sum { flex-basis: 100%; }
+     .dialog-foot .btn { flex: 1 1 auto; }
+     .kv { grid-template-columns: 1fr; }
+     .kv dt { border-bottom: 0; padding-bottom: 0; }
+@@ -690,7 +701,7 @@ dialog::backdrop { background: rgba(24, 52, 77, 0.6); }
+     </div>
+     <div class="dialog-body">
+         <section class="form-section ns-basic" aria-labelledby="sysSecBasic">
+-            <h3 id="sysSecBasic">基本情報</h3>
++            <details class="wrap"><summary><h3 id="sysSecBasic">基本情報</h3><span class="wrap-sum" id="sysSumBasic"></span></summary>
+             <div class="field-row" style="margin-top:12px;">
+                 <div class="field" style="flex: 3 1 260px;">
+                     <label for="sysFormName">システム名<span class="required">必須</span></label>
+@@ -704,10 +715,11 @@ dialog::backdrop { background: rgba(24, 52, 77, 0.6); }
+                 <label for="sysFormNote">備考</label>
+                 <input type="text" id="sysFormNote" placeholder="例: ○○業務で利用">
+             </div>
++            </details>
+         </section>
+ 
+         <section class="form-section ns-rule" aria-labelledby="sysSecRule">
+-            <h3 id="sysSecRule">接続ルール</h3>
++            <details class="wrap"><summary><h3 id="sysSecRule">接続ルール</h3><span class="wrap-sum" id="sysSumRule"></span></summary>
+             <p class="lead">判定条件のいずれかに一致した場合に、選択した接続方法を使用します。</p>
+ 
+             <div class="rule-group" role="group" aria-labelledby="sysCondLabel">
+@@ -729,10 +741,11 @@ dialog::backdrop { background: rgba(24, 52, 77, 0.6); }
+                 <div class="note-title">この設定の意味</div>
+                 <div id="sysFormPreview" class="note-text" aria-live="polite"></div>
+             </div>
++            </details>
+         </section>
+ 
+         <section class="form-section ns-verify" aria-labelledby="sysSecTest">
+-            <h3 id="sysSecTest">回帰テストURL</h3>
++            <details class="wrap"><summary><h3 id="sysSecTest">回帰テストURL</h3><span class="wrap-sum" id="sysSumTest"></span></summary>
+             <p class="lead">「期待する接続方法」が未選択の場合は、このシステムの接続方法で判定します。</p>
+             <div class="rows-head rows-testurls" id="sysFormTestUrlsHead" aria-hidden="true" style="margin-top:12px;">
+                 <span>URL</span><span>期待する接続方法</span><span></span>
+@@ -740,6 +753,7 @@ dialog::backdrop { background: rgba(24, 52, 77, 0.6); }
+             <p class="text-muted" id="sysFormTestUrlsEmpty" style="margin:8px 0 10px;">テストURLは登録されていません。</p>
+             <div id="sysFormTestUrls"></div>
+             <button type="button" class="btn btn-sm rows-add" id="btnAddTestUrlRow">テストURLを追加</button>
++            </details>
+         </section>
+     </div>
+     <div class="dialog-foot">
+@@ -2017,9 +2031,55 @@ function openSystemDialog(systemId) {
+     hideDialogError("systemDialogError");
+     updateRouteDetail();
+     updateSystemDialogPreview();
++    clearInvalid();
++    // 追加では必須の2つを開く。編集では要約を見て、直すまとまりだけを開く。
++    ["sysSecBasic", "sysSecRule", "sysSecTest"].forEach((s, i) => { wrapOf(s).open = !existing && i < 2; });
+     dialog.showModal();
+ }
+ 
++/* まとまりの要約。閉じたままでも、入力済みの値・件数・不備の有無を読めるようにする */
++const wrapOf = (headingId) => document.getElementById(headingId).closest("details");
++function updateSystemSummaries() {
++    const value = (id) => document.getElementById(id).value.trim();
++    const filled = (selector) => Array.from(document.querySelectorAll(selector)).map((i) => i.value.trim()).filter(Boolean);
++    const route = Store.getRoute(value("sysFormRoute"));
++    const conditions = filled("#sysFormConditions .cond-value");
++    const texts = {
++        sysSumBasic: `${value("sysFormName") || "システム名 未入力"} ・ ${document.getElementById("sysFormEnabled").checked ? "有効" : "無効"}`,
++        sysSumRule: `${conditions.length ? conditions[0] + (conditions.length > 1 ? ` ほか${conditions.length - 1}件` : "") : "判定条件 未入力"} → ${route ? route.name : "接続方法 未選択"}`,
++        sysSumTest: `${filled("#sysFormTestUrls .turl-url").length}件`
++    };
++    Object.keys(texts).forEach((id) => {
++        const box = document.getElementById(id);
++        box.textContent = texts[id];
++        if (box.closest("details").querySelector("[aria-invalid]")) {
++            const mark = document.createElement("span");
++            mark.className = "wrap-error";
++            mark.textContent = "要確認　";
++            box.prepend(mark);
++        }
++    });
++}
++function clearInvalid() {
++    document.querySelectorAll("#systemDialog [aria-invalid]").forEach((i) => {
++        i.removeAttribute("aria-invalid");
++        i.removeAttribute("aria-errormessage");
++    });
++    updateSystemSummaries();
++}
++/* 不備を含むまとまりを開いてから、その欄へフォーカスを移す */
++function failSystemField(input, message) {
++    clearInvalid();
++    showDialogError("systemDialogError", message);
++    if (input.matches("input, select")) {
++        input.setAttribute("aria-invalid", "true");
++        input.setAttribute("aria-errormessage", "systemDialogError");
++    }
++    input.closest("details").open = true;
++    updateSystemSummaries();
++    input.focus();
++}
++
+ /*
+  * 条件行の select/input の下に、PAC関数名と簡単な補足（技術者向け・利用者向けを両立）を表示する。
+  * 未対応の種類が選ばれている間は、値を残したまま選び直しを促す表示にする（保存はできない）。
+@@ -2155,11 +2215,11 @@ function saveSystemFromDialog() {
+     const routeId = document.getElementById("sysFormRoute").value;
+ 
+     if (!name) {
+-        showDialogError("systemDialogError", "システム名を入力してください。");
++        failSystemField(document.getElementById("sysFormName"), "システム名を入力してください。");
+         return;
+     }
+     if (!routeId) {
+-        showDialogError("systemDialogError", "接続方法を選択してください。");
++        failSystemField(document.getElementById("sysFormRoute"), "接続方法を選択してください。");
+         return;
+     }
+ 
+@@ -2170,13 +2230,13 @@ function saveSystemFromDialog() {
+     })).filter((c) => c.value !== "");
+ 
+     if (conditions.length === 0) {
+-        showDialogError("systemDialogError", "このシステムと判定する条件を少なくとも1件、値を入力して登録してください。");
++        failSystemField(document.querySelector("#sysFormConditions .cond-value") || document.getElementById("btnAddConditionRow"), "このシステムと判定する条件を少なくとも1件、値を入力して登録してください。");
+         return;
+     }
+ 
+     const unknown = conditions.find((c) => !CONDITION_TYPES[c.type]);
+     if (unknown) {
+-        showDialogError("systemDialogError", `条件の種類「${unknown.type || "(未設定)"}」はこのバージョンでは扱えません。プルダウンから条件の種類を選び直してください（値の意味が変わる可能性があるため、自動では変換しません）。`);
++        failSystemField(document.querySelector(`#sysFormConditions [data-row-id="${CSS.escape(unknown.id)}"] .cond-type`), `条件の種類「${unknown.type || "(未設定)"}」はこのバージョンでは扱えません。プルダウンから条件の種類を選び直してください（値の意味が変わる可能性があるため、自動では変換しません）。`);
+         return;
+     }
+ 
+@@ -2751,6 +2811,16 @@ function initEvents() {
+     // システム
+     document.getElementById("btnAddSystem").addEventListener("click", () => openSystemDialog(null));
+     document.getElementById("btnSaveSystem").addEventListener("click", saveSystemFromDialog);
++    const systemDialog = document.getElementById("systemDialog");
++    ["input", "change"].forEach((type) => systemDialog.addEventListener(type, (e) => {
++        if (e.target.getAttribute("aria-invalid")) {
++            hideDialogError("systemDialogError");
++            clearInvalid();
++        }
++        updateSystemSummaries();
++    }));
++    // 行の追加・削除の後に、件数を合わせる。
++    systemDialog.addEventListener("click", (e) => { if (e.target.closest(".remove-row, .rows-add")) updateSystemSummaries(); });
+     document.getElementById("btnAddConditionRow").addEventListener("click", () => {
+         addConditionRow({ id: genId("cond"), type: "hostExact", value: "" });
+         const rows = document.querySelectorAll("#sysFormConditions .cond-value");
